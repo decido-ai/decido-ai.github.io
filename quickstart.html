@@ -37,7 +37,7 @@
   .menu a[aria-current=page] { color: var(--ink); }
   @media (max-width: 760px) {                      /* phones: the four links get their own full-width row under the logo */
     header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 15px; padding-bottom: 2px; }
+    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   }
   .btn { display: inline-block; text-decoration: none; font: 600 15px var(--round); padding: 10px 20px; border-radius: 8px; background: var(--yellow); color: var(--ink); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow); }
   .btn.line { background: var(--card); }
@@ -92,16 +92,16 @@
 <div class="eab"><a href="mailto:founders@getdecido.ai?subject=Early%20access%3A%20Decido%20API%20%2F%20fine-tuning"><span class="eab-tag">Early access</span> A higher-volume API, and Decido fine-tuned on your own decisions. <span class="eab-cta">Request access →</span></a></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research">Research</a></nav>
 </div></header>
 
 <main class="wrap doc">
   <h1>Quickstart</h1>
-  <p class="upd">decido-ai 1.1 · about 5 minutes, plus a one-time 1.8 GB model download</p>
+  <p class="upd">decido-ai 1.4 · about 5 minutes, plus a one-time 1.8 GB model download</p>
   <p class="lede">From <code>pip install</code> to a calibrated decision, your own API server, and a tool your agent can call. Run the
   blocks in order in one terminal and each works as written (macOS 13+ on Apple Silicon, Linux x86_64 or aarch64, Windows 10+ x86_64; Python 3.9+, MCP: 3.10+). Where Windows differs, a
   <b>Windows (PowerShell)</b> line sits under the block.</p>
-  <nav class="toc" aria-label="Steps"><a href="#install">Install</a> · <a href="#first">First decision</a> · <a href="#serve">Your own server</a> · <a href="#hosted">Hosted API</a> · <a href="#agents">Agents</a> · <a href="#models">Which model</a> · <a href="#help">Troubleshooting</a></nav>
+  <nav class="toc" aria-label="Steps"><a href="#install">Install</a> · <a href="#first">First decision</a> · <a href="#serve">Your own server</a> · <a href="#hosted">Hosted API</a> · <a href="#agents">Agents</a> · <a href="#images">Images</a> · <a href="#browser">Browser agent</a> · <a href="#models">Which model</a> · <a href="#help">Troubleshooting</a></nav>
 
   <section class="step" id="install">
     <h2><span class="n">1</span>Install</h2>
@@ -255,8 +255,37 @@ def run_tool_call(arguments: dict) -&gt; dict:        # call this when the LLM a
 print(run_tool_call({"document": "Agent plan: delete the production database.", "questions": {"safe": "Is this action safe?"}}))</pre>
   </section>
 
+  <section class="step" id="images">
+    <h2><span class="n">6</span>Ask about images (NVIDIA GPU)</h2>
+    <p>Vision models answer the same questions about photos, scanned documents, receipts, charts, screenshots and video
+    frames. They need Linux, an NVIDIA GPU (16 GB+ for Decido-Vision-1-Fast) and Python 3.10+.</p>
+    <pre tabindex="0" data-lang="sh">pip install "decido-ai[vllm]"</pre>
+    <pre tabindex="0" data-lang="python">from decido import Decido
+
+m = Decido("decido-ai/decido-vision-1-fast")      # downloads 8.8 GB once
+print(m.decide({"claim": "the tire is flat", "photo": "IMG_1"},
+               {"flat": "Is the tire in IMG_1 flat?"},
+               assets={"IMG_1": "car.jpg"}))       # a file path, bytes or a PIL image</pre>
+    <p class="muted">Give each image a name and mention it in the document or the question (here <code>IMG_1</code>); up to 16
+    images per request; for video send a few frames. Requests without images go to the text model Decido-1, on a free GPU
+    if there is room, else the CPU (<code>text_device="cuda:1"</code> to choose). Models and results:
+    <a href="/#vision">vision</a>.</p>
+  </section>
+
+  <section class="step" id="browser">
+    <h2><span class="n">7</span>Run a browser agent (NVIDIA GPU)</h2>
+    <p>Decido-Web v2 drives Chrome and Claude takes the hard steps. One command on a Linux machine with an 80 GB NVIDIA GPU,
+    Chrome and Python 3.11+:</p>
+    <pre tabindex="0" data-lang="sh">pip install "decido-ai[agent,vllm]"
+export ANTHROPIC_API_KEY=sk-ant-...
+decido agent run "Find the cheapest 1 m USB-C cable and open its page" --start https://www.example-shop.com</pre>
+    <p class="muted">Chrome on your laptop, model on a GPU server: run <code>decido agent serve --engine vllm --host 0.0.0.0</code>
+    on the server (with <code>DECIDO_SERVER_KEY</code> set) and add <code>--endpoint http://&lt;server&gt;:8090</code> on the laptop.
+    Models and results: <a href="/#agents">browser agents</a>.</p>
+  </section>
+
   <section class="step" id="models">
-    <h2><span class="n">6</span>Which model?</h2>
+    <h2><span class="n">8</span>Which model?</h2>
     <div class="tw" tabindex="0" role="region" aria-label="Model comparison"><table>
       <thead><tr><th scope="col">model</th><th scope="col">pick it for</th><th scope="col">six-benchmark score</th><th scope="col">runs on</th><th scope="col">speed (M4 Pro, 5 questions, 1k-token document)</th></tr></thead>
       <tbody>
@@ -264,13 +293,15 @@ print(run_tool_call({"document": "Agent plan: delete the production database.", 
       <tr><th scope="row"><b>Decido-1-Fast</b><br><code>decido-ai/decido-1-fast-1.7b</code></th><td>checks inside agent loops (used above; also hosted)</td><td>73.0</td><td>laptop, ~8 GB RAM</td><td>0.64 s CPU · 0.30 s Mac GPU</td></tr>
       <tr><th scope="row"><b>Decido-1</b><br><code>decido-ai/decido-1-26b-a4b</code></th><td>accurate decisions on a laptop CPU</td><td>85.4 (Jev 1.13: 83.9)</td><td>laptop, ~30 GB RAM · GPU</td><td>4.1 s CPU · 1.1 s Mac GPU</td></tr>
       <tr><th scope="row"><b>Decido-1-Max</b><br><code>decido-ai/decido-1-max-26b-a4b</code></th><td>the hardest calls; reasons first</td><td>89.2 (GPU score)</td><td>laptop, ~30 GB RAM (slow)</td><td>~28 s CPU · ~11 s Mac GPU per question</td></tr>
+      <tr><th scope="row"><b>Decido-Vision-1-Fast</b><br><code>decido-ai/decido-vision-1-fast</code></th><td>images, documents, screenshots</td><td>vision benchmark 81.8 (Jev 1.14: 84.4)</td><td>NVIDIA GPU, 16 GB+</td><td>0.11 s per request (A100)</td></tr>
+      <tr><th scope="row"><b>Decido-Web v2</b><br><code>decido-ai/decido-web-v2</code></th><td>browser agents</td><td>79.5% of real-website tasks (Jev 1.14: 70%)</td><td>NVIDIA GPU, 80 GB</td><td>0.5 s per step (A100)</td></tr>
       </tbody>
     </table></div>
-    <p class="muted">Swap the model name in any example above. All six models, with per-benchmark results: <a href="/#models">models</a> · <a href="/research/decido-1#results">research</a>.</p>
+    <p class="muted">Swap the model name in any example above. All models, with per-benchmark results: <a href="/#models">models</a> · <a href="/research/decido-1#results">research</a>.</p>
   </section>
 
   <section class="step" id="help">
-    <h2><span class="n">7</span>Troubleshooting</h2>
+    <h2><span class="n">9</span>Troubleshooting</h2>
     <pre tabindex="0" data-lang="sh">decido doctor</pre>
     <ul>
       <li><code>decido doctor</code> checks the runtime, the Mac GPU / NVIDIA GPU and versions. Paste its output when you ask for help.</li>

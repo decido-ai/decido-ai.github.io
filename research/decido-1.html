@@ -35,7 +35,7 @@
   .menu a { text-decoration: none; color: var(--muted); } .menu a:hover, .menu a[aria-current=page] { color: var(--ink); }
   @media (max-width: 760px) {
     header.nav .wrap { flex-wrap: wrap; height: auto; padding: 10px 24px 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 15px; padding-bottom: 2px; }
+    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer .fl { display: flex; flex-wrap: wrap; gap: 6px 16px; } footer .fl a { color: var(--muted); text-decoration: none; } footer .fl a:hover { color: var(--ink); }
@@ -119,7 +119,7 @@
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -182,11 +182,11 @@
   <div class="tw" style="margin-top:26px"><table>
     <thead><tr><th></th><th>Jev 1.13</th><th class="us">Decido-1-Max</th><th class="us">Decido-1-Think</th><th class="us">Decido-1</th><th class="us">Decido-1-Fast</th><th class="us">Decido-1-Ultra</th></tr></thead>
     <tbody>
-      <tr><td>Runs on</td><td>vendor cloud</td><td class="us">laptop (slow) · GPU path coming</td><td class="us">laptop (slow) · GPU</td><td class="us">laptop CPU</td><td class="us">laptop CPU</td><td class="us">laptop CPU</td></tr>
+      <tr><td>Runs on</td><td>vendor cloud</td><td class="us">laptop (slow) · bf16 weights for GPU serving</td><td class="us">laptop (slow) · GPU</td><td class="us">laptop CPU</td><td class="us">laptop CPU</td><td class="us">laptop CPU</td></tr>
       <tr><td>Time (1k-token document, 5 questions)</td><td>~0.3 s (published)</td><td class="us">~28 s CPU · ~11 s Mac GPU per question</td><td class="us">~19 s CPU · ~10 s Mac GPU per question</td><td class="us">4.1 s CPU · 1.1 s Mac GPU</td><td class="us">0.64 s CPU · 0.30 s Mac GPU</td><td class="us">0.41 s CPU · 0.13 s Mac GPU</td></tr>
       <tr><td>Answers that change on a repeat call</td><td>4.3%</td><td class="us">0% on CPU and Mac GPU</td><td class="us">0% on CPU and Mac GPU</td><td class="us">0% (bit-identical)</td><td class="us">0% (bit-identical)</td><td class="us">0% (bit-identical)</td></tr>
       <tr><td>Answers that flip when options are reordered</td><td>14.6%</td><td class="us">2.9%</td><td class="us">4.3%</td><td class="us">4.8%</td><td class="us">6.1%</td><td class="us">8.8%</td></tr>
-      <tr><td>Brier score ≤ Jev (5 checks)</td><td>n/a</td><td class="us">5 of 5</td><td class="us">4 of 5</td><td class="us">4 of 5</td><td class="us">2 of 5</td><td class="us">1 of 5</td></tr>
+      <tr><td>Probabilities as well calibrated as Jev (Brier ≤ Jev), of 5 checks</td><td>n/a</td><td class="us">5 of 5</td><td class="us">4 of 5</td><td class="us">4 of 5</td><td class="us">2 of 5</td><td class="us">1 of 5</td></tr>
     </tbody>
   </table></div>
   <p class="cap"><b>TABLE 2</b> Reliability and cost. Timings on an Apple M4 Pro, p50 (CPU: 10 threads; Mac GPU: Metal, the default on a Mac). Jev's latency, repeat-call and flip rates are its published figures; its flip and repeat-call rates were measured with 64 options, ours on each benchmark's own option counts. On a GPU server (vLLM), batch-level numerics can change a greedy reasoning path: Decido-1-Max's top answer changed on 8% of 50 repeated requests there; the CPU and Mac GPU runtimes are deterministic.</p>

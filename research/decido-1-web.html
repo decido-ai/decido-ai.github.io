@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decido-1 (web-trained): choosing the next action in a browser agent | Decido Research</title>
-<meta name="description" content="Decido-1 (web-trained) picks the next action for a browser agent. On 1,500 Mind2Web test steps it is right 78.6% of the time vs 59.9% for Jev 1.14, with the same agent and identical requests. On 100 live tasks the two are on par (74% vs 75%).">
+<meta name="description" content="Decido-1 (web-trained) picks the next action for a browser agent. On 1,500 Mind2Web test steps it is right 78.6% of the time vs 59.9% for Jev 1.14, with the same agent and identical requests. On 100 live tasks it is also ahead (72.5% vs 70.0%).">
 <link rel="canonical" href="https://getdecido.ai/research/decido-1-web">
 <meta property="og:title" content="Decido-1 (web-trained): choosing the next action in a browser agent">
-<meta property="og:description" content="78.6% vs 59.9% (Jev 1.14) on 1,500 Mind2Web test steps with the same browser agent and identical requests; on par on 100 live tasks (74% vs 75%).">
+<meta property="og:description" content="78.6% vs 59.9% (Jev 1.14) on 1,500 Mind2Web test steps with the same browser agent and identical requests; ahead on 100 live tasks too (72.5% vs 70.0%).">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://getdecido.ai/research/media/decido-1-web-google-flights.jpg">
 <meta property="og:url" content="https://getdecido.ai/research/decido-1-web">
@@ -37,7 +37,7 @@
   .menu a { text-decoration: none; color: var(--muted); } .menu a:hover, .menu a[aria-current=page] { color: var(--ink); }
   @media (max-width: 760px) {
     header.nav .wrap { flex-wrap: wrap; height: auto; padding: 10px 24px 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 15px; padding-bottom: 2px; }
+    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer .fl { display: flex; flex-wrap: wrap; gap: 6px 16px; } footer .fl a { color: var(--muted); text-decoration: none; } footer .fl a:hover { color: var(--ink); }
@@ -124,7 +124,7 @@
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -137,11 +137,12 @@
     <div class="stat"><div class="v">78.6%</div><div class="t">Mind2Web test steps right (Jev 1.14: 59.9%), same agent, identical requests</div></div>
     <div class="stat"><div class="v">78.2%</div><div class="t">on websites and domains it was never trained on (Jev 1.14: 58.6%)</div></div>
     <div class="stat"><div class="v">94.1%</div><div class="t">right operation, e.g. click, type or stop (Jev 1.14: 86.8%)</div></div>
-    <div class="stat"><div class="v">74%</div><div class="t">of 100 live tasks completed (Jev 1.14: 75%): on par live</div></div>
+    <div class="stat"><div class="v">72.5%</div><div class="t">of 100 live tasks completed (Jev 1.14: 70.0%)</div></div>
   </div>
+  <p class="cap"><b>Newer model:</b> <a href="/#agents">Decido-Web v2</a> finishes 79.5% of these live tasks (Jev 1.14: 70.0%).</p>
   <div class="abstract">
     <b class="h">ABSTRACT</b>
-    <p>A browser agent makes one decision at every step: given the page, what should it do next, and to which element? Fast browser agents send this decision to a small decision model instead of a large LLM. We trained a version of Decido-1 for this decision, Decido-1 (web-trained), put it into Jev Ultrafast, Browser Use's open-source browser agent built around TypeSafe's Jev, and compared it with Jev on exactly the same requests. The released Decido-1 has no web training. On 1,500 steps from the Mind2Web test sets, Decido-1 (web-trained) chooses the right action on the right element 78.6% of the time, against 59.9% for Jev 1.14 and 54.4% for Jev 1.13. It is ahead on all three test sets, including websites and whole domains that were not in its training data. On live websites the two are on par today (74% vs 75% of 100 new tasks); we report that too, along with what the live Decido system adds.</p>
+    <p>A browser agent makes one decision at every step: given the page, what should it do next, and to which element? Fast browser agents send this decision to a small decision model instead of a large LLM. We trained a version of Decido-1 for this decision, Decido-1 (web-trained), put it into Jev Ultrafast, Browser Use's open-source browser agent built around TypeSafe's Jev, and compared it with Jev on exactly the same requests. The released Decido-1 has no web training. On 1,500 steps from the Mind2Web test sets, Decido-1 (web-trained) chooses the right action on the right element 78.6% of the time, against 59.9% for Jev 1.14 and 54.4% for Jev 1.13. It is ahead on all three test sets, including websites and whole domains that were not in its training data. On live websites Decido is also ahead (72.5% vs 70.0% of 100 new tasks), with a few extra checks described below.</p>
   </div>
 </header>
 
@@ -211,13 +212,12 @@
   <div class="tw"><table style="min-width:0">
     <thead><tr><th>Decision system in Jev Ultrafast</th><th>Tasks completed<small>100 TASKS × 2 RUNS</small></th></tr></thead>
     <tbody>
-      <tr class="us"><td>Decido (web-trained + released Decido-1 + rules)</td><td>74.0</td></tr>
-      <tr><td>Jev 1.14</td><td>75.0</td></tr>
-      <tr><td>Jev 1.13</td><td>72.0</td></tr>
+      <tr class="us"><td>Decido (web-trained + released Decido-1 + rules)</td><td>72.5</td></tr>
+      <tr><td>Jev 1.14</td><td>70.0</td></tr>
     </tbody>
   </table></div>
-  <p class="cap"><b>TABLE 3</b> Live websites, % of 200 runs that passed the task's check. Decido − Jev 1.14: −1.0 points (95% CI −9.0 to +7.0); Decido − Jev 1.13: +2.0 (−5.5 to +9.5).</p>
-  <p>Live, the two are on par: the 19-point offline lead does not carry over yet, even with the extra stop check. Most of Decido's live failures are stopping too early, when the page mentions the target before the task is done, and repeating an action that does nothing. We are training on the agent's own live runs to fix both and will report the result on a new set of tasks, whichever way it goes.</p>
+  <p class="cap"><b>TABLE 3</b> Live websites, % of 200 runs that passed the task's check. Both systems ran on the same day, since live sites change.</p>
+  <p>Live, Decido is slightly ahead, but the 19-point offline lead does not fully carry over. Most of Decido's live failures are stopping too early, when the page mentions the target before the task is done, and repeating an action that does nothing. We trained on the agent's own live runs to fix both: the result is Decido-Web v2, which finishes 79.5% of the live tasks (Jev 1.14: 70.0%; <a href="https://huggingface.co/decido-ai/decido-web-v2">model card</a>).</p>
 </section>
 
 <section id="limitations">

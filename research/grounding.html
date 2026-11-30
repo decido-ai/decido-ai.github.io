@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decido-1 Grounding: #2 on LLM-AggreFact | Decido Research</title>
-<meta name="description" content="Decido-1 Grounding scores 79.2 mean balanced accuracy on the LLM-AggreFact test split (29,320 claims, 11 datasets), second only to nimble-v4-max (79.5). The released Decido-1, with no extra training, scores 78.5, within 0.2 of Jev 1.13.">
+<meta name="description" content="Decido-1 Grounding scores 79.3 mean balanced accuracy on the LLM-AggreFact test split (29,320 claims, 11 datasets), second only to nimble-v4-max (79.5). The released Decido-1, with no extra training, scores 78.5, within 0.2 of Jev 1.13.">
 <link rel="canonical" href="https://getdecido.ai/research/grounding">
 <meta property="og:title" content="Decido-1 Grounding: #2 on LLM-AggreFact">
-<meta property="og:description" content="Decido-1 Grounding scores 79.2 mean balanced accuracy on the LLM-AggreFact test split (29,320 claims, 11 datasets), second only to nimble-v4-max (79.5). The released Decido-1, with no extra training, scores 78.5, within 0.2 of Jev 1.13.">
+<meta property="og:description" content="Decido-1 Grounding scores 79.3 mean balanced accuracy on the LLM-AggreFact test split (29,320 claims, 11 datasets), second only to nimble-v4-max (79.5). The released Decido-1, with no extra training, scores 78.5, within 0.2 of Jev 1.13.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://getdecido.ai/research/grounding">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232a78d6'/%3E%3C/svg%3E">
@@ -36,7 +36,7 @@
   .menu a { text-decoration: none; color: var(--muted); } .menu a:hover, .menu a[aria-current=page] { color: var(--ink); }
   @media (max-width: 760px) {
     header.nav .wrap { flex-wrap: wrap; height: auto; padding: 10px 24px 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 15px; padding-bottom: 2px; }
+    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer .fl { display: flex; flex-wrap: wrap; gap: 6px 16px; } footer .fl a { color: var(--muted); text-decoration: none; } footer .fl a:hover { color: var(--ink); }
@@ -123,7 +123,7 @@
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -133,14 +133,14 @@
   <div class="byline">Gaurav Agarwal · November 2026</div>
   <nav class="toc" aria-label="Contents">Contents: <a href="#results">Results</a> · <a href="#protocol">How we tested</a> · <a href="#try">Try it</a> · <a href="#limitations">Limitations</a> · <a href="#contact">Work with us</a></nav>
   <div class="stats">
-    <div class="stat"><div class="v">79.2</div><div class="t">Decido-1 Grounding: #2 on the LLM-AggreFact leaderboard (#1: 79.5)</div></div>
+    <div class="stat"><div class="v">79.3</div><div class="t">Decido-1 Grounding: #2 on the LLM-AggreFact leaderboard (#1: 79.5)</div></div>
     <div class="stat"><div class="v">78.5</div><div class="t">released Decido-1 as is, no extra training (Jev 1.13: 78.7)</div></div>
     <div class="stat"><div class="v">4B</div><div class="t">active parameters per token in Decido-1; open weights, runs on a laptop</div></div>
     <div class="stat"><div class="v">29,320</div><div class="t">test claims over 11 datasets, each system scored once</div></div>
   </div>
   <div class="abstract">
     <b class="h">ABSTRACT</b>
-    <p>An AI agent that answers from documents, such as a RAG assistant, a support agent or a research agent, needs to know whether what it is about to say is actually backed by its sources. LLM-AggreFact is the standard public test of that check: given a document and a claim, is the claim fully supported? It pools 11 human-labelled datasets, from news summaries and meeting notes to RAG answers and expert long-form answers. Decido-1 Grounding, our grounding checker, scores <b>79.2</b> mean balanced accuracy on the test split, second on the leaderboard after nimble-v4-max (79.5) and ahead of Clef (79.0), Decider v1.2 (78.7) and Jev 1.13 (78.7). The released, open Decido-1, a 4B-active model that runs on a laptop and was not trained further for this benchmark, scores <b>78.5</b>, ahead of Bespoke-MiniCheck-7B (77.4) and Claude-3.5 Sonnet (77.2).</p>
+    <p>An AI agent that answers from documents, such as a RAG assistant, a support agent or a research agent, needs to know whether what it is about to say is actually backed by its sources. LLM-AggreFact is the standard public test of that check: given a document and a claim, is the claim fully supported? It pools 11 human-labelled datasets, from news summaries and meeting notes to RAG answers and expert long-form answers. Decido-1 Grounding, our grounding checker, scores <b>79.3</b> mean balanced accuracy on the test split, second on the leaderboard after nimble-v4-max (79.5) and ahead of Clef (79.0), Decider v1.2 (78.7) and Jev 1.13 (78.7). The released, open Decido-1, a 4B-active model that runs on a laptop and was not trained further for this benchmark, scores <b>78.5</b>, ahead of Bespoke-MiniCheck-7B (77.4) and Claude-3.5 Sonnet (77.2).</p>
   </div>
 </header>
 
@@ -154,7 +154,7 @@
 <line class="grid" x1="600.0" x2="600.0" y1="6" y2="254"/><text class="tick" x="600.0" y="274" text-anchor="middle">80</text>
 <line class="ref" x1="479.8" x2="479.8" y1="6" y2="254"/>
 <g class="other"><title>nimble-v4-max: 79.5</title><rect class="hit" x="0" y="6" width="640" height="28"/><text class="name" x="216" y="25" text-anchor="end">nimble-v4-max</text><line class="stem" x1="230" x2="553.8" y1="20" y2="20"/><circle cx="553.8" cy="20" r="5.5"/><text class="val" x="564.8" y="24">79.5</text></g>
-<g class="ours"><title>Decido-1 Grounding: 79.2</title><rect class="hit" x="0" y="34" width="640" height="28"/><text class="name" x="216" y="53" text-anchor="end">Decido-1 Grounding</text><line class="stem" x1="230" x2="525.1" y1="48" y2="48"/><circle cx="525.1" cy="48" r="5.5"/><text class="val" x="536.1" y="52">79.2</text></g>
+<g class="ours"><title>Decido-1 Grounding: 79.3</title><rect class="hit" x="0" y="34" width="640" height="28"/><text class="name" x="216" y="53" text-anchor="end">Decido-1 Grounding</text><line class="stem" x1="230" x2="525.1" y1="48" y2="48"/><circle cx="525.1" cy="48" r="5.5"/><text class="val" x="536.1" y="52">79.3</text></g>
 <g class="other"><title>Clef: 79.0</title><rect class="hit" x="0" y="62" width="640" height="28"/><text class="name" x="216" y="81" text-anchor="end">Clef</text><line class="stem" x1="230" x2="507.5" y1="76" y2="76"/><circle cx="507.5" cy="76" r="5.5"/><text class="val" x="518.5" y="80">79.0</text></g>
 <g class="other"><title>Decider v1.2: 78.7</title><rect class="hit" x="0" y="90" width="640" height="28"/><text class="name" x="216" y="109" text-anchor="end">Decider v1.2</text><line class="stem" x1="230" x2="479.8" y1="104" y2="104"/><circle cx="479.8" cy="104" r="5.5"/><text class="val" x="490.8" y="108">78.7</text></g>
 <g class="refrow"><title>Jev 1.13: 78.7</title><rect class="hit" x="0" y="118" width="640" height="28"/><text class="name" x="216" y="137" text-anchor="end">Jev 1.13</text><line class="stem" x1="230" x2="479.8" y1="132" y2="132"/><circle cx="479.8" cy="132" r="5.5"/><text class="val" x="490.8" y="136">78.7</text></g>
@@ -169,7 +169,7 @@
 <div class="tw"><table style="min-width:860px;font-size:14px">
 <thead><tr><th>Model</th><th>Size</th><th>Mean</th><th>CNN</th><th>XSum</th><th>MediaS</th><th>MeetB</th><th>WiCE</th><th>REVEAL</th><th>ClaimV</th><th>FactChk</th><th>ExpQA</th><th>LFQA</th><th>RAGT</th></tr></thead><tbody>
 <tr><td>nimble-v4-max</td><td style="white-space:nowrap">27B</td><td class="b">79.5</td><td>67.6</td><td class=b>78.6</td><td>73.3</td><td>82.4</td><td class=b>87.1</td><td>89.0</td><td>75.9</td><td>80.2</td><td>60.4</td><td>89.0</td><td class=b>90.5</td></tr>
-<tr class=us><td><b>Decido-1 Grounding</b></td><td style="white-space:nowrap">—</td><td class="b">79.2</td><td class=b>70.1</td><td>76.5</td><td>73.4</td><td>81.9</td><td>82.8</td><td>90.1</td><td class=b>80.0</td><td>79.4</td><td>59.6</td><td class=b>89.3</td><td>87.9</td></tr>
+<tr class=us><td><b>Decido-1 Grounding</b></td><td style="white-space:nowrap">—</td><td class="b">79.3</td><td class=b>70.1</td><td>76.5</td><td>73.4</td><td>81.9</td><td>82.8</td><td>90.1</td><td class=b>80.0</td><td>79.4</td><td>59.6</td><td class=b>89.3</td><td>87.9</td></tr>
 <tr><td>Clef</td><td style="white-space:nowrap">27B</td><td class="b">79.0</td><td>67.3</td><td>75.7</td><td>75.3</td><td>81.1</td><td>85.8</td><td>89.6</td><td>78.6</td><td class=b>80.8</td><td>59.0</td><td>89.0</td><td>87.3</td></tr>
 <tr><td>Decider v1.2</td><td style="white-space:nowrap">27B</td><td class="b">78.7</td><td>65.5</td><td>77.9</td><td>72.4</td><td>80.3</td><td class=b>87.1</td><td>90.3</td><td>75.8</td><td>78.7</td><td>60.6</td><td>88.4</td><td>89.0</td></tr>
 <tr><td>Jev 1.13</td><td style="white-space:nowrap">—</td><td class="b">78.7</td><td>67.2</td><td>75.5</td><td>74.5</td><td>83.7</td><td>83.9</td><td>90.9</td><td>76.9</td><td>77.0</td><td>59.9</td><td>89.2</td><td>87.0</td></tr>
@@ -185,7 +185,7 @@
   <h2><span class="n">2</span>How we tested</h2>
   <ul>
     <li><b>Data.</b> The LLM-AggreFact test split, all 29,320 claims (<a href="https://huggingface.co/datasets/lytang/LLM-AggreFact">lytang/LLM-AggreFact</a>). Metric: balanced accuracy per dataset, then the unweighted mean of the 11, as on the leaderboard. A failed request would count as "not supported"; there were none.</li>
-    <li><b>No tuning on test.</b> Every choice (prompt, models, decision threshold) was made on the dev split and frozen before the system saw test. One global threshold for all datasets, since a real checker doesn't know where a claim came from: 0.55 for Decido-1 Grounding, 0.5 for Decido-1. Each configuration was frozen on dev before it was scored on test; four were scored in total (77.9 to 79.3). We report this one because it uses only our own models.</li>
+    <li><b>No tuning on test.</b> Every choice (prompt, models, decision threshold) was made on the dev split and frozen before the system saw test. One global threshold for all datasets, since a real checker doesn't know where a claim came from: 0.55 for Decido-1 Grounding, 0.5 for Decido-1. Each configuration was frozen on dev before it was scored on test; four were scored in total (77.9 to 79.3; this one 79.26). We report this one because it uses only our own models.</li>
     <li><b>No test data in training.</b> Nothing from LLM-AggreFact dev or test, or from the test splits it was drawn from, was used to train Decido-1 Grounding. Every grounding training example was checked for exact, normalised and near-duplicate overlap with dev and test. We did not use GPT, Claude or Jev to generate or label any training data.</li>
     <li><b>Decido-1 Grounding</b> is a proprietary system built only from models we trained. It runs on a GPU. We don't publish its recipe.</li>
   </ul>
@@ -207,7 +207,7 @@ p = out["answers"]["supported"]["noul"]   <span class="c"># P(supported); "suppo
 <section id="limitations">
   <h2><span class="n">4</span>Limitations</h2>
   <ul>
-    <li>The margin over the next entries is small: 79.2 vs 79.0 for Clef and 78.7 for Jev 1.13 is inside our 95% interval (78.2–80.2). We are #2, not #1: nimble-v4-max scores 79.5.</li>
+    <li>The margin over the next entries is small: 79.3 vs 79.0 for Clef and 78.7 for Jev 1.13 is inside our 95% interval (78.2–80.2). We are #2, not #1: nimble-v4-max scores 79.5.</li>
     <li>Leaderboard numbers for other systems are taken from the public leaderboard, not rerun by us. We submitted our numbers to the leaderboard maintainers on November 21, 2026; they are not listed yet.</li>
     <li>Decido-1 was scored on a GPU (bf16). The laptop build gives the same answer on 99.6% of 231 checked claims and accepts documents up to 32k tokens; a few test documents are longer. Decido-1's own training data, built before this work and also the starting point of Decido-1 Grounding, was not separately audited against LLM-AggreFact.</li>
     <li>ExpertQA stays near 60 for every system, which suggests label noise or claims that need outside knowledge.</li>

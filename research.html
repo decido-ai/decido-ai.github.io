@@ -7,7 +7,7 @@
 <meta name="description" content="Decido research: reports on open, calibrated decision models for AI agents, with results and limitations.">
 <link rel="canonical" href="https://getdecido.ai/research">
 <meta property="og:title" content="Decido Research">
-<meta property="og:description" content="Reports on open, calibrated decision models for AI agents. Latest: Decido 1, 85.4 on a laptop CPU, 89.2 with reasoning, vs 83.9 for Jev 1.13.">
+<meta property="og:description" content="Reports on open, calibrated decision models for AI agents: Decido 1 (85.4 on a laptop CPU, 89.2 with reasoning), vision, browser agents and grounding.">
 <meta property="og:url" content="https://getdecido.ai/research">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141414'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232a78d6'/%3E%3C/svg%3E">
 <style>
@@ -35,7 +35,7 @@
   .menu a { text-decoration: none; color: var(--muted); } .menu a:hover, .menu a[aria-current=page] { color: var(--ink); }
   @media (max-width: 760px) {
     header.nav .wrap { flex-wrap: wrap; height: auto; padding: 10px 24px 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: space-between; gap: 10px; font-size: 15px; padding-bottom: 2px; }
+    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
   }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   footer .fl { display: flex; flex-wrap: wrap; gap: 6px 16px; } footer .fl a { color: var(--muted); text-decoration: none; } footer .fl a:hover { color: var(--ink); }
@@ -133,7 +133,7 @@
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research" aria-current="page">Research</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -147,20 +147,32 @@
     <thead><tr><th>Report</th><th class="when">Date</th></tr></thead>
     <tbody>
       <tr>
-        <td><a class="t" href="/research/grounding">Decido-1 Grounding: #2 on LLM-AggreFact</a><span class="tag new">Latest</span>
-          <div class="d">Is the claim backed by the document? 79.2 mean balanced accuracy on the LLM-AggreFact test split, second only to nimble-v4-max (79.5); the open Decido-1, with no extra training, scores 78.5 (Jev 1.13: 78.7).</div>
+        <td><a class="t" href="https://huggingface.co/decido-ai/decido-vision-v2">Decido-Vision v2 and Vision-1-Fast: decisions about images</a><span class="tag new">New</span>
+          <div class="d">85.2 on a 31-task vision benchmark (Jev 1.14: 84.4): about equal overall, ahead on documents and counting, behind on perception puzzles and fall detection. Results and limits on the model cards.</div>
+          <div class="links"><a href="https://huggingface.co/decido-ai/decido-vision-v2">Vision v2 ↗</a><a href="https://huggingface.co/decido-ai/decido-vision-1-fast">Vision-1-Fast ↗</a><a href="/#vision">Overview</a></div></td>
+        <td class="when">Nov 2026</td>
+      </tr>
+      <tr>
+        <td><a class="t" href="https://huggingface.co/decido-ai/decido-web-v2">Decido-Web v2: a browser agent that finishes more tasks</a><span class="tag new">New</span>
+          <div class="d">79.5% of live web tasks (Jev 1.14: 70.0%) and 78% of Mind2Web steps (Jev 1.14: 60%). With Claude for the hard steps: 89%, equal to Claude alone; 61% vs 37% on our hardest test (with a larger budget).</div>
+          <div class="links"><a href="https://huggingface.co/decido-ai/decido-web-v2">Model card ↗</a><a href="/#agents">Overview</a></div></td>
+        <td class="when">Nov 2026</td>
+      </tr>
+      <tr>
+        <td><a class="t" href="/research/grounding">Decido-1 Grounding: #2 on LLM-AggreFact</a>
+          <div class="d">Is the claim backed by the document? 79.3 mean balanced accuracy on the LLM-AggreFact test split, second only to nimble-v4-max (79.5); the open Decido-1, with no extra training, scores 78.5 (Jev 1.13: 78.7).</div>
           <div class="links"><a href="/research/grounding">Read the report</a><a href="/research/grounding#results">Results</a><a href="/research/grounding#try">Try it</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
       <tr>
         <td><a class="t" href="/research/decido-1-web">Decido-1 (web-trained): choosing the next action in a browser agent</a>
-          <div class="d">Decido inside Browser Use's Jev Ultrafast agent: 78.6% vs 59.9% for Jev 1.14 on 1,500 Mind2Web test steps with identical requests; on par on live websites (74% vs 75%). With a live Google Flights video.</div>
+          <div class="d">Decido inside Browser Use's Jev Ultrafast agent: 78.6% vs 59.9% for Jev 1.14 on 1,500 Mind2Web test steps with identical requests; ahead on live websites too (72.5% vs 70.0%). Successor: Decido-Web v2, 79.5% vs 70.0%. With a live Google Flights video.</div>
           <div class="links"><a href="/research/decido-1-web">Read the report</a><a href="/research/decido-1-web#results">Results</a><a href="/research/decido-1-web#video">Video</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
       <tr>
         <td><a class="t" href="/research/decido-1">Decido 1: calibrated decision models for AI agents</a>
-          <div class="d">Six open models, 0.6B to 26B. 85.4 on the six-benchmark suite on a laptop CPU and 89.2 with reasoning, vs 83.9 for Jev 1.13; bit-identical answers, calibration and limitations.</div>
+          <div class="d">Six open text models. 85.4 on the six-benchmark suite on a laptop CPU and 89.2 with reasoning, vs 83.9 for Jev 1.13; bit-identical answers, calibration and limitations.</div>
           <div class="links"><a href="/research/decido-1">Read the report</a><a href="/research/decido-1#results">Results</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Models ↗</a><a href="https://getdecido.ai/playground">Try it</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
@@ -168,13 +180,13 @@
         <td><span class="t">Case study: decision checks in production voice agents</span>
           <div class="d">Second opinions and step-rule checks on real agent turns, with a design partner.</div>
           </td>
-        <td class="when"></td>
+        <td class="when">coming soon</td>
       </tr>
       <tr class="soon">
         <td><span class="t">Your task next?</span>
           <div class="d">We publish losses too. If you want to see how Decido does on a decision your agents make, send us a note.</div>
           <div class="links"><a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a></div></td>
-        <td class="when"></td>
+        <td class="when">coming soon</td>
       </tr>
     </tbody>
   </table>
