@@ -128,7 +128,7 @@
 
 <main class="wrap doc">
   <h1>Privacy</h1>
-  <p class="upd">Last updated 30 November 2026</p>
+  <p class="upd">Last updated 1 December 2026</p>
   <p>Short version: <b>what you type into the playground is not stored.</b> The open models you download from Hugging Face run on
   your own machine and send us nothing.</p>
   <h2>Playground and hosted API</h2>
@@ -147,14 +147,18 @@
     <li><b>Usage statistics:</b> we keep daily totals only: how many answers, sign-ins, new keys and waiting-line visits
     there were each day, and how many distinct visitors (a number, not who), for up to 400 days. They contain no IP
     addresses, emails, keys, account ids or inputs.</li>
+    <li><b>Page statistics:</b> a small script of ours (<code>/t.js</code>, no third parties) counts, as daily totals, which pages
+    are viewed, where a visit came from (the referring website, or the <code>utm_source</code> tag of a link) and which links,
+    buttons and copy actions are used. It sets no cookies, stores nothing in your browser and sends no identifiers; we keep only
+    the counts, for up to 400 days.</li>
     <li><b>Accounts (for API keys):</b> you sign in with Google. We keep which provider you used, its user id for
     you, your verified email address, and when the account was created
-    and last used. We use this to give each person one account and one key, to enforce the limits, and to contact you about the service if
-    needed. We ask the provider only for your email address (scopes <code>openid email</code>), do not
+    and last used, plus how many API requests the account made each day (kept 90 days). We use this to give each person one account
+    and one key, to enforce the limits, to understand how the API is used, and to contact you about the service if needed. We ask the provider only for your email address (scopes <code>openid email</code>), do not
     keep its access tokens, and do not receive your password. Google learns that you signed in to Decido, under its
     own privacy policy. Signing in sets a strictly necessary session cookie (<code>__Host-dsess</code>, 30 days) and, during
     sign-in only, a 10-minute cookie (<code>__Host-doauth</code>). You can delete your account at any time on the
-    <a href="https://getdecido.ai/playground#api">playground</a>: the account, its keys and sessions are deleted right away (rate-limit
+    <a href="https://getdecido.ai/playground#api">playground</a>: the account, its keys, sessions and daily request counts are deleted right away (rate-limit
     counters expire within about 2 days). Accounts unused for 12 months are deleted automatically. Legal basis: providing the
     service you asked for, and our legitimate interest in preventing abuse.</li>
     <li><b>API keys:</b> a key is shown once and we store only its SHA-256 hash, never the key itself. With it we keep a short
@@ -182,5 +186,6 @@
   <span>© 2026 Decido</span>
   <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
+<script src="/t.js" defer></script>
 </body>
 </html>
