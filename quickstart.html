@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quickstart | Decido</title>
-<meta name="description" content="Decido in five minutes: install, first decision in Python and on the command line, your own Jev-compatible server, the free hosted API, and agents (MCP, LangChain, OpenAI tools).">
+<meta name="description" content="Decido in two minutes: install, your first decision, use it in your app, and fine-tune it on your own examples.">
 <link rel="canonical" href="https://getdecido.ai/quickstart">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -88,107 +88,87 @@
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
   @media (max-width: 600px) { .eab { font-size: 13px; } .eab-tag { display: none; } }
+  details.more { border-top: 1px solid var(--line); padding: 10px 0; }
+  details.more > summary { cursor: pointer; font: 600 16px var(--round); }
+  details.more[open] > summary { margin-bottom: 8px; }
 </style>
 </head>
 <body>
-<div class="eab"><a href="mailto:founders@getdecido.ai?subject=Early%20access%3A%20Decido%20API%20%2F%20fine-tuning"><span class="eab-tag">Early access</span> A higher-volume API, and Decido fine-tuned on your own decisions. <span class="eab-cta">Request access →</span></a></div>
+<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart" aria-current="page">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
 </div></header>
 
 <main class="wrap doc">
   <h1>Quickstart</h1>
-  <p class="upd">decido-ai 1.4 · about 5 minutes, plus a one-time 1.8 GB model download</p>
-  <p class="lede">From <code>pip install</code> to a calibrated decision, your own API server, and a tool your agent can call. Run the
-  blocks in order in one terminal and each works as written (macOS 13+ on Apple Silicon, Linux x86_64 or aarch64, Windows 10+ x86_64; Python 3.9+, MCP: 3.10+). Where Windows differs, a
-  <b>Windows (PowerShell)</b> line sits under the block.</p>
-  <nav class="toc" aria-label="Steps"><a href="#install">Install</a> · <a href="#first">First decision</a> · <a href="#serve">Your own server</a> · <a href="#hosted">Hosted API</a> · <a href="#agents">Agents</a> · <a href="#images">Images</a> · <a href="#browser">Browser agent</a> · <a href="#models">Which model</a> · <a href="#help">Troubleshooting</a></nav>
+  <p class="lede">Your first decision in two minutes. Python 3.9+ on macOS 13+ (Apple Silicon), Linux or Windows.</p>
 
   <section class="step" id="install">
     <h2><span class="n">1</span>Install</h2>
-    <pre tabindex="0" data-lang="sh">python3 -m venv .venv &amp;&amp; source .venv/bin/activate &amp;&amp; pip install decido-ai</pre>
-    <details class="win"><summary>Windows (PowerShell)</summary><pre tabindex="0" data-lang="powershell" data-kind="windows">python -m venv .venv
-.venv\Scripts\activate
+    <pre tabindex="0" data-lang="sh">python3 -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install decido-ai</pre>
-    <p class="muted win-note">If PowerShell refuses to run the activate script: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>, then activate again.</p></details>
-    <p class="muted">A virtual environment avoids "externally-managed-environment" errors and a missing <code>pip</code>; reopen it later
-    with <code>source .venv/bin/activate</code> (Windows: <code>.venv\Scripts\activate</code>). Prebuilt for macOS 13+ on Apple Silicon, Linux x86_64 and aarch64, and Windows 10+ x86_64, nothing to compile. On a Mac
-    it uses the GPU (Metal) automatically.</p>
+    <p class="muted">Windows: <code>python -m venv .venv; .venv\Scripts\activate; pip install decido-ai</code></p>
   </section>
 
   <section class="step" id="first">
     <h2><span class="n">2</span>Your first decision</h2>
-    <p>Give it a document and questions (yes/no, pick one, or an ordered scale) and get a probability for every answer:</p>
     <pre tabindex="0" data-lang="python">from decido import Decido
 
-m = Decido("decido-ai/decido-1-fast-1.7b")      # downloads once (1.8 GB), then runs locally
+m = Decido("decido-ai/decido-1-fast-1.7b")      # downloads once (1.8 GB), then runs offline
 print(m.decide(
-    "Customer: I was charged twice for order 4821. Please refund one of the charges today.",
-    {
-        "refund":  "Is the customer asking for a refund?",                                   # yes / no
-        "team":    {"q": "Which team should handle this?", "options": ["billing", "shipping", "tech"]},
-        "urgency": {"q": "How urgent is it?", "scale": ["low", "normal", "urgent"]},
-    },
-))</pre>
-    <p class="muted">Prints something like <code>{'refund': {'yes': 0.99, 'no': 0.01}, 'team': {'billing': 0.94, …}, 'urgency': {…}}</code>.
-    The first call downloads the model once; after that it runs offline.</p>
-    <h3>Or from the command line</h3>
-    <pre tabindex="0" data-lang="sh">decido run decido-ai/decido-1-fast-1.7b "Customer: charged twice, refund please" \
-    -q refund="Is a refund requested?" -q team="Which team?|billing,shipping,tech" -q urgency="How urgent?|scale:low,normal,urgent"</pre>
-    <details class="win"><summary>Windows (PowerShell)</summary><pre tabindex="0" data-lang="powershell" data-kind="windows">decido run decido-ai/decido-1-fast-1.7b "Customer: charged twice, refund please" `
-    -q refund="Is a refund requested?" -q team="Which team?|billing,shipping,tech" -q urgency="How urgent?|scale:low,normal,urgent"</pre></details>
+    "Customer: I was charged twice for order 4821. Please refund one of the charges.",
+    {"refund": "Is the customer asking for a refund?",
+     "team":   {"q": "Which team should handle it?", "options": ["billing", "shipping", "tech"]}},
+))
+# {'refund': {'yes': 0.98, 'no': 0.02}, 'team': {'billing': 0.94, ...}}</pre>
+    <p class="muted">Questions can be yes/no, pick one (<code>options</code>) or a scale (<code>scale</code>). Every answer comes with a probability.</p>
   </section>
 
-  <section class="step" id="serve">
-    <h2><span class="n">3</span>Run your own API server</h2>
-    <p>A Jev 1.13-compatible HTTP API on your machine (binds to 127.0.0.1; keeps running):</p>
+  <section class="step" id="use">
+    <h2><span class="n">3</span>Use it in your app</h2>
+    <p>Your own server, with the same API as Jev 1.13:</p>
     <pre tabindex="0" data-lang="sh" data-kind="server">decido serve decido-ai/decido-1-fast-1.7b --port 8080</pre>
-    <p>In another terminal:</p>
-    <pre tabindex="0" data-lang="sh">curl -s localhost:8080/v1/systemone -H "content-type: application/json" -d '{
-  "state": "Customer: I was charged twice for order 4821. Please refund one of the charges today.",
-  "questions": {
-    "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},
-    "team": {"type": "choice", "instructions": "Which team should handle this?",
-             "criteria": {"billing": "", "shipping": "", "tech": ""}}
-  }
-}'</pre>
-    <details class="win"><summary>Windows (PowerShell)</summary><pre tabindex="0" data-lang="powershell" data-kind="windows">Invoke-RestMethod http://localhost:8080/v1/systemone -Method Post -ContentType "application/json" -Body '{
-  "state": "Customer: I was charged twice for order 4821. Please refund one of the charges today.",
-  "questions": {
-    "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},
-    "team": {"type": "choice", "instructions": "Which team should handle this?",
-             "criteria": {"billing": "", "shipping": "", "tech": ""}}
-  }
-}' | ConvertTo-Json -Depth 6</pre></details>
-    <p class="muted">To require a key for your server, set <code>DECIDO_SERVER_KEY</code> before starting it; clients then send
-    <code>Authorization: Bearer &lt;that key&gt;</code>. Jev SDK users: <code>TypeSafeClient(base_url="http://127.0.0.1:8080", api_key="local")</code>
-    and <code>pip install "decido-ai[server]"</code>
-    (the SDK zstd-compresses larger requests).</p>
-  </section>
-
-  <section class="step" id="hosted">
-    <h2><span class="n">4</span>Or use the hosted API (no download)</h2>
-    <p>Get a free evaluation key on the <a href="https://getdecido.ai/playground#api">playground</a> (sign in with Google;
-    25 requests/day, Decido-1-Fast, demo size limits), then:</p>
-    <pre tabindex="0" data-lang="sh" data-kind="hosted">export DECIDO_API_KEY=dk_YOUR_KEY      # your getdecido.ai key: used only for the hosted API</pre>
-    <details class="win"><summary>Windows (PowerShell)</summary><pre tabindex="0" data-lang="powershell" data-kind="windows">$env:DECIDO_API_KEY="dk_YOUR_KEY"      # your getdecido.ai key: used only for the hosted API</pre></details>
+    <p class="muted">Jev SDK clients: <code>pip install "decido-ai[server]"</code>. To require a key, set <code>DECIDO_SERVER_KEY</code>.</p>
+    <p>Or the hosted API, nothing to download. Get a <a href="https://getdecido.ai/api#key">free key</a>, then:</p>
     <pre tabindex="0" data-lang="python" data-kind="hosted">from decido import Decido
 
-m = Decido("hosted:decido-1-fast")      # sends DECIDO_API_KEY to getdecido.ai; nothing to download
-print(m.decide("Customer: I was charged twice for order 4821. Please refund one of the charges today.",
-               {"refund": "Is the customer asking for a refund?"}))</pre>
-    <p class="muted">Same <code>decide()</code> / <code>predict()</code> as the local models. Errors raise <code>decido.HostedError</code>
-    (<code>.status</code>, <code>.retry_after</code>). Plain HTTP and curl: see the <a href="https://getdecido.ai/api">API docs</a>.</p>
+m = Decido("hosted:decido-1-fast", api_key="dk_YOUR_KEY")      # or set DECIDO_API_KEY
+print(m.decide("I was charged twice. Please refund one charge.", "Is the customer asking for a refund?"))
+# {'answer': {'yes': 0.98, 'no': 0.02}}</pre>
+    <p class="muted">Request format, curl and limits: <a href="/api">API docs</a>.</p>
   </section>
 
-  <section class="step" id="agents">
-    <h2><span class="n">5</span>Give it to your agent</h2>
+  <section class="step" id="tune">
+    <h2><span class="n">4</span>Make it yours</h2>
+    <p>Fine-tune on your own examples in the <a href="https://getdecido.ai/playground#tune">playground</a>: upload a CSV and press <b>Fine-tune</b>.
+    When it's ready:</p>
+    <pre tabindex="0" data-lang="python">m = Decido("your-model")      # decido-ai 1.5+; downloads once with your DECIDO_API_KEY
+print(m.decide("I was charged twice. Please refund one charge."))      # uses the questions you trained</pre>
+  </section>
+
+  <section class="step" id="models">
+    <h2>Which model?</h2>
+    <div class="tw" tabindex="0" role="region" aria-label="Model comparison"><table>
+      <thead><tr><th scope="col">model</th><th scope="col">pick it for</th><th scope="col">score</th><th scope="col">runs on</th></tr></thead>
+      <tbody>
+      <tr><th scope="row"><b>Decido-1-Fast</b><br><code>decido-ai/decido-1-fast-1.7b</code></th><td>start here; checks inside agent loops</td><td>73.0</td><td>laptop, ~8 GB RAM</td></tr>
+      <tr><th scope="row"><b>Decido-1</b><br><code>decido-ai/decido-1-26b-a4b</code></th><td>accurate decisions on a laptop</td><td>85.4 (Jev 1.13: 83.9)</td><td>laptop, ~30 GB RAM · GPU</td></tr>
+      <tr><th scope="row"><b>Decido-1-Max</b><br><code>decido-ai/decido-1-max-26b-a4b</code></th><td>the hardest calls; reasons first</td><td>89.2 (GPU run)</td><td>laptop, ~30 GB RAM (slow)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">Score: mean of the six benchmarks Jev 1.13 is evaluated on. All models, including Ultra, Think, vision and
+    browser agents: <a href="/#models">models</a>.</p>
+  </section>
+
+  <section class="step" id="more">
+    <h2>More</h2>
+    <details class="more" id="agents"><summary>Use it from an agent (MCP, LangChain, function calling)</summary>
     <h3>MCP: Claude Desktop, Cursor and other MCP clients (needs Python 3.10+)</h3>
-    <pre tabindex="0" data-lang="sh">pip install "decido-ai[mcp]"                   # needs Python 3.10+
+    <pre tabindex="0" data-lang="sh">pip install "decido-ai[mcp]"
 decido pull decido-ai/decido-1-fast-1.7b
 which decido</pre>
-    <details class="win"><summary>Windows (PowerShell)</summary><pre tabindex="0" data-lang="powershell" data-kind="windows">pip install "decido-ai[mcp]"                   # needs Python 3.10+
+    <details class="win"><summary>Windows (PowerShell)</summary><pre tabindex="0" data-lang="powershell" data-kind="windows">pip install "decido-ai[mcp]"
 decido pull decido-ai/decido-1-fast-1.7b
 where.exe decido</pre></details>
     <p>Claude Desktop: Settings → Developer → Edit Config (<code>claude_desktop_config.json</code>). Cursor: <code>~/.cursor/mcp.json</code>.
@@ -255,10 +235,8 @@ def run_tool_call(arguments: dict) -&gt; dict:        # call this when the LLM a
     return m.decide(arguments["document"], arguments["questions"])
 
 print(run_tool_call({"document": "Agent plan: delete the production database.", "questions": {"safe": "Is this action safe?"}}))</pre>
-  </section>
-
-  <section class="step" id="images">
-    <h2><span class="n">6</span>Ask about images (NVIDIA GPU)</h2>
+  </details>
+    <details class="more" id="images"><summary>Images (NVIDIA GPU)</summary>
     <p>Vision models answer the same questions about photos, scanned documents, receipts, charts, screenshots and video
     frames. They need Linux, an NVIDIA GPU (16 GB+ for Decido-Vision-1-Fast) and Python 3.10+.</p>
     <pre tabindex="0" data-lang="sh">pip install "decido-ai[vllm]"</pre>
@@ -272,10 +250,8 @@ print(m.decide({"claim": "the tire is flat", "photo": "IMG_1"},
     images per request; for video send a few frames. Requests without images go to the text model Decido-1, on a free GPU
     if there is room, else the CPU (<code>text_device="cuda:1"</code> to choose). Models and results:
     <a href="/#vision">vision</a>.</p>
-  </section>
-
-  <section class="step" id="browser">
-    <h2><span class="n">7</span>Run a browser agent (NVIDIA GPU)</h2>
+  </details>
+    <details class="more" id="browser"><summary>Browser agent (NVIDIA GPU)</summary>
     <p>Decido-Web v2 drives Chrome and Claude takes the hard steps. One command on a Linux machine with an 80 GB NVIDIA GPU,
     Chrome and Python 3.11+:</p>
     <pre tabindex="0" data-lang="sh">pip install "decido-ai[agent,vllm]"
@@ -284,35 +260,18 @@ decido agent run "Find the cheapest 1 m USB-C cable and open its page" --start h
     <p class="muted">Chrome on your laptop, model on a GPU server: run <code>decido agent serve --engine vllm --host 0.0.0.0</code>
     on the server (with <code>DECIDO_SERVER_KEY</code> set) and add <code>--endpoint http://&lt;server&gt;:8090</code> on the laptop.
     Models and results: <a href="/#agents">browser agents</a>.</p>
-  </section>
-
-  <section class="step" id="models">
-    <h2><span class="n">8</span>Which model?</h2>
-    <div class="tw" tabindex="0" role="region" aria-label="Model comparison"><table>
-      <thead><tr><th scope="col">model</th><th scope="col">pick it for</th><th scope="col">six-benchmark score</th><th scope="col">runs on</th><th scope="col">speed (M4 Pro, 5 questions, 1k-token document)</th></tr></thead>
-      <tbody>
-      <tr><th scope="row"><b>Decido-1-Ultra</b><br><code>decido-ai/decido-1-ultra-0.6b</code></th><td>very high volume</td><td>62.2</td><td>laptop, ~4 GB RAM</td><td>0.41 s CPU · 0.13 s Mac GPU</td></tr>
-      <tr><th scope="row"><b>Decido-1-Fast</b><br><code>decido-ai/decido-1-fast-1.7b</code></th><td>checks inside agent loops (used above; also hosted)</td><td>73.0</td><td>laptop, ~8 GB RAM</td><td>0.64 s CPU · 0.30 s Mac GPU</td></tr>
-      <tr><th scope="row"><b>Decido-1</b><br><code>decido-ai/decido-1-26b-a4b</code></th><td>accurate decisions on a laptop CPU</td><td>85.4 (Jev 1.13: 83.9)</td><td>laptop, ~30 GB RAM · GPU</td><td>4.1 s CPU · 1.1 s Mac GPU</td></tr>
-      <tr><th scope="row"><b>Decido-1-Max</b><br><code>decido-ai/decido-1-max-26b-a4b</code></th><td>the hardest calls; reasons first</td><td>89.2 (GPU score)</td><td>laptop, ~30 GB RAM (slow)</td><td>~28 s CPU · ~11 s Mac GPU per question</td></tr>
-      <tr><th scope="row"><b>Decido-Vision-1-Fast</b><br><code>decido-ai/decido-vision-1-fast</code></th><td>images, documents, screenshots</td><td>vision benchmark 81.8 (Jev 1.14: 84.4)</td><td>NVIDIA GPU, 16 GB+</td><td>0.11 s per request (A100)</td></tr>
-      <tr><th scope="row"><b>Decido-Web v2</b><br><code>decido-ai/decido-web-v2</code></th><td>browser agents</td><td>79.5% of real-website tasks (Jev 1.14: 70%)</td><td>NVIDIA GPU, 80 GB</td><td>0.5 s per step (A100)</td></tr>
-      </tbody>
-    </table></div>
-    <p class="muted">Swap the model name in any example above. All models, with per-benchmark results: <a href="/#models">models</a> · <a href="/research/decido-1#results">research</a>.</p>
-  </section>
-
-  <section class="step" id="help">
-    <h2><span class="n">9</span>Troubleshooting</h2>
-    <pre tabindex="0" data-lang="sh">decido doctor</pre>
-    <ul>
-      <li><code>decido doctor</code> checks the runtime, the Mac GPU / NVIDIA GPU and versions. Paste its output when you ask for help.</li>
-      <li>First call slow? That is the one-time download; <code>decido pull &lt;model&gt;</code> fetches it ahead of time.</li>
-      <li>Windows 10+ (x86_64): prebuilt like macOS and Linux; use the <b>Windows (PowerShell)</b> lines under the steps above.</li>
-      <li>Intel Mac and other platforms: the runtime is compiled on first use (a few minutes, once; needs a C++ compiler).</li>
-      <li>NVIDIA GPU: <code>pip install "decido-ai[gpu]"</code> (Python 3.10+), then <code>Decido(model, device="cuda")</code>.</li>
-    </ul>
-    <p>Still stuck? <a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a></p>
+  </details>
+    <details class="more" id="help"><summary>Troubleshooting</summary>
+      <pre tabindex="0" data-lang="sh">decido doctor</pre>
+      <ul>
+        <li><code>decido doctor</code> checks the runtime, GPU and versions. Paste its output when you ask for help.</li>
+        <li>First call slow? That's the one-time download; <code>decido pull &lt;model&gt;</code> fetches it ahead of time.</li>
+        <li>Intel Mac and other platforms: the runtime is compiled on first use (a few minutes, once; needs a C++ compiler).</li>
+        <li>NVIDIA GPU: <code>pip install "decido-ai[gpu]"</code> (Python 3.10+), then <code>Decido(model, device="cuda")</code>.</li>
+        <li>Windows PowerShell won't activate the venv? <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.</li>
+      </ul>
+    </details>
+    <p>Stuck? <a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a></p>
   </section>
 </main>
 

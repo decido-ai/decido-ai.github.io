@@ -122,15 +122,15 @@
 </style>
 </head>
 <body>
-<div class="eab"><a href="mailto:founders@getdecido.ai?subject=Early%20access%3A%20Decido%20API%20%2F%20fine-tuning"><span class="eab-tag">Early access</span> A higher-volume API, and Decido fine-tuned on your own decisions. <span class="eab-cta">Request access →</span></a></div>
+<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/research">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
 </div></header>
 
 <main class="wrap doc">
   <h1>Privacy</h1>
-  <p class="upd">Last updated 1 December 2026</p>
+  <p class="upd">Last updated 3 December 2026</p>
   <p>Short version: <b>what you type into the playground is not stored.</b> The open models you download from Hugging Face run on
   your own machine and send us nothing.</p>
   <h2>Playground and hosted API</h2>
@@ -160,7 +160,7 @@
     keep its access tokens, and do not receive your password. Google learns that you signed in to Decido, under its
     own privacy policy. Signing in sets a strictly necessary session cookie (<code>__Host-dsess</code>, 30 days) and, during
     sign-in only, a 10-minute cookie (<code>__Host-doauth</code>). You can delete your account at any time on the
-    <a href="https://getdecido.ai/playground#api">playground</a>: the account, its keys, sessions and daily request counts are deleted right away (rate-limit
+    <a href="https://getdecido.ai/api#key">API page</a>: the account, its keys, sessions and daily request counts are deleted right away (rate-limit
     counters expire within about 2 days). Accounts unused for 12 months are deleted automatically. Legal basis: providing the
     service you asked for, and our legitimate interest in preventing abuse.</li>
     <li><b>API keys:</b> a key is shown once and we store only its SHA-256 hash, never the key itself. With it we keep a short
@@ -175,9 +175,22 @@
     <li>Please do not paste personal, confidential or regulated data into the public playground. For sensitive data, run
     Decido locally (<code>pip install decido-ai</code>); then nothing leaves your machine.</li>
   </ul>
+  <h2>Fine-tuning (“Make it yours” in the playground, and /fine-tune)</h2>
+  <ul>
+    <li><b>What we receive:</b> your model's name, your questions and notes, and your data: an uploaded file, or your Langfuse
+    address, keys and the name of the step we should read.</li>
+    <li><b>What we use it for:</b> only to train and test your model. Your data is not used for any other customer's model or
+    for our other models unless you agree in writing.</li>
+    <li><b>Where it is kept:</b> uploads in Cloudflare R2 (private, encrypted at rest); Langfuse secret keys are additionally
+    encrypted by us. Training runs on GPU servers we control.</li>
+    <li><b>How long:</b> raw data and Langfuse keys are deleted 90 days after your model is delivered (or 90 days after the last
+    change, if it was never delivered). Your model is kept until you delete it, and only your account's API key can download it.</li>
+    <li><b>Deleting:</b> “Delete” on a model’s card removes its data, keys and the model. Deleting your
+    account removes all of your models and their data.</li>
+  </ul>
   <h2>Local use</h2>
-  <p>The <code>decido-ai</code> package downloads model files from Hugging Face (subject to Hugging Face's privacy policy) and
-  then runs offline. It contains no telemetry.</p>
+  <p>The <code>decido-ai</code> package downloads model files from Hugging Face (subject to Hugging Face's privacy policy), or
+  your own fine-tuned models from getdecido.ai with your API key, and then runs offline. It contains no telemetry.</p>
   <h2>Email</h2>
   <p>If you write to us, we keep the correspondence to reply and follow up. Ask us any time to delete it.</p>
   <h2>Contact</h2>

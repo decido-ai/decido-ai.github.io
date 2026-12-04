@@ -115,6 +115,16 @@
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
   @media (max-width: 600px) { .eab { font-size: 13px; } .eab-tag { display: none; } }
+  .keycard { border: 1px solid var(--ink); border-radius: 10px; padding: 16px 18px; margin: 18px 0; background: var(--card, #fff); box-shadow: 2px 2px 0 var(--shadow, #1c1b19); }
+  .keycard h2 { margin-top: 0; }
+  .keycard .err { color: var(--warn); font-weight: 500; display: none; margin: 6px 0; } .keycard .err.info { color: var(--ink); }
+  .keycard .hint { color: var(--faint); font-size: 14px; } .keycard .warn { color: var(--warn); }
+  .keyrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+  .keyrow code { font: 13px var(--mono); padding: 6px 8px; background: var(--panel, #fff7e0); border: 1px solid var(--line); border-radius: 6px; word-break: break-all; }
+  .keyrow input { font: 16px var(--mono); padding: 7px 9px; border: 1px solid var(--ink); border-radius: 8px; min-width: 0; flex: 1 1 200px; background: var(--card, #fff); color: var(--ink); }
+  .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+  #signin-google { display: inline-flex; gap: 8px; align-items: center; } #signin-google svg { width: 18px; height: 18px; }
+  .testkey { margin-top: 14px; } .test-out.ok { color: var(--ink); } .test-out.bad { color: var(--warn); }
 </style>
 <style>
   main.doc { max-width: 760px; } main.doc h2 { font: 800 22px var(--round); margin: 30px 0 8px; } main.doc p, main.doc li { color: var(--ink); }
@@ -133,10 +143,10 @@
 </style>
 </head>
 <body>
-<div class="eab"><a href="mailto:founders@getdecido.ai?subject=Early%20access%3A%20Decido%20API%20%2F%20fine-tuning"><span class="eab-tag">Early access</span> A higher-volume API, and Decido fine-tuned on your own decisions. <span class="eab-cta">Request access →</span></a></div>
+<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <header class="nav"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/quickstart">Get started</a><a href="/#models">Models</a><a href="/#vision">Vision</a><a href="/#agents">Browser agents</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api" aria-current="page">API</a><a href="/research">Research</a></nav>
+  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart" aria-current="page">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
 </div></header>
 
 <main class="wrap doc">
@@ -146,7 +156,7 @@
   <code>decido serve</code> and the Jev 1.13 API (TypeSafe's commercial decision API), so the same code runs against this free hosted API, against your own server,
   or locally with <code>pip install decido-ai</code>.</p>
   <p class="note">The hosted API serves one model, <b>Decido-1-Fast</b>. The other Decido models (text, vision and browser-agent) are open weights: run any of them on your own machine with <code>pip install decido-ai</code>, or email <a href="mailto:founders@getdecido.ai?subject=Hosted%20Decido%20models">founders@getdecido.ai</a> for hosted access to the larger models.</p>
-  <p><a class="btn cta" href="https://getdecido.ai/playground#api">Get a free API key</a></p>
+  <p><a class="btn cta" href="https://getdecido.ai/api#key">Get a free API key</a></p>
   <p>New to Decido? The <a href="/quickstart">5-minute quickstart</a> covers the Python client, your own server, the hosted API, agents (MCP, LangChain, OpenAI tools), images and browser agents.</p>
 
   <h2>The model</h2>
@@ -171,7 +181,7 @@ Content-Type: application/json</pre>
   <h2>Authentication</h2>
   <ul>
     <li>Send your key as <code>Authorization: Bearer dk_…</code>. That is the header the Jev / TypeSafe SDKs send.</li>
-    <li>Get a key on the <a href="https://getdecido.ai/playground#api">playground</a>: sign in with Google (we ask only for your email
+    <li>Get a key <a href="https://getdecido.ai/api#key">above</a>: sign in with Google (we ask only for your email
     address from it), one account per person, one active key per account. The key is shown once; we store only its SHA-256 hash, so a lost key cannot be
     recovered, so create a new one (the old one stops working; up to 5 new keys a day).</li>
     <li>The free API is for <b>evaluation</b>: no SLA, small daily limits. For real workloads run Decido yourself
