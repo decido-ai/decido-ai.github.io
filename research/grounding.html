@@ -15,13 +15,13 @@
 <link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <style>
-  :root { --paper: #fffdfa; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --rule: #ece6dc;
-          --accent: #c2410c; --mark: #c2410c; --accent-ink: #a3360a; --accent-soft: #fbeee6; --gray: #8f8d86;
+  :root { --paper: #fffcf3; --panel: #fff7e0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --rule: #e9e3d3;
+          --accent: #2a78d6; --mark: #2a78d6; --accent-ink: #1d5fb3; --accent-soft: #e3edfb; --gray: #8f8d86;
           --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
           --mono: ui-monospace, Menlo, "SF Mono", Consolas, monospace; }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #111111; --panel: #1a1a19; --ink: #ecebe7; --muted: #a6a39b; --faint: #8a877f; --rule: #34332f;
-            --accent: #ff8a4c; --mark: #ff8a4c; --accent-ink: #ffa06b; --accent-soft: #1b2a3d; --gray: #77746d; }
+            --accent: #5b9bea; --mark: #5592e3; --accent-ink: #7fb2f0; --accent-soft: #1b2a3d; --gray: #77746d; }
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 80px; }               /* anchors land below the sticky top bar */
@@ -30,7 +30,7 @@
   a { color: var(--accent-ink); }
   .wrap { max-width: 740px; margin: 0 auto; padding: 0 24px; }
   /* top bar: same as the other pages */
-  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
   header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; max-width: 1080px; padding: 0 28px; margin: 0 auto; }
   .brand { display: flex; align-items: center; gap: 10px; font: 700 19px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .02em; text-decoration: none; color: var(--ink); }
   .brand svg { width: 30px; height: 30px; }
@@ -69,9 +69,9 @@
   table { border-collapse: collapse; width: 100%; font-size: 15.5px; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
   th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: right; vertical-align: top; }
   th:first-child, td:first-child { text-align: left; }
-  thead th { border-top: 1.5px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 600; line-height: 1.3; }
+  thead th { border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); font-weight: 600; line-height: 1.3; }
   thead th small { display: block; font: 11px var(--mono); color: var(--faint); font-weight: 400; }
-  tbody tr:last-child td { border-bottom: 1.5px solid var(--line); }
+  tbody tr:last-child td { border-bottom: 1.5px solid var(--ink); }
   tr.mean td { font-weight: 600; }
   td.b { font-weight: 600; }
   .us { background: var(--accent-soft); }
@@ -98,8 +98,8 @@
 
   pre { font: 13.5px/1.55 var(--mono); background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 6px 0 0; }
   pre .c { color: var(--faint); }
-  .cta { display: inline-block; font: 600 14px var(--serif); padding: 11px 18px; border-radius: 8px; background: #e8590c; color: #1c1b19; border: 1px solid #1c1b19; text-decoration: none; margin: 4px 10px 4px 0; box-shadow: 2px 2px 0 #1c1b19; }
-  .cta.alt { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .cta { display: inline-block; font: 600 14px var(--serif); padding: 11px 18px; border-radius: 8px; background: #ffe27a; color: #1c1b19; border: 1px solid #1c1b19; text-decoration: none; margin: 4px 10px 4px 0; box-shadow: 2px 2px 0 #1c1b19; }
+  .cta.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
   footer { border-top: 1px solid var(--rule); margin-top: 40px; padding: 20px 0 36px; font: 12px var(--mono); color: var(--faint); }
   b, strong { font-weight: 600; }
   /* header edge: a chart axis (baseline + minor ticks every 12px, major every 48px) */
@@ -109,9 +109,9 @@
                 repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
                 repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
-  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
@@ -119,19 +119,19 @@
   .fig .base .stem { stroke: var(--mark); opacity: .45; } .fig .base circle { fill: var(--mark); opacity: .6; }
   figure.vid { margin: 8px 0 0; }
   figure.vid video { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--rule); background: #0c0c10; }
+
 .menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
 .btn:not(.line),.menu .navcta{color:#ffffff !important}.btn.line{color:var(--ink) !important}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-body{font-family:var(--sans)}
-/* minimal style, site-wide */
-:root{--shadow:transparent}
-header.nav{border-bottom:1px solid var(--line) !important}
-header.nav::after{display:none !important}
-textarea,input,select{border-color:#d6cfc3 !important}
-.btn:hover,.btn:active,.chip:hover,.mode:hover{transform:none !important;box-shadow:none !important}
+body{font-family:"Manrope",var(--serif)}
+
+/* site-wide additions (2026-12-09) */
+:root{--paper:#fffdfa;--panel:#f8f5f0;--rule:#ece6dc;--accent:#c2410c;--mark:#c2410c;--accent-ink:#a3360a;--accent-soft:#fbeee6}
+@media (prefers-color-scheme: dark){:root{--paper:#121110;--panel:#1f1d1a;--rule:#302c27;--accent:#ff8a4c;--mark:#ff8a4c;--accent-ink:#ffa06b;--accent-soft:#2a1d15}}
+header.nav::after{display:none !important}header.nav{border-bottom:1px solid var(--rule) !important}
 </style>
 </head>
 <body>
