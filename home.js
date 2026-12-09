@@ -95,3 +95,35 @@ document.documentElement.classList.add("js");
 
 
 
+
+/* ---- race (speed) + sliding dots (accuracy), started when visible */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var race = document.getElementById("race"), again = document.getElementById("race-again"), dots = document.querySelector(".dotplot");
+  function fmt(ms) { return ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s"; }
+  function run() {
+    if (!race) return;
+    var lanes = [].slice.call(race.querySelectorAll(".lane"));
+    if (reduce) { lanes.forEach(function (l) { l.classList.add("done"); }); return; }
+    var t0 = performance.now();
+    lanes.forEach(function (l) { l.classList.remove("done"); l.querySelector(".fill").style.width = "0%"; l.querySelector(".ln-time").textContent = "0 ms"; });
+    (function frame(now) {
+      var el = now - t0, live = false;
+      lanes.forEach(function (l) {
+        var ms = +l.dataset.ms, p = Math.min(1, el / ms);
+        l.querySelector(".fill").style.width = (p * 100).toFixed(1) + "%";
+        l.querySelector(".ln-time").textContent = fmt(Math.min(el, ms));
+        if (p >= 1) l.classList.add("done"); else live = true;
+      });
+      if (live) requestAnimationFrame(frame);
+    })(t0);
+  }
+  if (again) again.addEventListener("click", run);
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (e.target === race) run(); else e.target.classList.add("go");
+      io.unobserve(e.target); }); }, { threshold: 0.4 });
+    if (race) io.observe(race); if (dots) io.observe(dots);
+  } else { run(); if (dots) dots.classList.add("go"); }
+})();
