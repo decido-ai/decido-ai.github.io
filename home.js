@@ -6,9 +6,9 @@ document.documentElement.classList.add("js");
   var EX = [
     { inp: "I was charged twice. Please refund one.", ask: "refund? · which team?", badge: "⚡ 69 ms", kind: "decide",
       rows: [["refund", "yes", 98], ["team", "billing", 89]] },
-    { inp: "Invoice 4471 from Acme Tools. Total due $61.00.", ask: "{vendor, total}", badge: "on your laptop", kind: "json",
+    { inp: "Invoice 4471 from Acme Tools. Total due $61.00.", ask: "{vendor, total}", badge: "", kind: "json",
       lines: [['{ "vendor": ', '"Acme Tools"', ','], ['  "total":  ', '61.0', ' }']] },
-    { inp: "We'll move all 40 seats to the annual plan if the quote arrives by Friday.", ask: "{summary, next_step}", badge: "on your laptop", kind: "json",
+    { inp: "We'll move all 40 seats to the annual plan if the quote arrives by Friday.", ask: "{summary, next_step}", badge: "", kind: "json",
       lines: [['{ "summary":   ', '"Upgrade 40 seats to annual"', ','], ['  "next_step": ', '"Send the quote by Friday"', ' }']] }
   ];
   var tabs = document.querySelectorAll("#demo [role=tab]"), elIn = document.getElementById("demo-in"),
@@ -49,7 +49,7 @@ document.documentElement.classList.add("js");
   }
   function show(i) {
     clear(); cur = i; setTab(i); var ex = EX[i];
-    if (reduce) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.textContent = ""; elOut.appendChild(outDom(ex, false)); badge.textContent = ex.badge; badge.className = "lat on"; return next(6000); }
+    if (reduce) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.textContent = ""; elOut.appendChild(outDom(ex, false)); badge.textContent = ex.badge; badge.className = ex.badge ? "lat on" : "lat"; return next(6000); }
     box.classList.add("fading");
     later(function () {
       box.classList.remove("fading", "thinking"); badge.className = "lat"; elAsk.textContent = ""; elOut.textContent = "";
@@ -69,7 +69,7 @@ document.documentElement.classList.add("js");
                 if (c.classList.contains("drow")) { var p = +c.dataset.p, t0 = performance.now() + (parseInt(c.style.transitionDelay) || 0);
                   c.querySelector("i").style.width = p + "%";
                   (function cnt(now) { var q = Math.max(0, Math.min(1, (now - t0) / 700)); c.querySelector(".dp").textContent = Math.round(p * (1 - Math.pow(1 - q, 3))) + "%"; if (q < 1) requestAnimationFrame(cnt); })(performance.now()); } });
-              badge.textContent = ex.badge; badge.className = "lat on";
+              badge.textContent = ex.badge; badge.className = ex.badge ? "lat on" : "lat";
               if (auto) tabs[cur].classList.add("prog");
             }); });
             next(HOLD);
