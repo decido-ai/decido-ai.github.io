@@ -18,6 +18,23 @@ document.documentElement.classList.add("js");
       elAsk = document.getElementById("demo-ask"), elOut = document.getElementById("demo-out");
   if (!tabs.length || !elIn) return;
   var cur = 0, timers = [], auto = true, paused = false;
+  // reserve the height of the tallest example so the page never jumps while the demo plays (phones stack in/out)
+  var body = document.querySelector("#demo .demo-body");
+  function reserve() {
+    if (!body) return;
+    body.style.minHeight = "";
+    var max = 0, keep = [elIn.innerHTML, elAsk.innerHTML, elOut.innerHTML];
+    EX.forEach(function (ex) {
+      elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.innerHTML = ex.out.join("\n");
+      max = Math.max(max, body.offsetHeight);
+    });
+    elIn.innerHTML = keep[0]; elAsk.innerHTML = keep[1]; elOut.innerHTML = keep[2];
+    if (max) body.style.minHeight = max + "px";
+  }
+  reserve();
+  var rt = null;
+  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(reserve, 200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
   function clear() { timers.forEach(clearTimeout); timers = []; }
   function later(f, ms) { timers.push(setTimeout(f, ms)); }
   function show(i) {
