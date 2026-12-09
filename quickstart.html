@@ -6,22 +6,23 @@
 <title>Quickstart | Decido</title>
 <meta name="description" content="Decido in two minutes: install, your first decision, use it in your app, and fine-tune it on your own examples.">
 <link rel="canonical" href="https://getdecido.ai/quickstart">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root {
-    --bg: #fffcf3; --card: #ffffff; --panel: #fff7e0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #e9e3d3;
-    --accent: #2a78d6; --accent-ink: #1d5fb3; --soft: #b9d1f0; --shadow: #1c1b19; --warn: #b5402a;
-    --yellow: #ffe27a; --blue: #d6e6ff; --pink: #ffd7e1; --mint: #cff2df;
+    --bg: #fffdfa; --card: #ffffff; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #ece6dc;
+    --accent: #c2410c; --accent-ink: #a3360a; --soft: #b9d1f0; --shadow: #1c1b19; --warn: #b5402a;
+    --yellow: #e8590c; --blue: #f8f5f0; --pink: #f8f5f0; --mint: #f8f5f0;
     --round: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17161a; --card: #1f1e23; --panel: #25231f; --ink: #f1efe8; --muted: #b0ada5; --faint: #9a978f; --line: #34322e;
-            --accent: #5592e3; --accent-ink: #8dbbf2; --soft: #2f4a70; --shadow: #000000; --warn: #f08a72;
-            --yellow: #6b5a17; --blue: #22344f; --pink: #4d2a35; --mint: #1f4433; }
+    :root { --bg: #121110; --card: #1a1917; --panel: #1f1d1a; --ink: #f1efe8; --muted: #b0ada5; --faint: #9a978f; --line: #302c27;
+            --accent: #ff8a4c; --accent-ink: #ffa06b; --soft: #2f4a70; --shadow: #000000; --warn: #f08a72;
+            --yellow: #c2410c; --blue: #1f1d1a; --pink: #4d2a35; --mint: #1f4433; }
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 80px; }               /* anchors land below the sticky top bar */
@@ -81,9 +82,9 @@
                 repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
                 repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
-  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
@@ -91,18 +92,24 @@
   details.more { border-top: 1px solid var(--line); padding: 10px 0; }
   details.more > summary { cursor: pointer; font: 600 16px var(--round); }
   details.more[open] > summary { margin-bottom: 8px; }
+.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
+.btn,.menu .navcta{color:#ffffff !important}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font-family:var(--sans)}
 </style>
 </head>
 <body>
-<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart" aria-current="page">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
+  <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
+  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart" aria-current="page">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a><a class="navcta" href="/quickstart">Get started</a></nav>
 </div></header>
 
 <main class="wrap doc">
   <h1>Quickstart</h1>
-  <p class="lede">Your first decision in two minutes. Python 3.9+ on macOS 13+ (Apple Silicon), Linux or Windows.</p>
+  <p class="lede">Your first decision in two minutes. Python 3.9+ on macOS 13+ (Apple Silicon), Linux or Windows (extract and summarize on Windows: via WSL2).</p>
 
   <section class="step" id="install">
     <h2><span class="n">1</span>Install</h2>
@@ -125,9 +132,28 @@ print(m.decide(
     <p class="muted">Questions can be yes/no, pick one (<code>options</code>) or a scale (<code>scale</code>). Every answer comes with a probability.</p>
   </section>
 
+  <section class="step" id="extract">
+    <h2><span class="n">+</span>Extract and summarize</h2>
+    <p>Give a text and the JSON you want back; Decido fills it in.</p>
+    <pre tabindex="0" data-lang="python">from decido import Decido
+
+m = Decido("decido-ai/decido-text-4b")      # 4.3 GB, once
+r = m.extract("Invoice #4471 from Acme Tools Ltd. Bill to: Emily Carter. Total due: $61.00.",
+              {"customer": "string", "invoice_number": "string", "total": "number"})
+print(r["result"])      # {'customer': 'Emily Carter', 'invoice_number': '4471', 'total': 61.0}
+print(m.classify("My blender arrived cracked. I want my money back.", ["refund", "replacement", "info"]))
+# {'refund': 0.964, 'replacement': 0.024, 'info': 0.012}</pre>
+    <p class="muted">The format can be a short template (type names or example values; a list of strings = labels), a JSON
+    Schema or a Pydantic class. Each field comes with a confidence; copied text comes with its position in the input.</p>
+    <p>To summarize, ask for written fields:</p>
+    <pre tabindex="0" data-lang="python">m = Decido("decido-ai/decido-notes")
+r = m.extract(open("call.txt").read(),
+              {"summary": "Summary of the call in 3 sentences", "next_steps": ["Next steps, with owner and date"]})</pre>
+  </section>
+
   <section class="step" id="use">
     <h2><span class="n">3</span>Use it in your app</h2>
-    <p>Your own server, with the same API as Jev 1.13:</p>
+    <p>Your own HTTP server (same requests as the hosted API; Jev 1.13-compatible):</p>
     <pre tabindex="0" data-lang="sh" data-kind="server">decido serve decido-ai/decido-1-fast-1.7b --port 8080</pre>
     <p class="muted">Jev SDK clients: <code>pip install "decido-ai[server]"</code>. To require a key, set <code>DECIDO_SERVER_KEY</code>.</p>
     <p>Or the hosted API, nothing to download. Get a <a href="https://getdecido.ai/api#key">free key</a>, then:</p>
@@ -136,7 +162,7 @@ print(m.decide(
 m = Decido("hosted:decido-1-fast", api_key="dk_YOUR_KEY")      # or set DECIDO_API_KEY
 print(m.decide("I was charged twice. Please refund one charge.", "Is the customer asking for a refund?"))
 # {'answer': {'yes': 0.98, 'no': 0.02}}</pre>
-    <p class="muted">Request format, curl and limits: <a href="/api">API docs</a>.</p>
+    <p class="muted">Request format, curl and limits: <a href="https://getdecido.ai/api">API docs</a>.</p>
   </section>
 
   <section class="step" id="tune">
@@ -154,10 +180,12 @@ print(m.decide("I was charged twice. Please refund one charge."))      # uses th
       <tbody>
       <tr><th scope="row"><b>Decido-1-Fast</b><br><code>decido-ai/decido-1-fast-1.7b</code></th><td>start here; checks inside agent loops</td><td>73.0</td><td>laptop, ~8 GB RAM</td></tr>
       <tr><th scope="row"><b>Decido-1</b><br><code>decido-ai/decido-1-26b-a4b</code></th><td>accurate decisions on a laptop</td><td>85.4 (Jev 1.13: 83.9)</td><td>laptop, ~30 GB RAM · GPU</td></tr>
+      <tr><th scope="row"><b>Decido-Text-4B</b><br><code>decido-ai/decido-text-4b</code></th><td>extract fields into JSON, classify, tool calls</td><td>extract 0.78 · classify 0.88</td><td>laptop, ~8 GB RAM</td></tr>
+      <tr><th scope="row"><b>Decido-Notes</b><br><code>decido-ai/decido-notes</code></th><td>summaries and notes from documents and calls</td><td>–</td><td>laptop or GPU</td></tr>
       <tr><th scope="row"><b>Decido-1-Max</b><br><code>decido-ai/decido-1-max-26b-a4b</code></th><td>the hardest calls; reasons first</td><td>89.2 (GPU run)</td><td>laptop, ~30 GB RAM (slow)</td></tr>
       </tbody>
     </table></div>
-    <p class="muted">Score: mean of the six benchmarks Jev 1.13 is evaluated on. All models, including Ultra, Think, vision and
+    <p class="muted">Score: decision models, mean of the six benchmarks Jev 1.13 is evaluated on; Decido-Text-4B, mean on its test sets. All models, including Ultra, Think, vision and
     browser agents: <a href="/#models">models</a>.</p>
   </section>
 
@@ -214,7 +242,7 @@ DECIDE_TOOL = {
     "type": "function",
     "function": {
         "name": "decide",
-        "description": "Calibrated decision about a document: returns a probability for every possible answer.",
+        "description": "Answer questions about a document, with a probability for every possible answer.",
         "parameters": {
             "type": "object",
             "properties": {
@@ -249,7 +277,7 @@ print(m.decide({"claim": "the tire is flat", "photo": "IMG_1"},
     <p class="muted">Give each image a name and mention it in the document or the question (here <code>IMG_1</code>); up to 16
     images per request; for video send a few frames. Requests without images go to the text model Decido-1, on a free GPU
     if there is room, else the CPU (<code>text_device="cuda:1"</code> to choose). Models and results:
-    <a href="/#vision">vision</a>.</p>
+    <a href="https://huggingface.co/decido-ai/decido-vision-v2">vision</a>.</p>
   </details>
     <details class="more" id="browser"><summary>Browser agent (NVIDIA GPU)</summary>
     <p>Decido-Web v2 drives Chrome and Claude takes the hard steps. One command on a Linux machine with an 80 GB NVIDIA GPU,
@@ -259,7 +287,7 @@ export ANTHROPIC_API_KEY=sk-ant-...
 decido agent run "Find the cheapest 1 m USB-C cable and open its page" --start https://www.example-shop.com</pre>
     <p class="muted">Chrome on your laptop, model on a GPU server: run <code>decido agent serve --engine vllm --host 0.0.0.0</code>
     on the server (with <code>DECIDO_SERVER_KEY</code> set) and add <code>--endpoint http://&lt;server&gt;:8090</code> on the laptop.
-    Models and results: <a href="/#agents">browser agents</a>.</p>
+    Models and results: <a href="https://huggingface.co/decido-ai/decido-web-v2">browser agents</a>.</p>
   </details>
     <details class="more" id="help"><summary>Troubleshooting</summary>
       <pre tabindex="0" data-lang="sh">decido doctor</pre>
@@ -277,7 +305,7 @@ decido agent run "Find the cheapest 1 m USB-C cable and open its page" --start h
 
 <footer><div class="wrap">
   <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
 <script src="/t.js" defer></script>
 </body>

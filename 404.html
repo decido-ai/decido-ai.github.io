@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Decido</title>
 <meta name="robots" content="noindex">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { --paper: #fffcf3; --ink: #1c1b19; --muted: #5a5853; --rule: #e9e3d3; --accent: #2a78d6; --accent-ink: #1d5fb3;
+  :root { --paper: #fffdfa; --ink: #1c1b19; --muted: #5a5853; --rule: #ece6dc; --accent: #c2410c; --accent-ink: #a3360a;
           --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
           --mono: ui-monospace, Menlo, "SF Mono", Consolas, monospace; }
   @media (prefers-color-scheme: dark) {
-    :root { --paper: #141413; --ink: #ecebe7; --muted: #a6a39b; --rule: #34332f; --accent: #5b9bea; --accent-ink: #7fb2f0; }
+    :root { --paper: #121110; --ink: #ecebe7; --muted: #a6a39b; --rule: #34332f; --accent: #ff8a4c; --accent-ink: #ffa06b; }
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -25,7 +26,7 @@
   p { color: var(--muted); font-size: clamp(19px, 2.3vw, 22px); margin: 20px 0 0; max-width: 620px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
   a.btn { font: 600 15px var(--serif); padding: 12px 18px; border-radius: 8px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; }
-  a.btn.primary { background: #ffe27a; color: #1c1b19; box-shadow: 2px 2px 0 #1c1b19; }
+  a.btn.primary { background: #e8590c; color: #1c1b19; box-shadow: 2px 2px 0 #1c1b19; }
   a.btn:hover { opacity: .85; }
   footer { border-top: 1px solid var(--rule); padding: 22px 0; font: 12px var(--mono); color: var(--muted); }
   footer .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
@@ -51,20 +52,26 @@
                 repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
                 repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
-  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
   @media (max-width: 600px) { .eab { font-size: 13px; } .eab-tag { display: none; } }
+.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
+.btn,.menu .navcta{color:#ffffff !important}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font-family:var(--sans)}
 </style>
 </head>
 <body>
-<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
+  <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
+  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a><a class="navcta" href="/quickstart">Get started</a></nav>
 </div></header>
 <main>
   <h1>Page not found</h1>
@@ -77,7 +84,7 @@
 </main>
 <footer><div class="wrap">
   <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
 <script src="/t.js" defer></script>
 </body>

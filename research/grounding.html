@@ -10,17 +10,18 @@
 <meta property="og:description" content="Decido-1 Grounding scores 79.3 mean balanced accuracy on the LLM-AggreFact test split (29,320 claims, 11 datasets), second only to nimble-v4-max (79.5). The released Decido-1, with no extra training, scores 78.5, within 0.2 of Jev 1.13.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://getdecido.ai/research/grounding">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { --paper: #fffcf3; --panel: #fff7e0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --rule: #e9e3d3;
-          --accent: #2a78d6; --mark: #2a78d6; --accent-ink: #1d5fb3; --accent-soft: #e3edfb; --gray: #8f8d86;
+  :root { --paper: #fffdfa; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --rule: #ece6dc;
+          --accent: #c2410c; --mark: #c2410c; --accent-ink: #a3360a; --accent-soft: #fbeee6; --gray: #8f8d86;
           --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
           --mono: ui-monospace, Menlo, "SF Mono", Consolas, monospace; }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #111111; --panel: #1a1a19; --ink: #ecebe7; --muted: #a6a39b; --faint: #8a877f; --rule: #34332f;
-            --accent: #5b9bea; --mark: #5592e3; --accent-ink: #7fb2f0; --accent-soft: #1b2a3d; --gray: #77746d; }
+            --accent: #ff8a4c; --mark: #ff8a4c; --accent-ink: #ffa06b; --accent-soft: #1b2a3d; --gray: #77746d; }
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 80px; }               /* anchors land below the sticky top bar */
@@ -97,7 +98,7 @@
 
   pre { font: 13.5px/1.55 var(--mono); background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 6px 0 0; }
   pre .c { color: var(--faint); }
-  .cta { display: inline-block; font: 600 14px var(--serif); padding: 11px 18px; border-radius: 8px; background: #ffe27a; color: #1c1b19; border: 1px solid #1c1b19; text-decoration: none; margin: 4px 10px 4px 0; box-shadow: 2px 2px 0 #1c1b19; }
+  .cta { display: inline-block; font: 600 14px var(--serif); padding: 11px 18px; border-radius: 8px; background: #e8590c; color: #1c1b19; border: 1px solid #1c1b19; text-decoration: none; margin: 4px 10px 4px 0; box-shadow: 2px 2px 0 #1c1b19; }
   .cta.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
   footer { border-top: 1px solid var(--rule); margin-top: 40px; padding: 20px 0 36px; font: 12px var(--mono); color: var(--faint); }
   b, strong { font-weight: 600; }
@@ -108,9 +109,9 @@
                 repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
                 repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
-  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
@@ -118,14 +119,20 @@
   .fig .base .stem { stroke: var(--mark); opacity: .45; } .fig .base circle { fill: var(--mark); opacity: .6; }
   figure.vid { margin: 8px 0 0; }
   figure.vid video { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--rule); background: #0c0c10; }
+.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
+.btn,.menu .navcta{color:#ffffff !important}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font-family:var(--sans)}
 </style>
 </head>
 <body>
-<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research" aria-current="page">Research</a></nav>
+  <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
+  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research" aria-current="page">Research</a><a class="navcta" href="/quickstart">Get started</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -137,12 +144,12 @@
   <div class="stats">
     <div class="stat"><div class="v">79.3</div><div class="t">Decido-1 Grounding: #2 on the LLM-AggreFact leaderboard (#1: 79.5)</div></div>
     <div class="stat"><div class="v">78.5</div><div class="t">released Decido-1 as is, no extra training (Jev 1.13: 78.7)</div></div>
-    <div class="stat"><div class="v">4B</div><div class="t">active parameters per token in Decido-1; open weights, runs on a laptop</div></div>
+    <div class="stat"><div class="v">4B</div><div class="t">active parameters per token in Decido-1; runs on a laptop</div></div>
     <div class="stat"><div class="v">29,320</div><div class="t">test claims over 11 datasets, each system scored once</div></div>
   </div>
   <div class="abstract">
     <b class="h">ABSTRACT</b>
-    <p>An AI agent that answers from documents, such as a RAG assistant, a support agent or a research agent, needs to know whether what it is about to say is actually backed by its sources. LLM-AggreFact is the standard public test of that check: given a document and a claim, is the claim fully supported? It pools 11 human-labelled datasets, from news summaries and meeting notes to RAG answers and expert long-form answers. Decido-1 Grounding, our grounding checker, scores <b>79.3</b> mean balanced accuracy on the test split, second on the leaderboard after nimble-v4-max (79.5) and ahead of Clef (79.0), Decider v1.2 (78.7) and Jev 1.13 (78.7). The released, open Decido-1, a 4B-active model that runs on a laptop and was not trained further for this benchmark, scores <b>78.5</b>, ahead of Bespoke-MiniCheck-7B (77.4) and Claude-3.5 Sonnet (77.2).</p>
+    <p>An AI agent that answers from documents, such as a RAG assistant, a support agent or a research agent, needs to know whether what it is about to say is actually backed by its sources. LLM-AggreFact is the standard public test of that check: given a document and a claim, is the claim fully supported? It pools 11 human-labelled datasets, from news summaries and meeting notes to RAG answers and expert long-form answers. Decido-1 Grounding, our grounding checker, scores <b>79.3</b> mean balanced accuracy on the test split, second on the leaderboard after nimble-v4-max (79.5) and ahead of Clef (79.0), Decider v1.2 (78.7) and Jev 1.13 (78.7). The released Decido-1, a 4B-active model that runs on a laptop and was not trained further for this benchmark, scores <b>78.5</b>, ahead of Bespoke-MiniCheck-7B (77.4) and Claude-3.5 Sonnet (77.2).</p>
   </div>
 </header>
 
@@ -195,7 +202,7 @@
 
 <section id="try">
   <h2><span class="n">3</span>Try it</h2>
-  <p>The open Decido-1 checks a claim in one call (<code>pip install decido-ai</code>; weights on <a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Hugging Face</a>). This is the exact question we used for the 78.5 result:</p>
+  <p>Decido-1 checks a claim in one call (<code>pip install decido-ai</code>; weights on <a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Hugging Face</a>). This is the exact question we used for the 78.5 result:</p>
 <pre>from decido import Decido
 m = Decido("decido-ai/decido-1-26b-a4b")
 q = ("Is the following claim fully supported by the document? Answer yes only if every part of the "
@@ -225,7 +232,7 @@ p = out["answers"]["supported"]["noul"]   <span class="c"># P(supported); "suppo
 
 <footer><div class="wrap">
   <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
 <script src="/t.js" defer></script>
 </body>

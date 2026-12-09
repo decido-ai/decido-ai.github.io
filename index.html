@@ -1,31 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="st-clean st-min">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Decido: fast, accurate decision models for AI agents</title>
-<meta name="description" content="Decido answers an AI agent's yes/no, choice and score questions with a calibrated probability for every option. Open models for text, images and browser agents, from 0.4 s on a laptop CPU to 89.2 on the six-benchmark suite (Jev 1.13: 83.9). pip install decido-ai.">
+<title>Decido: turn messy text into decisions and clean data</title>
+<meta name="description" content="Decido turns messy text into decisions and clean data your code can use: answers with probabilities, filled-in JSON and written summaries. Runs on your own laptop or server. pip install decido-ai.">
 <link rel="canonical" href="https://getdecido.ai/">
-<meta property="og:title" content="Decido: fast, accurate decision models for AI agents">
-<meta property="og:description" content="Open models: 85.4 on a laptop CPU and 89.2 with reasoning (Decido-1-Max), vs 83.9 for Jev 1.13. Deterministic, private, calibrated. pip install decido-ai.">
+<meta property="og:title" content="Decido: turn messy text into decisions and clean data">
+<meta property="og:description" content="Decide, extract and summarize on your own machine. Private, fast, the same answer every time. pip install decido-ai.">
 <meta property="og:url" content="https://getdecido.ai/">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root {
-    --bg: #fffcf3; --card: #ffffff; --panel: #fff7e0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #e9e3d3;
-    --accent: #2a78d6; --accent-ink: #1d5fb3; --ref: #8f8d86; --shadow: #1c1b19;
-    --yellow: #ffe27a; --blue: #d6e6ff; --pink: #ffd7e1; --mint: #cff2df;
+    --btn-ink: #ffffff; --edge: #e8590c;
+    --bg: #fffdfa; --card: #ffffff; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #ece6dc;
+    --accent: #c2410c; --accent-ink: #a3360a; --ref: #8f8d86; --shadow: #1c1b19;
+    --yellow: #e8590c; --blue: #f8f5f0; --pink: #f8f5f0; --mint: #f8f5f0;
     --round: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
     --hand: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17161a; --card: #1f1e23; --panel: #25231f; --ink: #f1efe8; --muted: #b0ada5; --faint: #8f8c85; --line: #34322e;
-            --accent: #5592e3; --accent-ink: #8dbbf2; --ref: #77746d; --shadow: #000000;
-            --yellow: #6b5a17; --blue: #22344f; --pink: #4d2a35; --mint: #1f4433; }
+    :root { --bg: #121110; --card: #1a1917; --panel: #1f1d1a; --ink: #f1efe8; --muted: #b0ada5; --faint: #8f8c85; --line: #302c27;
+            --accent: #ff8a4c; --accent-ink: #ffa06b; --ref: #77746d; --shadow: #000000;
+            --yellow: #c2410c; --blue: #1f1d1a; --pink: #4d2a35; --mint: #1f4433; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 80px; }      /* anchors land below the sticky top bar */
@@ -33,7 +35,7 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
-  .hl { background: linear-gradient(transparent 55%, var(--yellow) 55%, var(--yellow) 92%, transparent 92%); padding: 0 .08em; }
+  .hl { background: none; padding: 0; }
 
   /* nav */
   header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
@@ -155,8 +157,8 @@
   .tabs label { font: 600 13.5px var(--round); color: var(--muted); padding: 6px 14px; cursor: pointer; border: 1px solid transparent; border-radius: 8px; white-space: nowrap; }
   .tabs label:hover { color: var(--ink); }
   .panes pre { display: none; margin: 0; padding: 24px 28px; font: 13.5px/1.7 var(--mono); overflow-x: auto; }
-  #t1:checked ~ .tabs label[for=t1], #t2:checked ~ .tabs label[for=t2], #t3:checked ~ .tabs label[for=t3], #t4:checked ~ .tabs label[for=t4] { color: var(--ink); background: var(--yellow); border-color: var(--ink); }
-  #t1:checked ~ .panes .p1, #t2:checked ~ .panes .p2, #t3:checked ~ .panes .p3, #t4:checked ~ .panes .p4 { display: block; }
+  #t1:checked ~ .tabs label[for=t1], #t2:checked ~ .tabs label[for=t2], #t3:checked ~ .tabs label[for=t3], #t4:checked ~ .tabs label[for=t4], #t5:checked ~ .tabs label[for=t5] { color: var(--ink); background: var(--yellow); border-color: var(--ink); }
+  #t1:checked ~ .panes .p1, #t2:checked ~ .panes .p2, #t3:checked ~ .panes .p3, #t4:checked ~ .panes .p4, #t5:checked ~ .panes .p5 { display: block; }
   .code input:focus-visible ~ .tabs { outline: 3px solid var(--accent); outline-offset: -3px; }
   pre .c { color: var(--faint); } pre .s { color: var(--accent-ink); }
   .avail { font-size: 14.5px; color: var(--muted); margin-top: 18px; }
@@ -210,6 +212,7 @@
 
   .m-ink { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .m-body { fill: var(--accent); } .m-eye { fill: #fff; } .m-pupil { fill: #1c1b19; } .m-cheek { fill: #ff9fb4; opacity: .8; }
+  .m-paper { fill: var(--card); } .m-line { stroke-width: 2; stroke-linecap: round; }
   .m-sign { fill: var(--yellow); } .m-bulb { fill: var(--yellow); } .m-shadow { fill: var(--ink); opacity: .12; }
   .m-text { font: 700 13px var(--round); fill: var(--ink); } .m-spark { fill: var(--accent); stroke: none; }
   .m-none { fill: none; }
@@ -260,9 +263,9 @@
     .mascot-wrap:is(:hover, :focus-visible, :active) .ok { opacity: 1; }
   }
   /* early-access bar above the header */
-  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
@@ -312,272 +315,495 @@
   .lb-fig figcaption { margin-top: 10px; font-size: 13.5px; }
   .lb-fig .key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 5px 0 2px; vertical-align: 0; }
   .lb-fig .key.us { background: var(--accent); } .lb-fig .key.ot { background: #a9a59b; }
+
+  .capchips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 0 0 14px; }
+  .capchips button { font: 700 15px var(--round); color: var(--ink); cursor: pointer; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 18px; background: var(--card); box-shadow: 2px 2px 0 var(--shadow); transition: transform .15s, background .15s; }
+  .capchips button[aria-selected="true"] { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
+  .demo { max-width: 860px; margin: 24px auto 4px; text-align: left; }
+  .demo-body { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: stretch; background: var(--card); border: 1px solid var(--ink); border-radius: 12px; padding: 16px; box-shadow: 3px 3px 0 var(--shadow); min-height: 190px; }
+  .demo-body pre { margin: 0; font: 13.5px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .demo-in, .demo-out { border-radius: 8px; padding: 12px 14px; }
+  .demo-in { background: var(--panel); } .demo-out { background: var(--blue); }
+  .demo .lbl { display: block; font: 700 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .demo-ask { font: 13px var(--mono); color: var(--accent-ink); margin-top: 8px; min-height: 1.4em; }
+  .demo-arrow { align-self: center; font: 800 26px var(--round); color: var(--accent-ink); }
+  .demo .caret { display: inline-block; width: 7px; height: 1.05em; background: var(--ink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  .demo .think i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--ink); opacity: .3; animation: think 1s infinite; }
+  .demo .think i:nth-child(2) { animation-delay: .15s; } .demo .think i:nth-child(3) { animation-delay: .3s; }
+  .demo-out .ln { display: block; animation: pop .35s ease-out both; }
+  @keyframes blink { 50% { opacity: 0; } } @keyframes think { 50% { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 700px) { .demo-body { grid-template-columns: 1fr; } .demo-arrow { transform: rotate(90deg); justify-self: center; } }
+  html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  html.js .reveal.in { opacity: 1; transform: none; }
+  .cap, .uses div, .why div, .morecards a, .model { transition: transform .18s ease, box-shadow .18s ease; }
+  .cap:hover, .uses div:hover, .why div:hover, .morecards a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--shadow); }
+  @media (prefers-reduced-motion: reduce) { html.js .reveal { opacity: 1; transform: none; transition: none; } .demo .caret, .demo .think i, .demo-out .ln { animation: none; } .cap, .uses div, .why div, .morecards a { transition: none; } }
+  .hstrip { display: flex; gap: 10px 26px; flex-wrap: wrap; justify-content: center; margin: 22px 0 0; font-size: 15px; color: var(--muted); }
+  .hstrip b { color: var(--ink); font: 800 17px var(--round); font-variant-numeric: tabular-nums; }
+  .hsub { max-width: 760px; margin-left: auto; margin-right: auto; }
+  .capchips a { font: 700 15px var(--round); color: var(--ink); text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 16px; background: var(--yellow); box-shadow: 2px 2px 0 var(--shadow); }
+  .caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
+  .cap { background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 24px; box-shadow: 2px 2px 0 var(--shadow); display: flex; flex-direction: column; }
+  .cap .k { align-self: flex-start; font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: 999px; padding: 3px 10px; background: var(--mint); }
+  .cap h3 { font: 700 21px/1.25 var(--round); margin: 12px 0 14px; }
+  .cap p { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
+  .io { display: grid; gap: 8px; font: 13px/1.5 var(--mono); }
+  .io > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .io .in { background: var(--panel); } .io .out { background: var(--blue); }
+  .io span { display: block; font: 700 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .io em { display: block; font-style: normal; color: var(--accent-ink); margin-top: 6px; }
+  .uses, .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
+  .uses div, .why div { background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 18px 20px; box-shadow: 2px 2px 0 var(--shadow); }
+  .uses b, .why b { display: block; font: 700 17px var(--round); margin-bottom: 6px; }
+  .uses span, .why span { color: var(--muted); font-size: 15px; }
+  .why i { font-style: normal; font-size: 22px; display: block; margin-bottom: 6px; }
+  .morecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+  .morecards a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 16px 18px; box-shadow: 2px 2px 0 var(--shadow); }
+  .morecards a:hover { background: var(--panel); }
+  .morecards b { display: block; font: 700 16px var(--round); } .morecards span { color: var(--muted); font-size: 14.5px; }
+  .allmodels { margin-top: 26px; } .allmodels summary { cursor: pointer; font: 700 16px var(--round); color: var(--accent-ink); }
+  @media (max-width: 900px) { .caps, .morecards { grid-template-columns: 1fr; } .uses, .why { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .uses, .why { grid-template-columns: 1fr; } }
+
+  section { padding-top: 92px; }
+  @media (max-width: 700px) { section { padding-top: 64px; } .mascot-wrap, .mascot { width: 128px; } }
+  .hero .claim { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.12; font-weight: 750; max-width: 900px; margin-left: auto; margin-right: auto; }
+  .hero .hsub { color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
+  .menu .navcta { padding: 7px 14px; font-size: 14px; margin-left: 6px; box-shadow: 2px 2px 0 var(--shadow); }
+  @media (max-width: 700px) { .menu .navcta { display: none; } }
+  .tag { display: inline-block; font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); border: 1px solid var(--ink); border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
+  .chooser tr.star td { background: var(--panel); }
+  .panes pre { position: relative; }
+  .copybtn { position: absolute; top: 10px; right: 10px; font: 600 12.5px var(--round); color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; opacity: .85; }
+  .copybtn:hover { opacity: 1; background: var(--yellow); }
+  h2 + .lead, h2 + p.lead { margin-top: 14px; }
+.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
+  .also { margin-top: 16px; color: var(--muted); font-size: 15px; } .also a { color: var(--accent-ink); }
+
+  /* ---- style variants (preview switcher; the chosen one becomes the default) */
+  html.st-clean .cap, html.st-clean .why div, html.st-clean .model, html.st-clean .demo-body, html.st-clean .code,
+  html.st-clean .chooser, html.st-clean .contact, html.st-clean .how div {
+    border: 1px solid var(--line) !important; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.06) !important; border-radius: 16px !important; }
+  html.st-clean .cap:hover, html.st-clean .why div:hover { transform: translateY(-3px) !important; box-shadow: 0 2px 4px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.10) !important; }
+  html.st-clean .btn, html.st-clean .capchips button, html.st-clean .kicker, html.st-clean .cap .k, html.st-clean .tag, html.st-clean .copybtn {
+    box-shadow: none !important; border-color: transparent !important; }
+  html.st-clean .btn { border-radius: 999px !important; padding-left: 22px; padding-right: 22px; }
+  html.st-clean .btn.line { border-color: var(--line) !important; }
+  html.st-clean .capchips button { border: 1px solid var(--line) !important; }
+  html.st-clean .capchips button[aria-selected="true"] { transform: none; border-color: transparent !important; }
+  html.st-clean .why i { display: none; }
+  html.st-clean .tabs { border-bottom-color: var(--line); }
+  html.st-clean header.nav { border-bottom: 1px solid var(--line); }
+  html.st-clean header.nav::after { display: none; }
+  html.st-clean .mascot-wrap, html.st-clean .mascot { width: 118px; }
+  html.st-clean .mascot-wrap:is(:hover, :focus-visible, :active) .mascot { animation: none; }
+  html.st-clean h2 { letter-spacing: -.03em; }
+  html.st-min .scribble, html.st-min .doodle, html.st-min .mascot-wrap, html.st-min .squiggle, html.st-min .hn { display: none !important; }
+
+  /* ---- type + spacing system */
+  :root { --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px; }
+  .hero { padding: var(--s5) 0 var(--s4); }
+  .hero .headline { font: 650 clamp(36px, 5.4vw, 62px)/1.08 var(--round); letter-spacing: -.025em; margin: var(--s3) auto 0; max-width: 980px; }
+  .hero .headline .u { background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 92%, transparent 92%); padding: 0 .05em; }
+  .hero .squiggle { margin-top: var(--s2); }
+  .hero .hsub { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 620px; margin: var(--s2) auto 0; }
+  .hero .ctas { margin-top: var(--s4); gap: var(--s3); }
+  .tlink { color: var(--accent-ink); font: 600 15px var(--round); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .tlink:hover { opacity: .8; }
+  section { padding-top: var(--s6); }
+  @media (max-width: 700px) { section { padding-top: var(--s5); } }
+  h2 { font: 800 clamp(30px, 4.4vw, 48px)/1.06 var(--round); letter-spacing: -.03em; }
+  .cap h3 { font: 700 20px/1.25 var(--round); }
+  .caps, .why { gap: var(--s3); margin-top: var(--s4); }
+  .cap, .why div { padding: var(--s3); }
+  .why b { font-size: 18px; } .why span { font-size: 15.5px; }
+  .contact h2 { margin-top: 0; }
+  .contact .ctas { align-items: center; gap: var(--s3); }
+
+  /* ---- logo */
+  .brand { gap: 10px; }
+  .brand .logo-mark { width: 30px; height: 30px; flex: none; color: var(--ink); }
+  .brand .wordmark { font: 700 21px var(--round); letter-spacing: -.03em; color: var(--ink); text-transform: lowercase; }
+  .brand .wm-dot { color: inherit; position: relative; }
+  .brand .idot { display: inline-block; position: relative; }
+  .brand .idot::after { content: ""; position: absolute; left: 50%; top: .02em; width: .3em; height: .3em; border-radius: 50%; background: #e8590c; transform: translateX(-50%); box-shadow: 0 0 0 1.5px var(--ink); }
+  .brand .idot.ink { color: transparent; }
+  .brand .idot .stem { color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .brand .logo-mark rect { fill: #f1efe8; } .brand .logo-mark path:first-of-type { stroke: #16171d; } }
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
+
+  sup a { color: var(--accent-ink); text-decoration: none; font-size: .7em; margin-left: 1px; }
+  .figcap { font-size: 13.5px; color: var(--muted); margin: 10px 2px 0; text-align: left; }
+  .notes { padding-top: var(--s4); } .notes ol { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  .notes li { margin: 4px 0; } .notes a { color: var(--accent-ink); }
+  /* ---- research style */
+  html.st-research { --serif: "Newsreader", "Source Serif 4", "Iowan Old Style", Georgia, serif; }
+  html.st-research h1, html.st-research h2, html.st-research .cap h3, html.st-research .contact h2 { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -.015em !important; }
+  html.st-research .hero .headline { font-size: clamp(40px, 6vw, 68px) !important; }
+  html.st-research main { counter-reset: sec; }
+  html.st-research section:not(.notes) { border-top: 1px solid var(--line); margin-top: var(--s5); padding-top: var(--s4); counter-increment: sec; }
+  html.st-research .kicker { background: none !important; border: 0 !important; padding: 0 !important; font: 500 12.5px var(--mono) !important; letter-spacing: .1em; color: var(--muted) !important; }
+  html.st-research section .kicker::before { content: counter(sec, decimal-leading-zero) " · "; color: var(--ink); }
+  html.st-research .cap, html.st-research .why div, html.st-research .demo-body, html.st-research .code { border-radius: 4px !important; box-shadow: none !important; border: 1px solid var(--line) !important; }
+  html.st-research .cap .k { border-radius: 2px !important; background: none !important; border: 1px solid var(--line) !important; }
+  html.st-research .btn { border-radius: 3px !important; background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; box-shadow: none !important; }
+  html.st-research .capchips button { border-radius: 3px !important; box-shadow: none !important; }
+  html.st-research .capchips button[aria-selected="true"] { background: var(--ink) !important; color: var(--bg) !important; }
+  html.st-research .chooser { border-collapse: collapse; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); box-shadow: none !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
+  html.st-research .chooser thead th { border-bottom: 1px solid var(--ink); font: 600 12.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
+  html.st-research .chooser td, html.st-research .chooser th { border-left: 0 !important; border-right: 0 !important; }
+  html.st-research .chooser tr.star td { background: none; }
+  html.st-research .figcap { font-family: var(--serif); font-size: 15px; }
+  html.st-research .why i { display: none; }
+
+  /* ---- model table: even columns, padded, left-aligned */
+  .chooser { table-layout: fixed; width: 100%; margin-top: var(--s4); border-collapse: collapse; }
+  .chooser th:nth-child(1), .chooser td:nth-child(1) { width: 36%; }
+  .chooser th, .chooser td { text-align: left !important; vertical-align: middle; padding: 15px 18px !important; border-bottom: 1px solid var(--line); }
+  .chooser thead th { border-bottom: 1px solid var(--ink); padding-top: 10px !important; padding-bottom: 10px !important; }
+  .chooser tbody tr:last-child td { border-bottom: 0; }
+  .chooser td:nth-child(2) a { font-weight: 650; }
+  .chooser td:nth-child(3) { color: var(--muted); }
+  .chooser tr.star td { background: var(--panel); }
+  html.st-clean .chooser { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+  html.st-research .chooser th, html.st-research .chooser td { padding-left: 4px !important; padding-right: 12px !important; }
+  @media (max-width: 600px) { .chooser th, .chooser td { padding: 12px 10px !important; font-size: 14px; } .chooser th:nth-child(1), .chooser td:nth-child(1) { width: 40%; } }
+  .also { margin-top: var(--s2); padding-left: 18px; }
+
+  /* ---- hero demo as an app window */
+  .demo { max-width: 980px; background: var(--card); border: 1px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px rgba(16,24,40,.12), 3px 3px 0 var(--shadow); }
+  .demo-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  .demo-bar .dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #ff5f57; }
+  .demo-bar .dots i:nth-child(2) { background: #febc2e; } .demo-bar .dots i:nth-child(3) { background: #28c840; }
+  .demo-bar .title { font: 600 13px var(--mono); color: var(--muted); margin-right: auto; }
+  .demo-bar .capchips { margin: 0; gap: 6px; }
+  .demo-bar .capchips button { padding: 5px 14px; font-size: 14px; box-shadow: none; }
+  .demo .demo-body { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 150px; padding: 18px; align-items: center; }
+  .demo .demo-body pre { font-size: 14.5px; }
+  html.st-clean .demo { border-color: var(--line); box-shadow: 0 18px 50px rgba(16,24,40,.12); }
+  html.st-research .demo { border-radius: 6px; box-shadow: 0 12px 36px rgba(16,24,40,.10); border-color: var(--line); }
+  .team { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 22px; margin: 20px auto 0; font-size: 14px; color: var(--muted); }
+  .team img { display: block; width: auto; }
+  @media (prefers-color-scheme: dark) { .team img { background: #fff; padding: 4px 8px; border-radius: 6px; box-sizing: content-box; } }
+  /* ---- comparison table */
+  .vs { table-layout: fixed; width: 100%; margin-top: var(--s4); border-collapse: collapse; }
+  .vs th, .vs td { text-align: left !important; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15.5px; }
+  .vs thead th { font: 700 15px var(--round); color: var(--ink); text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--ink); }
+  .vs thead th:nth-child(2) { color: var(--accent-ink); }
+  .vs tbody th { width: 30%; font: 600 14.5px var(--round); color: var(--ink); text-transform: none; letter-spacing: 0; }
+  .vs td.us { font-weight: 600; background: color-mix(in srgb, var(--panel) 70%, transparent); }
+  .vs td:not(.us) { color: var(--muted); }
+  .vs tbody tr:last-child th, .vs tbody tr:last-child td { border-bottom: 0; }
+  @media (max-width: 600px) { .vs th, .vs td { padding: 11px 8px; font-size: 14px; } .vs tbody th { width: 34%; } }
+
+  /* ================= SHARP style: one system ================= */
+  html.st-sharp { --bg: #fffdfa; --card: #ffffff; --panel: #f6f7f9; --line: #e5e7eb; --ink: #0b0c0f; --muted: #5b616e; --faint: #8a909c;
+                  --acc: #ffd23f; --blue: #f6f7f9; --mint: #f6f7f9; --pink: #f6f7f9; --yellow: #ffd23f; --accent: #0b0c0f; --accent-ink: #0b0c0f; --shadow: transparent;
+                  --round: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --sans: var(--round); }
+  @media (prefers-color-scheme: dark) { html.st-sharp { --bg: #0b0c0f; --card: #111318; --panel: #15181e; --line: #262a33; --ink: #f2f3f5; --muted: #a0a6b2; --faint: #7d8492; --accent: #f2f3f5; --accent-ink: #f2f3f5; } }
+  html.st-sharp body { font-size: 16.5px; line-height: 1.6; }
+  /* type scale */
+  html.st-sharp .hero .headline { font: 650 clamp(38px, 5.2vw, 60px)/1.06 var(--round) !important; letter-spacing: -.03em !important; }
+  html.st-sharp h2 { font: 650 clamp(28px, 3.6vw, 40px)/1.1 var(--round) !important; letter-spacing: -.025em !important; }
+  html.st-sharp .cap h3 { font: 600 18px/1.3 var(--round) !important; }
+  html.st-sharp .hero .hsub { font-size: 18px; color: var(--muted); }
+  /* kicker: plain label */
+  html.st-sharp .kicker { background: none !important; border: 0 !important; padding: 0 !important; font: 500 12.5px var(--mono) !important; letter-spacing: .08em; color: var(--muted) !important; text-transform: uppercase; }
+  /* one line weight, one radius, no offset shadows */
+  html.st-sharp .cap, html.st-sharp .why div, html.st-sharp .model, html.st-sharp .contact { border: 1px solid var(--line) !important; border-radius: 8px !important; box-shadow: none !important; background: var(--card); }
+  html.st-sharp .cap:hover, html.st-sharp .why div:hover { transform: none !important; box-shadow: none !important; border-color: var(--ink) !important; }
+  html.st-sharp .cap .k { border: 1px solid var(--line) !important; background: var(--panel) !important; border-radius: 6px !important; }
+  html.st-sharp .io > div { border-color: var(--line) !important; border-radius: 6px; }
+  html.st-sharp .io .out, html.st-sharp .demo-out { background: var(--panel) !important; box-shadow: inset 3px 0 0 var(--acc); }
+  html.st-sharp .io .in, html.st-sharp .demo-in { background: var(--panel) !important; }
+  html.st-sharp .why i { display: none; }
+  /* buttons: one accent */
+  html.st-sharp .btn { background: var(--acc) !important; color: #0b0c0f !important; border: 1px solid var(--acc) !important; border-radius: 8px !important; box-shadow: none !important; }
+  html.st-sharp .btn.line { background: transparent !important; color: var(--ink) !important; border-color: var(--line) !important; }
+  html.st-sharp .tlink { color: var(--ink); }
+  html.st-sharp .menu .navcta { background: var(--acc) !important; color: #0b0c0f !important; border: 0 !important; box-shadow: none !important; border-radius: 8px !important; }
+  html.st-sharp .install { border: 1px solid var(--line) !important; border-radius: 8px !important; box-shadow: none !important; background: var(--panel) !important; }
+  html.st-sharp header.nav { border-bottom: 1px solid var(--line) !important; background: color-mix(in srgb, var(--bg) 88%, transparent); }
+  html.st-sharp header.nav::after { display: none !important; }
+  html.st-sharp .brand .logo-mark circle[fill="#e8590c"] { fill: var(--acc); }
+  /* demo window */
+  html.st-sharp .demo { border: 1px solid var(--line) !important; border-radius: 10px !important; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 20px 50px rgba(15,18,25,.10) !important; }
+  html.st-sharp .demo-bar { background: var(--panel); border-bottom: 1px solid var(--line); }
+  html.st-sharp .capchips button { border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important; background: var(--card) !important; color: var(--muted) !important; transform: none !important; }
+  html.st-sharp .capchips button[aria-selected="true"] { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
+  /* dark code blocks */
+  html.st-sharp .code { border: 1px solid #1d2028 !important; border-radius: 10px !important; box-shadow: none !important; background: #0b0c0f !important; }
+  html.st-sharp .code .tabs { background: #111318 !important; border-bottom: 1px solid #1d2028 !important; }
+  html.st-sharp .code .tabs label { color: #8a909c !important; border-radius: 6px !important; }
+  html.st-sharp .code input:checked + * , html.st-sharp #t1:checked ~ .tabs label[for=t1], html.st-sharp #t2:checked ~ .tabs label[for=t2], html.st-sharp #t3:checked ~ .tabs label[for=t3],
+  html.st-sharp #t4:checked ~ .tabs label[for=t4], html.st-sharp #t5:checked ~ .tabs label[for=t5] { color: #0b0c0f !important; background: var(--acc) !important; border-color: var(--acc) !important; }
+  html.st-sharp .panes pre { background: #0b0c0f !important; color: #e6e8ec !important; }
+  html.st-sharp .panes pre .c { color: #7d8492 !important; } html.st-sharp .panes pre .s { color: #ffd23f !important; }
+  html.st-sharp .copybtn { background: #1a1d24 !important; color: #e6e8ec !important; border-color: #2b2f39 !important; }
+  /* tables: hairlines */
+  html.st-sharp .chooser thead th, html.st-sharp .vs thead th { border-bottom: 1px solid var(--ink) !important; }
+  html.st-sharp .chooser tr.star td { background: var(--panel); }
+  html.st-sharp .chooser tr.star .tag, html.st-sharp .tag { background: var(--acc) !important; border-color: var(--acc) !important; color: #0b0c0f !important; }
+  html.st-sharp .vs td.us { background: var(--panel); }
+  html.st-sharp .vs thead th:nth-child(2) { color: var(--ink); }
+  /* alignment: centred hero, everything else left */
+  html.st-sharp .contact { text-align: left !important; padding: 40px !important; }
+  html.st-sharp .contact .ctas { justify-content: flex-start !important; }
+  html.st-sharp .contact .doodle { display: none; }
+  html.st-sharp .scribble { color: var(--faint) !important; }
+  html.st-sharp sup a { color: var(--muted); }
+  html.st-sharp .notes ol { border-top-color: var(--line); }
+
+  /* ---- single-accent palettes (F2-F4): button text colour + accent edge on output panels */
+  .btn, .menu .navcta { color: var(--btn-ink, var(--ink)) !important; }
+  .capchips button[aria-selected="true"] { color: var(--btn-ink, var(--ink)) !important; }
+  .tag { color: var(--btn-ink, var(--ink)); }
+  .io .out, .demo-out { box-shadow: inset 3px 0 0 var(--edge, transparent); }
+  #t1:checked ~ .tabs label[for=t1], #t2:checked ~ .tabs label[for=t2], #t3:checked ~ .tabs label[for=t3], #t4:checked ~ .tabs label[for=t4], #t5:checked ~ .tabs label[for=t5] { color: var(--btn-ink, var(--ink)); }
+  .hstrip b, .why span b { color: var(--accent-ink); }
+.btn,.menu .navcta{color:#ffffff !important}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font-family:var(--sans)}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Decido","alternateName":"getdecido.ai","url":"https://getdecido.ai/"},{"@type":"Organization","name":"Decido","url":"https://getdecido.ai/","logo":"https://getdecido.ai/icon-512.png"}]}</script>
 </head>
 <body>
-<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <svg class="defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0"><filter id="hand" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2400" height="1600"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
 
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="m-body m-ink" x="4" y="6" width="32" height="30" rx="10"/><circle class="m-eye m-ink" cx="15" cy="19" r="4.5" style="stroke-width:2"/><circle class="m-eye m-ink" cx="26" cy="19" r="4.5" style="stroke-width:2"/><circle class="m-pupil" cx="16" cy="20" r="2"/><circle class="m-pupil" cx="27" cy="20" r="2"/><path class="m-none m-ink" d="M16 28 Q20.5 31 25 28" style="stroke-width:2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
+  <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
+  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a><a class="navcta" href="/quickstart">Get started</a></nav>
 </div></header>
 
 <main class="wrap">
 
 <div class="hero">
-  <div class="mascot-wrap" tabindex="0"><svg class="mascot" viewBox="0 0 200 160" role="img" aria-label="Decido mascot holding a sign that says yes, 0.97"><ellipse class="m-shadow" cx="88" cy="150" rx="46" ry="6"/><line class="m-ink" x1="88" y1="44" x2="88" y2="24"/><circle class="m-bulb m-ink" cx="88" cy="18" r="8"/><rect class="m-body m-ink" x="40" y="44" width="96" height="92" rx="28"/><circle class="m-eye m-ink" cx="70" cy="84" r="12"/><circle class="m-eye m-ink" cx="106" cy="84" r="12"/><circle class="m-pupil" cx="73" cy="87" r="5"/><circle class="m-pupil" cx="109" cy="87" r="5"/><ellipse class="m-cheek" cx="58" cy="104" rx="7" ry="4.5"/><ellipse class="m-cheek" cx="118" cy="104" rx="7" ry="4.5"/><path class="m-none m-ink" d="M76 106 Q88 117 100 106"/><path class="m-none m-ink" d="M134 96 Q150 86 156 62"/><g transform="rotate(8 166 40)"><rect class="m-sign m-ink" x="136" y="20" width="58" height="42" rx="8"/><text class="m-text" x="165" y="38" text-anchor="middle">yes</text><text class="m-text" x="165" y="54" text-anchor="middle">p 0.97</text></g><path class="m-spark" d="M24 40 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/><path class="m-spark" d="M184 108 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" style="opacity:.7"/></svg><span class="bubble" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="ok"></span></span><span class="mojo-cap" aria-hidden="true">reads, thinks,<br>decides →</span></div>
-  <div class="kicker">Introducing</div>
-  <h1>Decido</h1>
-  <svg class="squiggle" viewBox="0 0 230 18" aria-hidden="true"><path pathLength="1" d="M4 10 Q 18 2 32 10 T 60 10 T 88 10 T 116 10 T 144 10 T 172 10 T 200 10 T 226 10"/></svg>
-  <p class="claim">Fast, accurate decision models for AI agents. <span class="u">Runs on your laptop.</span></p>
-  <p>Ask any yes/no or multiple-choice question about text or images. Get <span class="hl">the answer and how sure it is</span>. Open models; the largest beat Jev 1.13.</p>
-  <figure class="lb-fig" id="results">
-    <div class="lb-k">Accuracy of public decision models, six-benchmark mean (%)</div>
-    <div class="al-scroll"><div class="al-in"><svg class="al wide" viewBox="0 0 900 340" role="img" aria-labelledby="f1t"><defs><filter id="wob" filterUnits="userSpaceOnUse" x="0" y="0" width="900" height="340"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2"/></filter></defs><rect class="zone" x="679.4" y="2" width="200.6" height="168" rx="4"/><line class="jref" x1="679.4" x2="679.4" y1="2" y2="268"/><text class="zl" x="687.4" y="18">ahead of Jev →</text><text class="side" x="10" y="30">DECIDO</text><text class="side" x="10" y="314">OTHER PUBLIC MODELS</text><line class="ax" x1="20" x2="880" y1="170" y2="170"/><line class="tk mj" x1="40.0" x2="40.0" y1="165" y2="175"/><line class="tk" x1="62.2" x2="62.2" y1="167" y2="173"/><line class="tk" x1="84.3" x2="84.3" y1="167" y2="173"/><line class="tk" x1="106.5" x2="106.5" y1="167" y2="173"/><line class="tk" x1="128.6" x2="128.6" y1="167" y2="173"/><line class="tk mj" x1="150.8" x2="150.8" y1="165" y2="175"/><line class="tk" x1="173.0" x2="173.0" y1="167" y2="173"/><line class="tk" x1="195.1" x2="195.1" y1="167" y2="173"/><line class="tk" x1="217.3" x2="217.3" y1="167" y2="173"/><line class="tk" x1="239.5" x2="239.5" y1="167" y2="173"/><line class="tk mj" x1="261.6" x2="261.6" y1="165" y2="175"/><line class="tk" x1="283.8" x2="283.8" y1="167" y2="173"/><line class="tk" x1="305.9" x2="305.9" y1="167" y2="173"/><line class="tk" x1="328.1" x2="328.1" y1="167" y2="173"/><line class="tk" x1="350.3" x2="350.3" y1="167" y2="173"/><line class="tk mj" x1="372.4" x2="372.4" y1="165" y2="175"/><line class="tk" x1="394.6" x2="394.6" y1="167" y2="173"/><line class="tk" x1="416.8" x2="416.8" y1="167" y2="173"/><line class="tk" x1="438.9" x2="438.9" y1="167" y2="173"/><line class="tk" x1="461.1" x2="461.1" y1="167" y2="173"/><line class="tk mj" x1="483.2" x2="483.2" y1="165" y2="175"/><line class="tk" x1="505.4" x2="505.4" y1="167" y2="173"/><line class="tk" x1="527.6" x2="527.6" y1="167" y2="173"/><line class="tk" x1="549.7" x2="549.7" y1="167" y2="173"/><line class="tk" x1="571.9" x2="571.9" y1="167" y2="173"/><line class="tk mj" x1="594.1" x2="594.1" y1="165" y2="175"/><line class="tk" x1="616.2" x2="616.2" y1="167" y2="173"/><line class="tk" x1="638.4" x2="638.4" y1="167" y2="173"/><line class="tk" x1="660.5" x2="660.5" y1="167" y2="173"/><line class="tk" x1="682.7" x2="682.7" y1="167" y2="173"/><line class="tk mj" x1="704.9" x2="704.9" y1="165" y2="175"/><line class="tk" x1="727.0" x2="727.0" y1="167" y2="173"/><line class="tk" x1="749.2" x2="749.2" y1="167" y2="173"/><line class="tk" x1="771.4" x2="771.4" y1="167" y2="173"/><line class="tk" x1="793.5" x2="793.5" y1="167" y2="173"/><line class="tk mj" x1="815.7" x2="815.7" y1="165" y2="175"/><line class="tk" x1="837.8" x2="837.8" y1="167" y2="173"/><line class="tk" x1="860.0" x2="860.0" y1="167" y2="173"/><g class="m us"><title>Decido-1-Ultra: 62.16 (laptop CPU)</title><line class="st" x1="198.7" x2="198.7" y1="170" y2="132"/><circle class="pt" cx="198.7" cy="170" r="6"/><text class="lab" x="198.7" y="126" text-anchor="middle"><tspan class="v">62.2</tspan> Decido-1-Ultra</text></g><g class="m us"><title>Decido-1-Fast: 73.01 (laptop CPU)</title><line class="st" x1="439.1" x2="439.1" y1="170" y2="132"/><circle class="pt" cx="439.1" cy="170" r="6"/><text class="lab" x="439.1" y="126" text-anchor="middle"><tspan class="v">73.0</tspan> Decido-1-Fast</text></g><g class="m us"><title>Decido-1: 85.38 (laptop CPU)</title><line class="st" x1="713.3" x2="713.3" y1="170" y2="132"/><circle class="pt" cx="713.3" cy="170" r="6"/><text class="lab" x="708.3" y="126" text-anchor="end"><tspan class="v">85.4</tspan> Decido-1</text></g><g class="m us"><title>Decido-1-Think: 88.71 (GPU)</title><line class="st" x1="787.1" x2="787.1" y1="170" y2="94"/><circle class="pt" cx="787.1" cy="170" r="6"/><text class="lab" x="782.1" y="88" text-anchor="end"><tspan class="v">88.7</tspan> Decido-1-Think</text></g><g class="m us"><title>Decido-1-Max: 89.23 (GPU)</title><line class="st" x1="798.6" x2="798.6" y1="170" y2="56"/><circle class="pt" cx="798.6" cy="170" r="6"/><text class="lab" x="793.6" y="50" text-anchor="end"><tspan class="v">89.2</tspan> Decido-1-Max</text></g><g class="m ot"><title>Laya: 58.24</title><line class="st" x1="111.8" x2="111.8" y1="170" y2="208"/><circle class="pt" cx="111.8" cy="170" r="5"/><text class="lab" x="111.8" y="223" text-anchor="middle"><tspan class="v">58.2</tspan> Laya</text></g><g class="m ot"><title>Kev-4B: 74.25</title><line class="st" x1="466.6" x2="466.6" y1="170" y2="208"/><circle class="pt" cx="466.6" cy="170" r="5"/><text class="lab" x="461.6" y="223" text-anchor="end"><tspan class="v">74.3</tspan> Kev-4B</text></g><g class="m ot"><title>Open-Jev-9B: 75.67</title><line class="st" x1="498.1" x2="498.1" y1="170" y2="246"/><circle class="pt" cx="498.1" cy="170" r="5"/><text class="lab" x="493.1" y="261" text-anchor="end"><tspan class="v">75.7</tspan> Open-Jev-9B</text></g><g class="m ot"><title>NeoHorse-Jev-4B: 77.70</title><line class="st" x1="543.1" x2="543.1" y1="170" y2="284"/><circle class="pt" cx="543.1" cy="170" r="5"/><text class="lab" x="538.1" y="299" text-anchor="end"><tspan class="v">77.7</tspan> NeoHorse-Jev-4B</text></g><g class="m ot"><title>JEV-27B: 84.07 (distilled from Jev)</title><line class="st" x1="684.3" x2="684.3" y1="170" y2="246"/><circle class="pt" cx="684.3" cy="170" r="5"/><text class="lab" x="689.3" y="261" text-anchor="start"><tspan class="v">84.1</tspan> JEV-27B</text></g><g class="m ref"><title>Jev 1.13: 83.85</title><line class="st" x1="679.4" x2="679.4" y1="170" y2="208"/><circle class="pt" cx="679.4" cy="170" r="5"/><text class="lab" x="684.4" y="223" text-anchor="start"><tspan class="v">83.9</tspan> Jev 1.13</text></g><text class="tl" x="40.0" y="189" text-anchor="middle">55</text><text class="tl" x="150.8" y="189" text-anchor="middle">60</text><text class="tl" x="261.6" y="189" text-anchor="middle">65</text><text class="tl" x="372.4" y="189" text-anchor="middle">70</text><text class="tl" x="483.2" y="189" text-anchor="middle">75</text><text class="tl" x="594.1" y="189" text-anchor="middle">80</text><text class="tl" x="704.9" y="189" text-anchor="middle">85</text><text class="tl" x="815.7" y="189" text-anchor="middle">90</text><g class="hn"><text x="307" y="93" text-anchor="middle" style="fill:var(--accent-ink)">tiny &amp; lightning fast</text><path class="ha" d="M250 99 C 226 102, 210 104, 200 109"/><path class="ha" d="M364 99 C 388 102, 404 104, 414 109"/></g><g class="hn"><text x="800" y="54">← our best</text><text x="796" y="225">← the one to beat</text><path class="spk" d="M826 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/></g></svg></div></div><div class="al-hint">← swipe for the smaller models</div>
-    <figcaption id="f1t"><b>FIG. 1</b> Mean accuracy on the six benchmarks Jev 1.13 is evaluated on. <span class="key us"></span>Decido, our measurements (Max and Think on GPU; Decido-1, Fast and Ultra on a laptop CPU). <span class="key ot"></span>Published or self-reported figures (model cards and the Jev Decision Index, October 2026). <a class="more-in" href="/research/decido-1#results">Details →</a></figcaption>
-  </figure>
+  
+  <h1 class="headline">Decide. Extract. Summarize.</h1>
+  <p class="hsub">Small, fast, low-cost AI models for any text. Run them anywhere, even on a laptop.</p>
+  <div class="demo" id="demo" aria-label="Live example">
+    <div class="demo-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">decido · live</span><div class="capchips" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0">Decide</button><button type="button" role="tab" aria-selected="false" data-i="1">Extract</button><button type="button" role="tab" aria-selected="false" data-i="2">Summarize</button></div></div>
+    <div class="demo-body">
+      <div class="demo-in"><span class="lbl">your text</span><pre id="demo-in">I was charged twice. Please refund one.</pre><div class="demo-ask" id="demo-ask">refund? · which team?</div></div>
+      <div class="demo-arrow" aria-hidden="true">→</div>
+      <div class="demo-out"><span class="lbl">Decido</span><pre id="demo-out">refund   <b>yes · 98%</b>
+team     <b>billing · 89%</b></pre></div>
+    </div>
+  </div>
   <div class="ctas">
     <a class="btn" href="/quickstart">Get started →</a>
-    <a class="btn line" href="https://getdecido.ai/playground">Try it live</a>
     <code class="install" title="Select to copy">pip install decido-ai</code>
+    <a class="tlink" href="https://getdecido.ai/playground">or try it in the browser</a>
+    <a class="tlink" href="/research">Technical reports</a>
   </div>
-  <div class="date">launched November 2026</div>
+  <div class="hstrip"><span><b class="count" data-to="85.4" data-dec="1">85.4</b> vs 83.9 for Jev 1.13, the leading decision API</span><span><b class="count" data-to="69" data-suf=" ms">69 ms</b> per decision on a Mac</span><span><b class="count" data-to="0" data-suf=" bytes">0 bytes</b> leave your machine</span></div>
+  <p class="team"><span>Built by engineers from</span><img src="/media/logos/meta.svg" alt="Meta" height="18"><img src="/media/logos/uber.svg" alt="Uber" height="16"><img src="/media/logos/amazon.svg" alt="Amazon" height="20"></p>
 </div>
 
 
 
-<section id="accuracy">
-  <div class="split">
-    <div>
-      <div class="kicker">Accuracy</div>
-      <h2>Ahead of the leading decision API, <span class="hl">without a GPU</span>.</h2>
-      <p>Decido-1 (4B active parameters, 8-bit) beats Jev 1.13 on four of six benchmarks and on the mean. Decido-1-Max reasons first: <b>89.2</b>, ahead on all six.</p>
-      <a class="more" href="/research/decido-1#results">Per-benchmark results →</a>
+<section id="what" class="reveal">
+  <div class="kicker">What it does</div>
+  <h2>Three jobs. One call.</h2>
+  <div class="caps">
+    <div class="cap" id="cap-decide">
+      <div class="k">Decide</div><h3>Answers, with a probability</h3>
+      <div class="io"><div class="in"><span>in</span>"Hi, I was charged twice for my March invoice. Can you refund the duplicate?"
+<em>refund? · which team? · how urgent?</em></div>
+      <div class="out"><span>out</span>refund: <b>yes 98%</b>
+team: <b>billing 95%</b>
+urgency: <b>medium 61%</b></div></div>
     </div>
-    <figure class="figcard">
-<svg class="chart" viewBox="0 0 560 294" role="img" aria-labelledby="f2t"><g class="lg"><circle class="us" cx="96" cy="10" r="6"/><text x="108" y="14">Decido-1 (laptop CPU)</text><circle class="ref" cx="292" cy="10" r="6"/><text x="304" y="14">Jev 1.13 (published)</text></g><line class="g" x1="96.0" x2="96.0" y1="30" y2="268"/><text class="tk" x="96.0" y="286" text-anchor="middle">70</text><line class="g" x1="184.8" x2="184.8" y1="30" y2="268"/><text class="tk" x="184.8" y="286" text-anchor="middle">75</text><line class="g" x1="273.6" x2="273.6" y1="30" y2="268"/><text class="tk" x="273.6" y="286" text-anchor="middle">80</text><line class="g" x1="362.4" x2="362.4" y1="30" y2="268"/><text class="tk" x="362.4" y="286" text-anchor="middle">85</text><line class="g" x1="451.2" x2="451.2" y1="30" y2="268"/><text class="tk" x="451.2" y="286" text-anchor="middle">90</text><line class="g" x1="540.0" x2="540.0" y1="30" y2="268"/><text class="tk" x="540.0" y="286" text-anchor="middle">95</text><g><title>JevBench: Decido-1 87.61 · Jev 1.13 87.18</title><rect class="hit" x="0" y="30.0" width="560" height="34"/><text class="nm" x="0" y="52.0">JevBench</text><line class="cn" x1="401.1" x2="408.8" y1="47.0" y2="47.0"/><circle class="ref" cx="401.1" cy="47.0" r="7"/><circle class="us" cx="408.8" cy="47.0" r="7"/></g><g><title>Kev: Decido-1 84.35 · Jev 1.13 85.52</title><rect class="hit" x="0" y="64.0" width="560" height="34"/><text class="nm" x="0" y="86.0">Kev</text><line class="cn" x1="350.9" x2="371.6" y1="81.0" y2="81.0"/><circle class="ref" cx="371.6" cy="81.0" r="7"/><circle class="us" cx="350.9" cy="81.0" r="7"/></g><g><title>OpenJev: Decido-1 78.37 · Jev 1.13 72.96</title><rect class="hit" x="0" y="98.0" width="560" height="34"/><text class="nm" x="0" y="120.0">OpenJev</text><line class="cn" x1="148.6" x2="244.7" y1="115.0" y2="115.0"/><circle class="ref" cx="148.6" cy="115.0" r="7"/><circle class="us" cx="244.7" cy="115.0" r="7"/></g><g><title>Nimble: Decido-1 87.23 · Jev 1.13 91.84</title><rect class="hit" x="0" y="132.0" width="560" height="34"/><text class="nm" x="0" y="154.0">Nimble</text><line class="cn" x1="402.0" x2="483.9" y1="149.0" y2="149.0"/><circle class="ref" cx="483.9" cy="149.0" r="7"/><circle class="us" cx="402.0" cy="149.0" r="7"/></g><g><title>VitaminC: Decido-1 86.14 · Jev 1.13 78.46</title><rect class="hit" x="0" y="166.0" width="560" height="34"/><text class="nm" x="0" y="188.0">VitaminC</text><line class="cn" x1="246.2" x2="382.6" y1="183.0" y2="183.0"/><circle class="ref" cx="246.2" cy="183.0" r="7"/><circle class="us" cx="382.6" cy="183.0" r="7"/></g><g><title>MASSIVE: Decido-1 88.57 · Jev 1.13 87.14</title><rect class="hit" x="0" y="200.0" width="560" height="34"/><text class="nm" x="0" y="222.0">MASSIVE</text><line class="cn" x1="400.4" x2="425.8" y1="217.0" y2="217.0"/><circle class="ref" cx="400.4" cy="217.0" r="7"/><circle class="us" cx="425.8" cy="217.0" r="7"/></g><line class="g" x1="0" x2="540" y1="234.0" y2="234.0"/><g><title>Mean: Decido-1 85.38 · Jev 1.13 83.85</title><rect class="hit" x="0" y="234.0" width="560" height="34"/><text class="nm bd" x="0" y="256.0">Mean</text><line class="cn" x1="342.0" x2="369.1" y1="251.0" y2="251.0"/><circle class="ref" cx="342.0" cy="251.0" r="7"/><circle class="us" cx="369.1" cy="251.0" r="7"/></g><g class="note"><text x="384" y="257">← ahead on average</text></g></svg>
-      <figcaption id="f2t"><b>FIG. 2</b> Accuracy (%) per benchmark. Jev 1.13 figures are as published; we have not run Jev on our harness.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="speed">
-  <div class="solo">
-    <div>
-      <div class="kicker">Speed</div>
-      <h2>Five questions in <span class="hl">0.13 seconds</span>, on a laptop.</h2>
-      <p>One pass over the text: nothing generated, nothing to parse. Fast enough to check every step of an agent loop. Max and Think reason first, for the hardest calls.</p>
-      <div class="big">0 bytes <span class="scribble sc-bytes">private by default</span><small>leave your machine when you run it locally. Laptop, server or air-gapped. No per-call fees.</small></div>
+    <div class="cap" id="cap-extract">
+      <div class="k">Extract</div><h3>Your JSON, filled in</h3>
+      <div class="io"><div class="in"><span>in</span>"Invoice #4471 from Acme Tools Ltd. Bill to: Emily Carter. 2x drill bits $18.50, 1x hammer $24.00. Total due: $61.00."
+<em>{customer, invoice_number, total, items[]}</em></div>
+      <div class="out"><span>out</span>{"customer": "Emily Carter",
+ "invoice_number": "4471",
+ "total": 61.0,
+ "items": [{"name": "drill bits", "qty": 2, …}, …]}</div></div>
+    </div>
+    <div class="cap" id="cap-summarize">
+      <div class="k">Summarize</div><h3>Summaries and notes, written</h3>
+      <div class="io"><div class="in"><span>in</span>a 45-minute call transcript
+<em>{summary, decisions, next_steps[]}</em></div>
+      <div class="out"><span>out</span>{"summary": "The customer wants to move 40 seats to the annual plan before renewal …",
+ "next_steps": ["Send revised quote by Friday", …]}</div></div>
     </div>
   </div>
-</section>
-
-<section id="reliability">
-  <div class="split">
-    <div>
-      <div class="kicker">Reliability</div>
-      <h2>The same answer, <span class="hl">every time</span>.</h2>
-      <p>Bit-identical answers on CPU (at a fixed thread count), so any decision can be replayed for an audit. Far less sensitive to the order of options.</p>
-      <p>Calibrated probabilities: act when it's sure, ask a person when it isn't.</p>
-    </div>
-    <figure class="figcard">
-<svg class="chart" viewBox="0 0 560 214" role="img" aria-labelledby="f3t"><text class="nm" x="0" y="18">Answers that change on a repeat call</text><g class="us"><title>Answers that change on a repeat call: Decido-1 0.0%</title><path class="b" d="M0.0,30.0h2.0v20h-2.0z"/><text class="vl" x="12.0" y="45">0.0% <tspan class="sb">Decido-1</tspan></text></g><g class="ref"><title>Answers that change on a repeat call: Jev 1.13 4.3%</title><path class="b" d="M0.0,58.0h121.3a5,5 0 0 1 5,5v10a5,5 0 0 1 -5,5h-121.3z"/><text class="vl" x="138.3" y="73">4.3% <tspan class="sb">Jev 1.13</tspan></text></g><text class="nm" x="0" y="122">Answers that flip when options are reordered</text><g class="us"><title>Answers that flip when options are reordered: Decido-1 4.8%</title><path class="b" d="M0.0,134.0h136.0a5,5 0 0 1 5,5v10a5,5 0 0 1 -5,5h-136.0z"/><text class="vl" x="153.0" y="149">4.8% <tspan class="sb">Decido-1</tspan></text></g><g class="ref"><title>Answers that flip when options are reordered: Jev 1.13 14.6%</title><path class="b" d="M0.0,162.0h423.9a5,5 0 0 1 5,5v10a5,5 0 0 1 -5,5h-423.9z"/><text class="vl" x="440.9" y="177">14.6% <tspan class="sb">Jev 1.13</tspan></text></g><g class="note"><text x="250" y="48">← literally zero</text></g></svg>
-      <figcaption id="f3t"><b>FIG. 3</b> Lower is better. Decido-1 on CPU; Jev 1.13 published figures (measured with 64 options; ours on each benchmark's own options).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="how">
-  <div class="narrow" style="max-width:none">
-    <div class="kicker">How it works</div>
-    <h2>A document and typed questions in. Probabilities out.</h2>
-  </div>
-  <div class="how">
-    <div><i>1</i><b>Describe the situation</b><span>Any text or JSON: a support ticket, a tool call, a claim, an agent's next step.</span></div>
-    <div><i>2</i><b>Ask typed questions</b><span>Yes/no, pick one option, or a score on a scale, written in plain English. Many questions per call.</span></div>
-    <div><i>3</i><b>Act on the probabilities</b><span>Each answer comes with a probability for every option. Set a threshold to act, block or ask a person.</span></div>
-  </div>
-  <p class="scribble sc-code">copy, paste, done ↓</p>
+  <p class="scribble sc-code">three lines of code ↓</p>
   <div class="code">
-    <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3">
-    <div class="tabs"><label for="t1">Python</label><label for="t2">Command line</label><label for="t3">HTTP (Jev-compatible)</label></div>
+    <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3"><input type="radio" name="tab" id="t4"><input type="radio" name="tab" id="t5">
+    <div class="tabs"><label for="t1">Decide</label><label for="t2">Extract</label><label for="t3">Summarize</label><label for="t4">Command line</label><label for="t5">HTTP server</label></div>
     <div class="panes">
 <pre class="p1"><span class="c"># pip install decido-ai</span>
 from decido import Decido
 
-ticket = <span class="s">"Hi, I was charged twice for my March invoice. Can you refund the duplicate?"</span>
 m = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>)        <span class="c"># downloads once, then runs locally</span>
-r = m.decide(ticket, {
+r = m.decide(<span class="s">"Hi, I was charged twice for my March invoice. Can you refund the duplicate?"</span>, {
     <span class="s">"refund"</span>:  <span class="s">"Is the customer asking for a refund?"</span>,
     <span class="s">"team"</span>:    {<span class="s">"q"</span>: <span class="s">"Which team?"</span>, <span class="s">"options"</span>: [<span class="s">"billing"</span>, <span class="s">"technical"</span>, <span class="s">"sales"</span>]},
     <span class="s">"urgency"</span>: {<span class="s">"q"</span>: <span class="s">"How urgent?"</span>, <span class="s">"scale"</span>: [<span class="s">"low"</span>, <span class="s">"medium"</span>, <span class="s">"high"</span>]},
 })
 <span class="c"># r["refund"] -> {"yes": 0.98, "no": 0.02}    r["team"] -> {"billing": 0.95, "technical": 0.02, "sales": 0.03}</span>
 
-if r[<span class="s">"refund"</span>][<span class="s">"yes"</span>] &gt;= 0.95:
-    issue_refund()                                   <span class="c"># sure: act (your own functions)</span>
+if r[<span class="s">"refund"</span>][<span class="s">"yes"</span>] &gt;= 0.9:
+    issue_refund()          <span class="c"># sure: act       (your own functions)</span>
 else:
-    send_to_human()                                  <span class="c"># unsure: ask a person</span></pre>
-<pre class="p2">decido models                                         <span class="c"># every model, scores and latency</span>
+    send_to_human()         <span class="c"># unsure: ask a person</span></pre>
+<pre class="p2">from decido import Decido
+
+invoice_text = open(<span class="s">"invoice.txt"</span>).read()       <span class="c"># any text: email, invoice, contract, transcript</span>
+m = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
+r = m.extract(invoice_text, {
+    <span class="s">"customer"</span>: <span class="s">"string"</span>, <span class="s">"invoice_number"</span>: <span class="s">"string"</span>, <span class="s">"total"</span>: <span class="s">"number"</span>,
+    <span class="s">"currency"</span>: [<span class="s">"USD"</span>, <span class="s">"EUR"</span>, <span class="s">"GBP"</span>],
+    <span class="s">"items"</span>: [{<span class="s">"name"</span>: <span class="s">"string"</span>, <span class="s">"qty"</span>: <span class="s">"integer"</span>, <span class="s">"price"</span>: <span class="s">"number"</span>}],
+})
+<span class="c"># r["result"] -> {"customer": "Emily Carter", "invoice_number": "4471", "total": 61.0, "currency": "USD", "items": [...]}
+# r["fields"]["customer"] -> confidence 0.99, position in the text 44-56</span></pre>
+<pre class="p3">from decido import Decido
+
+call_transcript = open(<span class="s">"call.txt"</span>).read()
+m = Decido(<span class="s">"decido-ai/decido-notes"</span>)
+r = m.extract(call_transcript, {
+    <span class="s">"summary"</span>:    <span class="s">"Summary of the call in 3 sentences"</span>,
+    <span class="s">"decisions"</span>:  [<span class="s">"Decisions that were made"</span>],
+    <span class="s">"next_steps"</span>: [<span class="s">"Next steps, with owner and date"</span>],
+})
+<span class="c"># r["result"]["summary"] -> "The customer wants to move 40 seats to the annual plan before renewal ..."</span></pre>
+<pre class="p4">decido models                                         <span class="c"># every model, scores and latency</span>
 decido run decido-ai/decido-1-fast-1.7b <span class="s">"Hi, I was charged twice for my March invoice."</span> \
     -q refund=<span class="s">"Is the customer asking for a refund?"</span> \
-    -q team=<span class="s">"Which team?|billing,technical,sales"</span> \
-    -q urgency=<span class="s">"How urgent?|scale:low,medium,high"</span></pre>
-<pre class="p3">decido serve decido-ai/decido-1-fast-1.7b --port 8080    <span class="c"># local API, Jev 1.13 wire format; keeps running</span>
-
-<span class="c"># in another terminal:</span>
+    -q team=<span class="s">"Which team?|billing,technical,sales"</span></pre>
+<pre class="p5">decido serve decido-ai/decido-1-fast-1.7b --port 8080    <span class="c"># local API, Jev 1.13 wire format</span>
 
 curl localhost:8080/v1/systemone -H <span class="s">"content-type: application/json"</span> -d <span class="s">'{
   "state": "Hi, I was charged twice for my March invoice. Can you refund the duplicate?",
-  "questions": {
-    "refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"},
-    "team": {"type": "choice", "instructions": "Which team?",
-             "criteria": {"billing": "", "technical": "", "sales": ""}}
-  }
+  "questions": {"refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"}}
 }'</span>
-<span class="c"># -> {"answers": {"refund": {"type": "noul", "noul": 0.98},
-#                 "team": {"type": "choice", "choice": "billing", "confidence": 0.92,
-#                          "probabilities": {"billing": 0.95, "technical": 0.02, "sales": 0.03}}}, ...}
-# Jev SDK clients work unchanged: TypeSafeClient(base_url="http://127.0.0.1:8080", api_key="local")
-# (large requests: pip install "decido-ai[server]")</span></pre>
+<span class="c"># -> {"answers": {"refund": {"type": "noul", "noul": 0.98}}, ...}
+# Jev SDK clients work unchanged: TypeSafeClient(base_url="http://127.0.0.1:8080", api_key="local")</span></pre>
     </div>
   </div>
-  <div class="avail">Open source (Apache-2.0; XL: MIT): <a href="https://pypi.org/project/decido-ai/">PyPI</a> · <a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a>. Mac (Apple Silicon), Linux and Windows; nothing to compile. GPU: <code>pip install "decido-ai[gpu]"</code>. <a href="/quickstart">Quickstart →</a></div>
 </section>
 
-<section id="models">
-  <div class="kicker">Models</div>
-  <h2>Open models, one interface.</h2>
-  <table class="chooser">
-    <thead><tr><th scope="col">you want</th><th scope="col">use</th><th scope="col">runs on</th></tr></thead>
+
+
+<section id="why" class="reveal">
+  <div class="kicker">Why Decido</div>
+  <h2>Private. Fast. Predictable.</h2>
+  <div class="why">
+    <div><i>🔒</i><b>Private</b><span>Runs on your machine. No data leaves.</span></div>
+    <div><i>⚡</i><b>Super fast</b><span><b class="count" data-to="69" data-suf=" ms">69 ms</b> per decision on a Mac.</span></div>
+    <div><i>🎯</i><b>Accurate</b><span>Beats Jev 1.13, the leading decision API: <b class="count" data-to="85.4" data-dec="1">85.4</b> vs 83.9.</span></div>
+    <div><i>✅</i><b>Predictable</b><span>Same input, same output. Every time.</span></div>
+  </div>
+</section>
+
+
+
+<section id="compare" class="reveal">
+  <div class="kicker">Compared</div>
+  <h2>Why not just call a big model API?</h2>
+  <table class="vs">
+    <thead><tr><th scope="col"></th><th scope="col">Decido</th><th scope="col">Frontier model API</th></tr></thead>
     <tbody>
-    <tr><td>decisions on text, <b>start here</b></td><td><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast</a></td><td>any laptop (8 GB RAM)</td></tr>
-    <tr><td>the best accuracy on text, everyday use</td><td><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Decido-1</a></td><td>laptop with 32 GB+ RAM, or a GPU</td></tr>
-    <tr><td>the hardest text decisions (reasons first)</td><td><a href="https://huggingface.co/decido-ai/decido-1-max-26b-a4b">Decido-1-Max</a></td><td>laptop with 32 GB+ RAM (~11 s per question)</td></tr>
-    <tr><td>decisions on images, documents, screenshots, video frames</td><td><a href="#vision">Decido-Vision-1-Fast</a></td><td>one NVIDIA GPU (16 GB+)</td></tr>
-    <tr><td>a browser agent</td><td><a href="#agents">Decido-Web v2</a></td><td>one NVIDIA GPU (80 GB)</td></tr>
-    <tr><td>to try it without installing anything</td><td><a href="https://getdecido.ai/playground">Playground</a> · <a href="https://getdecido.ai/api">hosted API</a></td><td>your browser (free key)</td></tr>
+    <tr><th scope="row">Runs on</th><td class="us">your laptop or server</td><td>the provider's cloud</td></tr>
+    <tr><th scope="row">Your data</th><td class="us">never leaves your machine</td><td>sent to the provider</td></tr>
+    <tr><th scope="row">Cost</th><td class="us">no per-request fees</td><td>pay per token, every call</td></tr>
+    <tr><th scope="row">Speed</th><td class="us">69 ms per decision on a Mac</td><td>network round trip and queue</td></tr>
+    <tr><th scope="row">Same input, same output</th><td class="us">yes, every time</td><td>not guaranteed</td></tr>
+    <tr><th scope="row">Probability on every answer</th><td class="us">yes</td><td>no</td></tr>
+    <tr><th scope="row">Accuracy</th><td class="us">ahead of Jev 1.13 on decisions; within a few points of frontier models on extraction</td><td>strongest overall today</td></tr>
     </tbody>
   </table>
-  <p class="research-note">Text models vs Jev 1.13; vision and browser models vs Jev 1.14. All text models:</p>
+</section>
+
+<section id="models" class="reveal">
+  <div class="kicker">Models</div>
+  <h2>Pick a model.</h2>
+  <table class="chooser">
+    <thead><tr><th scope="col">you want to</th><th scope="col">use</th><th scope="col">runs on</th></tr></thead>
+    <tbody>
+    <tr class="star"><td>decide <span class="tag">start here</span></td><td><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast</a></td><td>any laptop (8 GB RAM)</td></tr>
+    <tr><td>extract</td><td><a href="https://huggingface.co/decido-ai/decido-text-4b">Decido-Text-4B</a></td><td>any laptop (8 GB RAM)</td></tr>
+    <tr><td>summarize</td><td><a href="/quickstart#extract">Decido-Notes</a></td><td>laptop or GPU</td></tr>
+    <tr><td>decide, best accuracy</td><td><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Decido-1</a></td><td>32 GB laptop, or a GPU</td></tr>
+    </tbody>
+  </table>
+  <p class="also">Also: <a href="https://huggingface.co/decido-ai/decido-vision-v2">images</a> · <a href="https://huggingface.co/decido-ai/decido-web-v2">browser agents</a> · <a href="https://huggingface.co/decido-ai/decido-conversation-1">live calls</a> · <a href="/research">research and benchmarks</a></p>
+  <details class="allmodels"><summary>All decision models, with benchmark scores and speed</summary>
+  <p class="research-note">Scores: mean of the six benchmarks Jev 1.13 is evaluated on.</p>
   <div class="models">
     <div class="model zip">
       <svg class="bolt" viewBox="0 0 40 52" aria-hidden="true"><path d="M23 2 L6 29 L19 29 L14 50 L34 20 L21 20 L27 2 Z"/></svg><span class="scribble zip-note">lightning fast!</span><div class="k">Fastest</div><h3>Decido-1-Ultra</h3><div class="d">Lightning fast and featherweight: 0.6B parameters, about 4 GB of RAM. Five questions in 0.13 s.</div>
       <dl><dt>Benchmark mean</dt><dd>62.2</dd><dt>5 questions, 1k tokens</dt><dd><span class="nw">0.41 s CPU</span> · <span class="nw">0.13 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~4 GB RAM</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-ultra-0.6b">Open weights ↗</a></div>
+      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-ultra-0.6b">Hugging Face ↗</a></div>
     </div>
     <div class="model zip">
       <svg class="bolt" viewBox="0 0 40 52" aria-hidden="true"><path d="M23 2 L6 29 L19 29 L14 50 L34 20 L21 20 L27 2 Z"/></svg><div class="k">Fast</div><h3>Decido-1-Fast</h3><div class="d">Lightning fast and light: 1.7B parameters, about 8 GB of RAM. Built for checks inside agent loops.</div>
       <dl><dt>Benchmark mean</dt><dd>73.0</dd><dt>5 questions, 1k tokens</dt><dd><span class="nw">0.64 s CPU</span> · <span class="nw">0.30 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~8 GB RAM</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Open weights ↗</a></div>
+      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Hugging Face ↗</a></div>
     </div>
     <div class="model">
       <div class="k">Accurate on CPU</div><h3>Decido-1</h3><div class="d">Mixture of experts, 4B active parameters. More accurate than the leading decision API, on a laptop.</div>
       <dl><dt>Benchmark mean</dt><dd>85.4</dd><dt>5 questions, 1k tokens</dt><dd><span class="nw">4.1 s CPU</span> · <span class="nw">1.1 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span> · <span class="nw">GPU</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Open weights ↗</a></div>
+      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Hugging Face ↗</a></div>
     </div>
     <div class="model">
       <div class="k">Reasons first</div><h3>Decido-1-Think</h3><div class="d">Decido-1 that reasons before answering. Ahead of Jev 1.13 on all six benchmarks.</div>
       <dl><dt>Benchmark mean</dt><dd>88.7</dd><dt>Per question</dt><dd><span class="nw">~19 s CPU</span> · <span class="nw">~10 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span> · <span class="nw">GPU</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-think-26b-a4b">Open weights ↗</a></div>
+      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-think-26b-a4b">Hugging Face ↗</a></div>
     </div>
     <div class="model">
       <div class="k">Our most accurate</div><h3>Decido-1-Max</h3><div class="d">Reasons before answering, for the hardest calls. Ahead of Jev 1.13 on all six benchmarks.</div>
-      <dl><dt>Benchmark mean</dt><dd>89.2</dd><dt>Per question</dt><dd><span class="nw">~28 s CPU</span> · <span class="nw">~11 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span></dd><dt>Probabilities</dt><dd>as well calibrated as Jev on 5/5 benchmarks</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-max-26b-a4b">Open weights ↗</a></div>
+      <dl><dt>Benchmark mean</dt><dd>89.2</dd><dt>Per question</dt><dd><span class="nw">~28 s CPU</span> · <span class="nw">~11 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span></dd><dt>Probabilities</dt><dd>as reliable as Jev on 5/5 benchmarks (Brier)</dd></dl>
+      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-max-26b-a4b">Hugging Face ↗</a></div>
     </div>
     <div class="model">
       <div class="k">Largest</div><h3>Decido-1-XL</h3><div class="d">Our largest model, for GPU servers.</div>
       <dl><dt>Benchmark mean</dt><dd>87.3</dd><dt>Hardware</dt><dd>4× A100 80 GB</dd><dt>Install</dt><dd>decido-ai[xl]</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-xl">Open weights ↗</a></div>
+      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-xl">Hugging Face ↗</a></div>
     </div>
   </div>
   <p class="research-note">How each model was evaluated: see the <a href="/research">technical report</a>.</p>
+  </details>
 </section>
 
-<section id="vision">
-  <div class="kicker">Vision</div>
-  <h2>Ask about images, get probabilities.</h2>
-  <p class="lead">The same questions about photos, documents, receipts, charts, screenshots and video frames. Every answer comes with a probability.</p>
-  <div class="models two">
-    <div class="model">
-      <div class="k">Most accurate</div><h3>Decido-Vision v2</h3><div class="d">35B mixture of experts (3B active). About equal to Jev 1.14 overall.</div>
-      <dl><dt>Vision benchmark (31 tasks)</dt><dd>85.2 <span class="nw">(Jev 1.14: 84.4)</span></dd><dt>New items, % right</dt><dd>90.4 <span class="nw">(Jev 1.14: 86.7)</span></dd><dt>Speed</dt><dd>0.24 s per request</dd><dt>Hardware</dt><dd>2 NVIDIA GPUs, 80 GB each</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-vision-v2">Open weights ↗</a></div>
-    </div>
-    <div class="model">
-      <div class="k">One GPU</div><h3>Decido-Vision-1-Fast</h3><div class="d">4B parameters, 8.8 GB. Behind Jev 1.14 on the main benchmark, level on new items.</div>
-      <dl><dt>Vision benchmark (31 tasks)</dt><dd>81.8 <span class="nw">(Jev 1.14: 84.4)</span></dd><dt>New items, % right</dt><dd>89.5 <span class="nw">(Jev 1.14: 86.7)</span></dd><dt>Speed</dt><dd>0.11 s per request</dd><dt>Hardware</dt><dd>1 NVIDIA GPU, 16 GB+</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-vision-1-fast">Open weights ↗</a></div>
-    </div>
-  </div>
-<div class="snip"><pre><span class="c"># pip install "decido-ai[vllm]"     (Linux + NVIDIA GPU)</span>
-from decido import Decido
 
-m = Decido(<span class="s">"decido-ai/decido-vision-1-fast"</span>)
-r = m.decide({<span class="s">"claim"</span>: <span class="s">"front bumper damaged"</span>, <span class="s">"photo"</span>: <span class="s">"IMG_1"</span>},
-             {<span class="s">"damage"</span>: <span class="s">"Is there visible damage on the car in IMG_1?"</span>},
-             assets={<span class="s">"IMG_1"</span>: <span class="s">"car.jpg"</span>})
-<span class="c"># r["damage"] -> {"yes": 0.98, "no": 0.02}</span></pre></div>
-  <p class="research-note">Stronger than Jev on documents, counting and image quality; weaker on perception puzzles and fall detection. GPU only. Some training data is non-commercial (see each model's NOTICE).</p>
-</section>
 
-<section id="agents">
-  <div class="kicker">Browser agents</div>
-  <h2>A browser agent that finishes more tasks.</h2>
-  <p class="lead">Decido-Web picks what to click or type at each step. With Claude for the hard steps, it finishes more real-website tasks than either alone on our hardest test.</p>
-  <div class="models">
-    <div class="model">
-      <div class="k">Most accurate</div><h3>Decido-Web v2</h3><div class="d">Picks the next browser action. Ahead of Jev 1.14 on real websites.</div>
-      <dl><dt>Real websites, tasks finished</dt><dd>79.5% <span class="nw">(Jev 1.14: 70%)</span></dd><dt>Mind2Web, steps right</dt><dd>78% <span class="nw">(Jev 1.14: 60%)</span></dd><dt>Per step</dt><dd>0.5 s</dd><dt>Hardware</dt><dd>1 NVIDIA GPU, 80 GB</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-web-v2">Open weights ↗</a></div>
-    </div>
-    <div class="model">
-      <div class="k">Smaller</div><h3>Decido-Web v2-Fast</h3><div class="d">4B parameters, for a 24 GB GPU.</div>
-      <dl><dt>Real websites, tasks finished</dt><dd>67.5%</dd><dt>Mind2Web, steps right</dt><dd>75%</dd><dt>Per step</dt><dd>0.2 s</dd><dt>Hardware</dt><dd>1 NVIDIA GPU, 24 GB</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-web-v2-fast">Open weights ↗</a></div>
-    </div>
-    <div class="model">
-      <div class="k">The full agent</div><h3>Decido-Web v2 + Claude</h3><div class="d"><code>decido agent</code>: v2 decides each step, Claude takes the hard ones.</div>
-      <dl><dt>Real websites, tasks finished</dt><dd>89% <span class="nw">(Claude alone: 89%)</span></dd><dt>Our hardest test</dt><dd>61% <span class="nw">(Claude alone: 37%)</span></dd><dt>Needs</dt><dd>80 GB GPU + Claude key</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-web-v2">How to run ↗</a></div>
-    </div>
-  </div>
-<div class="snip"><pre><span class="c"># Linux + NVIDIA GPU (80 GB) + Chrome, Python 3.11+</span>
-pip install <span class="s">"decido-ai[agent,vllm]"</span>
-export ANTHROPIC_API_KEY=sk-ant-...
-decido agent run <span class="s">"Find the cheapest 1 m USB-C cable and open its page"</span> --start https://www.example-shop.com</pre></div>
-  <p class="research-note">On the hardest test, v2 + Claude also had a larger step and time budget. Claude handles most steps, so Claude costs are about the same. Older model: <a href="https://huggingface.co/decido-ai/decido-1-web-26b-a4b">Decido-1-Web</a>.</p>
-</section>
 
-<section id="research">
-  <div class="kicker">Research</div>
-  <h2>How it performs, and where it falls short.</h2>
-  <p class="scribble sc-res">yes, we list the weak spots too</p>
-  <div class="papers">
-    <a class="paper" href="/research/decido-1"><span class="when">Nov 2026</span><div><h3>Decido 1: calibrated decision models for AI agents</h3><p>Technical report: benchmarks, reliability and cost.</p></div><span class="go">→</span></a>
-    <a class="paper" href="/research/decido-1#example"><span class="when">Example</span><div><h3>One call, three typed questions</h3><p>Real output from Decido-1-Fast on a laptop CPU: an injection check, the customer's intent and urgency, with a probability for each.</p></div><span class="go">→</span></a>
-    <a class="paper" href="/research/decido-1#limitations"><span class="when">Limitations</span><div><h3>What the numbers do and don't show</h3><p>Published-vs-measured comparisons, speed of the reasoning models, and calibration outside benchmarks.</p></div><span class="go">→</span></a>
-  </div>
-</section>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <div class="contact" id="contact">
   <span class="doodle" aria-hidden="true">say hi! ✉</span>
-  <div class="kicker">Early access</div>
-  <h2>Own your agent's decisions.</h2>
-  <p>Fine-tune Decido on your own examples. Run it on your own servers.</p>
-  <div class="ctas"><a class="btn" href="https://getdecido.ai/playground#tune">Fine-tune yours →</a> <a class="btn line" href="mailto:founders@getdecido.ai?subject=Decido%20early%20access">founders@getdecido.ai</a></div>
+  <h2>Try it on your own text.</h2>
+  <p>Install in a minute. No account, no API key.</p>
+  <div class="ctas"><a class="btn" href="/quickstart">Get started →</a> <a class="tlink" href="https://getdecido.ai/playground">Playground</a> <a class="tlink" href="mailto:founders@getdecido.ai?subject=Decido">founders@getdecido.ai</a></div>
 </div>
 
 </main>
 
 <footer><div class="wrap">
   <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
-<script>(function(){var e=document.querySelector(".al-scroll");if(e&&e.scrollWidth>e.clientWidth)e.scrollLeft=e.querySelector("svg").clientWidth*0.6;})();</script>
+<script src="/home.js"></script>
 <script src="/t.js" defer></script>
 </body>
 </html>

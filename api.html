@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>API | Decido</title>
-<meta name="description" content="The free Decido API: POST /v1/systemone with a Jev 1.13-compatible request, get a probability for every answer. Free evaluation key (sign in with Google), 25 requests/day.">
+<meta name="description" content="The Decido API: POST /v1/systemone with a Jev 1.13-compatible request, get a probability for every answer. 25 free requests a day (sign in with Google), then $1 per 1,000 requests from prepaid credit.">
 <link rel="canonical" href="https://getdecido.ai/api">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   :root {
-    --bg: #fffcf3; --card: #ffffff; --panel: #fff7e0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #e9e3d3;
-    --accent: #2a78d6; --accent-ink: #1d5fb3; --soft: #b9d1f0; --barfill: #b9d1f0; --shadow: #1c1b19; --warn: #b5402a;
-    --yellow: #ffe27a; --blue: #d6e6ff; --pink: #ffd7e1; --mint: #cff2df;
+    --bg: #fffdfa; --card: #ffffff; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #ece6dc;
+    --accent: #c2410c; --accent-ink: #a3360a; --soft: #b9d1f0; --barfill: #b9d1f0; --shadow: #1c1b19; --warn: #b5402a;
+    --yellow: #e8590c; --blue: #f8f5f0; --pink: #f8f5f0; --mint: #f8f5f0;
     --round: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #17161a; --card: #1f1e23; --panel: #25231f; --ink: #f1efe8; --muted: #b0ada5; --faint: #9a978f; --line: #34322e;
-            --accent: #5592e3; --accent-ink: #8dbbf2; --soft: #2f4a70; --barfill: #3d6299; --shadow: #000000; --warn: #f08a72;
-            --yellow: #6b5a17; --blue: #22344f; --pink: #4d2a35; --mint: #1f4433; }
+    :root { --bg: #121110; --card: #1a1917; --panel: #1f1d1a; --ink: #f1efe8; --muted: #b0ada5; --faint: #9a978f; --line: #302c27;
+            --accent: #ff8a4c; --accent-ink: #ffa06b; --soft: #2f4a70; --barfill: #3d6299; --shadow: #000000; --warn: #f08a72;
+            --yellow: #c2410c; --blue: #1f1d1a; --pink: #4d2a35; --mint: #1f4433; }
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 80px; }               /* anchors land below the sticky top bar */
@@ -108,9 +109,9 @@
                 repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
                 repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
-  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
@@ -120,11 +121,21 @@
   .keycard .err { color: var(--warn); font-weight: 500; display: none; margin: 6px 0; } .keycard .err.info { color: var(--ink); }
   .keycard .hint { color: var(--faint); font-size: 14px; } .keycard .warn { color: var(--warn); }
   .keyrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
-  .keyrow code { font: 13px var(--mono); padding: 6px 8px; background: var(--panel, #fff7e0); border: 1px solid var(--line); border-radius: 6px; word-break: break-all; }
+  .keyrow code { font: 13px var(--mono); padding: 6px 8px; background: var(--panel, #f8f5f0); border: 1px solid var(--line); border-radius: 6px; word-break: break-all; }
   .keyrow input { font: 16px var(--mono); padding: 7px 9px; border: 1px solid var(--ink); border-radius: 8px; min-width: 0; flex: 1 1 200px; background: var(--card, #fff); color: var(--ink); }
   .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
   #signin-google { display: inline-flex; gap: 8px; align-items: center; } #signin-google svg { width: 18px; height: 18px; }
+  .bill-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+  .bill-bal { font: 600 22px var(--round); margin: 4px 0; }
+  .bill-list { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
   .testkey { margin-top: 14px; } .test-out.ok { color: var(--ink); } .test-out.bad { color: var(--warn); }
+.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
+.btn,.menu .navcta{color:#ffffff !important}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font-family:var(--sans)}
 </style>
 <style>
   main.doc { max-width: 760px; } main.doc h2 { font: 800 22px var(--round); margin: 30px 0 8px; } main.doc p, main.doc li { color: var(--ink); }
@@ -138,37 +149,36 @@
   main.doc th { font: 700 13px var(--round); color: var(--muted); }
   main.doc code { font: 13.5px var(--mono); }
   .cta { display: inline-block; margin: 6px 0 4px; }
-  .note { background: var(--panel, #fff7e0); border: 1px solid var(--line, #e9e3d3); border-radius: 8px; padding: 12px 16px; }
+  .note { background: var(--panel, #f8f5f0); border: 1px solid var(--line, #ece6dc); border-radius: 8px; padding: 12px 16px; }
   .spec th { white-space: nowrap; vertical-align: top; padding-right: 18px; }
 </style>
 </head>
 <body>
-<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart" aria-current="page">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a></nav>
+  <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
+  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a><a class="navcta" href="/quickstart">Get started</a></nav>
 </div></header>
 
 <main class="wrap doc">
   <h1>Decido API</h1>
-  <p class="upd">Free tier · Decido-1-Fast · last updated 30 November 2026</p>
-  <p>Send a document and typed questions, get a probability for every answer. The request and response use the same format as
-  <code>decido serve</code> and the Jev 1.13 API (TypeSafe's commercial decision API), so the same code runs against this free hosted API, against your own server,
+  <p class="upd">Free tier + pay as you go · Decido-1-Fast · <a href="https://getdecido.ai/status">status</a> · last updated 4 December 2026</p>
+  <p>Send text and up to 5 questions, get a probability for every answer. Nothing to install. The request and response use the same format as
+  <code>decido serve</code> and the Jev 1.13 API (TypeSafe's commercial decision API), so the same code runs against this hosted API, against your own server,
   or locally with <code>pip install decido-ai</code>.</p>
-  <p class="note">The hosted API serves one model, <b>Decido-1-Fast</b>. The other Decido models (text, vision and browser-agent) are open weights: run any of them on your own machine with <code>pip install decido-ai</code>, or email <a href="mailto:founders@getdecido.ai?subject=Hosted%20Decido%20models">founders@getdecido.ai</a> for hosted access to the larger models.</p>
+  <p class="note">The hosted API serves one model, <b>Decido-1-Fast</b>. The other Decido models (text, vision and browser-agent) run on your own machine: run any of them on your own machine with <code>pip install decido-ai</code>, or email <a href="mailto:founders@getdecido.ai?subject=Hosted%20Decido%20models">founders@getdecido.ai</a> for hosted access to the larger models.</p>
   <p><a class="btn cta" href="https://getdecido.ai/api#key">Get a free API key</a></p>
-  <p>New to Decido? The <a href="/quickstart">5-minute quickstart</a> covers the Python client, your own server, the hosted API, agents (MCP, LangChain, OpenAI tools), images and browser agents.</p>
+  <p>New to Decido? The <a href="/quickstart">2-minute quickstart</a> covers the Python client, your own server, the hosted API, agents (MCP, LangChain, OpenAI tools), images and browser agents.</p>
 
   <h2>The model</h2>
   <table class="spec">
     <tr><th>model</th><td><b>Decido-1-Fast</b> (<code>decido-1-fast</code>): 1.7B parameters, lightning fast and light.
-      <a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Open weights ↗</a></td></tr>
+      <a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Hugging Face ↗</a></td></tr>
     <tr><th>accuracy</th><td>73.0 mean on the six benchmarks Jev 1.13 is evaluated on (Jev 1.13: 83.9). JevBench 72.3 · Kev 72.0 · OpenJev 62.7 ·
       Nimble 58.9 · VitaminC 84.5 · MASSIVE 87.7</td></tr>
     <tr><th>questions</th><td>yes/no (<code>noul</code>), pick one option (<code>choice</code>) and ordered scales (<code>score</code>); several per request</td></tr>
-    <tr><th>answers</th><td>a calibrated probability for every option; the same request gives the same answer every time</td></tr>
+    <tr><th>answers</th><td>a probability for every option; the same request gives the same answer every time</td></tr>
     <tr><th>best at</th><td>intent and fact checks (MASSIVE 87.7, VitaminC 84.5); weaker on score questions and multi-step reasoning</td></tr>
-    <tr><th>need more?</th><td>Decido-1 (85.4) and Decido-1-Max (89.2) are open weights you can run yourself; email
+    <tr><th>need more?</th><td>Decido-1 (85.4) and Decido-1-Max (89.2) run on your own machine; email
       <a href="mailto:founders@getdecido.ai?subject=Hosted%20Decido%20models">founders@getdecido.ai</a> to have them hosted for you</td></tr>
   </table>
 
@@ -181,12 +191,13 @@ Content-Type: application/json</pre>
   <h2>Authentication</h2>
   <ul>
     <li>Send your key as <code>Authorization: Bearer dk_…</code>. That is the header the Jev / TypeSafe SDKs send.</li>
-    <li>Get a key <a href="https://getdecido.ai/api#key">above</a>: sign in with Google (we ask only for your email
+    <li>Get a key <a href="#key">above</a>: sign in with Google (we ask only for your email
     address from it), one account per person, one active key per account. The key is shown once; we store only its SHA-256 hash, so a lost key cannot be
     recovered, so create a new one (the old one stops working; up to 5 new keys a day).</li>
-    <li>The free API is for <b>evaluation</b>: no SLA, small daily limits. For real workloads run Decido yourself
-    (<code>pip install decido-ai &amp;&amp; decido serve</code>: same request format, no limits) or contact <a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a>.</li>
-    <li>Keys created before sign-in existed (without an account) stopped working on 23 November 2026.</li>
+    <li>The free requests are for <b>evaluation</b>. For real workloads add <a href="#billing">credit</a>, run Decido yourself
+    (<code>pip install decido-ai &amp;&amp; decido serve</code>: same request format, no limits) or contact <a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a>.
+    Uptime and speed: <a href="https://getdecido.ai/status">getdecido.ai/status</a>.</li>
+    
     <li>Revoked or unused keys are deleted 90 days after last use. Keys used for abuse may be revoked.</li>
     <li>Call the API from your server only. There are no CORS headers on purpose: a key in browser code is public.</li>
   </ul>
@@ -232,17 +243,20 @@ EOF</pre>
   <p><code>noul</code> is P(yes). <code>choice</code> is the most likely option, with a probability for every option.
   <code>score</code> is the expected level (0 = first level), with a probability per level. Example values; yours will differ.</p>
 
-  <h2>Limits (free tier)</h2>
+  <h2>Limits</h2>
   <table>
-    <tr><th>per account</th><td>25 requests per UTC day · 5 per minute · 1 at a time · 100 compute-seconds per day (shared by all your keys; a new key does not reset them)</td></tr>
+    <tr><th>free, per account</th><td>25 requests per UTC day · 5 per minute · 1 at a time · 100 compute-seconds per day (shared by all your keys; a new key does not reset them)</td></tr>
+    <tr><th>with credit</th><td>once today's free requests are used: $1 per 1,000 answered requests from your credit · 60 per minute · 1 at a time · no daily request limit per account (paid requests share a daily capacity of their own; when it is used up you get 503 until 00:00 UTC, and refused requests are not charged)</td></tr>
     <tr><th>per request</th><td>up to 5 questions · up to 10 options per question · up to 80 characters per option (name + description) ·
     document up to 6,000 characters · about 2,500 characters of English in total (hard limit: 1,000 tokens for the document plus all
     questions; 3,000 bytes of text) · body up to 32 KB · no images</td></tr>
     <tr><th>bodies</th><td>uncompressed, <code>Content-Encoding: gzip</code> (a single gzip stream) or <code>zstd</code>; at most 32 KB as sent. zstd bodies are passed to the model server unchanged and checked there: at most 64 KB decompressed, the same 1,000-token limit and the server's own validation (question types, 2–255 options, 2–10 levels); the edge limits above (questions, options, characters) apply to plain and gzip bodies</td></tr>
-    <tr><th>shared capacity</th><td>the free API shares a daily capacity with the online demo; when it is used up you get 503 until 00:00 UTC</td></tr>
+    <tr><th>shared capacity</th><td>free requests share a daily capacity with the online demo; when it is used up you get 503 until 00:00 UTC (requests paid from credit are not limited by it: they have their own daily capacity)</td></tr>
   </table>
   <p>Successful responses, and 429 responses for the daily quota or the per-minute rate, carry <code>X-RateLimit-Limit</code>,
-  <code>X-RateLimit-Remaining</code> (requests left today) and <code>X-RateLimit-Reset</code> (Unix time of the next reset).
+  <code>X-RateLimit-Remaining</code> (free requests left today) and <code>X-RateLimit-Reset</code> (Unix time of the next reset).
+  Successful responses also carry <code>X-Decido-Billing</code> (<code>free</code> or <code>credit</code>) and, when paid from credit,
+  <code>X-Decido-Credit-USD</code> (your credit before this request).
   429 and 503 responses carry <code>Retry-After</code> (seconds).</p>
 
   <h2>Errors</h2>
@@ -255,9 +269,9 @@ EOF</pre>
     (“API limit 1,000 tokens”), or a body over 32 KB (gzip: also after decompression; zstd: over 64 KB decompressed)</td></tr>
     <tr><td>415</td><td>not <code>application/json</code>, an unsupported or doubled <code>Content-Encoding</code>, or multi-member gzip</td></tr>
     <tr><td>422</td><td>validation error: missing field, unknown question type, fewer than 2 options, non-string instructions, unknown model, images (model, instruction-type and edge size checks apply to plain/gzip bodies; zstd bodies get the server's checks)</td></tr>
-    <tr><td>429</td><td>daily quota used up, more than 5 requests per minute, a second request while one is running, or too many invalid API keys (or rejected requests) from your network in a minute</td></tr>
+    <tr><td>429</td><td>today's free requests used up and no credit, more than 5 requests per minute (60 with credit), a second request while one is running, or too many invalid API keys (or rejected requests) from your network in a minute</td></tr>
     <tr><td>502</td><td>the model is unavailable (retry later)</td></tr>
-    <tr><td>503</td><td>busy, today's free capacity is used up, or the free API is paused</td></tr>
+    <tr><td>503</td><td>busy, today's capacity is used up, or the API is paused</td></tr>
     <tr><td>504</td><td>the model did not answer in time</td></tr>
   </table>
 
@@ -276,10 +290,11 @@ with TypeSafeClient(base_url="https://getdecido.ai") as client:
   <p>Documents, questions and answers are processed in memory and not stored or used for training. Request metadata (time,
   status, size, key prefix, country) is kept for up to 30 days. For your account we keep the sign-in provider, its user id
   and your email address; for each key its SHA-256 hash, a short display prefix, your label, and when it was created and last
-  used. Details: <a href="/privacy">privacy</a>, <a href="/terms">terms</a>.</p>
+  used. Card payments are handled by Stripe; we keep your credit balance, the amount and date of each top-up and Stripe's
+  payment id, and the number of paid requests per day. Details: <a href="/privacy">privacy</a>, <a href="/terms">terms</a>.</p>
 
   <h2>Production use</h2>
-  <p>The free tier has no SLA and small limits. For production volume, bigger models or sensitive data, run Decido yourself.
+  <p>The hosted API has no SLA (see <a href="https://getdecido.ai/status">status</a> for measured uptime). For high volume, bigger models or sensitive data, run Decido yourself.
   It takes the same requests, has no limits, and nothing leaves your machine:</p>
   <pre>pip install decido-ai
 decido serve decido-ai/decido-1-26b-a4b --port 8080      # or decido-1-fast-1.7b, decido-1-max-26b-a4b, …
@@ -288,7 +303,7 @@ curl -s localhost:8080/v1/systemone -H 'content-type: application/json' -d @requ
 
 <footer><div class="wrap">
   <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
 <script src="/t.js" defer></script>
 </body>

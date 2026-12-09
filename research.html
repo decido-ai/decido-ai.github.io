@@ -4,22 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research | Decido</title>
-<meta name="description" content="Decido research: reports on open, calibrated decision models for AI agents, with results and limitations.">
+<meta name="description" content="Decido research: reports on Decido models, with results and limitations.">
 <link rel="canonical" href="https://getdecido.ai/research">
 <meta property="og:title" content="Decido Research">
-<meta property="og:description" content="Reports on open, calibrated decision models for AI agents: Decido 1 (85.4 on a laptop CPU, 89.2 with reasoning), vision, browser agents and grounding.">
+<meta property="og:description" content="Reports on Decido models: Decido 1 (85.4 on a laptop CPU, 89.2 with reasoning), vision, browser agents and grounding.">
 <meta property="og:url" content="https://getdecido.ai/research">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  :root { --paper: #fffcf3; --panel: #fff7e0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --rule: #e9e3d3;
-          --accent: #2a78d6; --mark: #2a78d6; --accent-ink: #1d5fb3; --accent-soft: #e3edfb; --gray: #8f8d86;
+  :root { --paper: #fffdfa; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --rule: #ece6dc;
+          --accent: #c2410c; --mark: #c2410c; --accent-ink: #a3360a; --accent-soft: #fbeee6; --gray: #8f8d86;
           --serif: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
           --mono: ui-monospace, Menlo, "SF Mono", Consolas, monospace; }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #111111; --panel: #1a1a19; --ink: #ecebe7; --muted: #a6a39b; --faint: #8a877f; --rule: #34332f;
-            --accent: #5b9bea; --mark: #5592e3; --accent-ink: #7fb2f0; --accent-soft: #1b2a3d; --gray: #77746d; }
+            --accent: #ff8a4c; --mark: #ff8a4c; --accent-ink: #ffa06b; --accent-soft: #1b2a3d; --gray: #77746d; }
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 80px; }               /* anchors land below the sticky top bar */
@@ -95,7 +96,7 @@
 
   pre { font: 13.5px/1.55 var(--mono); background: var(--panel); border-radius: 8px; padding: 14px 16px; overflow-x: auto; margin: 6px 0 0; }
   pre .c { color: var(--faint); }
-  .cta { display: inline-block; font: 600 14px var(--serif); padding: 11px 18px; border-radius: 8px; background: #ffe27a; color: #1c1b19; border: 1px solid #1c1b19; text-decoration: none; margin: 4px 10px 4px 0; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08); }
+  .cta { display: inline-block; font: 600 14px var(--serif); padding: 11px 18px; border-radius: 8px; background: #e8590c; color: #1c1b19; border: 1px solid #1c1b19; text-decoration: none; margin: 4px 10px 4px 0; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08); }
   .cta.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
   footer { border-top: 1px solid var(--rule); margin-top: 40px; padding: 20px 0 36px; font: 12px var(--mono); color: var(--faint); }
 
@@ -120,28 +121,34 @@
                 repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
                 repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
-  .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #fffcf3;
+  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
              padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
   .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
   @media (max-width: 600px) { .eab { font-size: 13px; } .eab-tag { display: none; } }
+.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
+.btn,.menu .navcta{color:#ffffff !important}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+body{font-family:var(--sans)}
 </style>
 <script src="/research-go.js"></script>
 </head>
 <body>
-<div class="eab"><a href="https://getdecido.ai/playground#tune"><span class="eab-tag">Early access</span> Decido fine-tuned on your own decisions. <span class="eab-cta">Fine-tune yours →</span></a></div>
 
 <header class="nav"><div class="wrap">
-  <a class="brand" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="30" rx="10"/><circle class="e" cx="15" cy="19" r="4.5"/><circle class="e" cx="26" cy="19" r="4.5"/><circle class="p" cx="16" cy="20" r="2"/><circle class="p" cx="27" cy="20" r="2"/></svg>Decido</a>
-  <nav class="menu" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research" aria-current="page">Research</a></nav>
+  <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
+  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research" aria-current="page">Research</a><a class="navcta" href="/quickstart">Get started</a></nav>
 </div></header>
 
 <main class="wrap">
 <header>
   <h1>Research</h1>
-  <p class="lede">Our write-ups on decision models for AI agents. Each one links to the models it tested, so you can rerun the numbers yourself.</p>
+  <p class="lede">Our reports on how Decido decides, extracts and summarizes. Each one links to the models it tested, so you can rerun the numbers yourself.</p>
 </header>
 
 <section class="reports" aria-label="Reports">
@@ -149,20 +156,26 @@
     <thead><tr><th>Report</th><th class="when">Date</th></tr></thead>
     <tbody>
       <tr>
+        <td><a class="t" href="https://huggingface.co/decido-ai/decido-text-4b">Decido-Text-4B: fill a JSON format from any text</a><span class="tag new">New</span>
+          <div class="d">Extract fields, classify and pick tool calls: classify 0.882, extract 0.782 and BFCL 0.916 on held-out test sets; level with Claude, GPT and Gemini on 4 of 9 sets. 1.7 s per invoice on a Mac.</div>
+          <div class="links"><a href="https://huggingface.co/decido-ai/decido-text-4b">Model card ↗</a><a href="/#cap-extract">Overview</a></div></td>
+        <td class="when">Dec 2026</td>
+      </tr>
+      <tr>
         <td><a class="t" href="https://huggingface.co/decido-ai/decido-vision-v2">Decido-Vision v2 and Vision-1-Fast: decisions about images</a><span class="tag new">New</span>
           <div class="d">85.2 on a 31-task vision benchmark (Jev 1.14: 84.4): about equal overall, ahead on documents and counting, behind on perception puzzles and fall detection. Results and limits on the model cards.</div>
-          <div class="links"><a href="https://huggingface.co/decido-ai/decido-vision-v2">Vision v2 ↗</a><a href="https://huggingface.co/decido-ai/decido-vision-1-fast">Vision-1-Fast ↗</a><a href="/#vision">Overview</a></div></td>
+          <div class="links"><a href="https://huggingface.co/decido-ai/decido-vision-v2">Vision v2 ↗</a><a href="https://huggingface.co/decido-ai/decido-vision-1-fast">Vision-1-Fast ↗</a><a href="https://huggingface.co/decido-ai/decido-vision-v2">Overview</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
       <tr>
         <td><a class="t" href="https://huggingface.co/decido-ai/decido-web-v2">Decido-Web v2: a browser agent that finishes more tasks</a><span class="tag new">New</span>
           <div class="d">79.5% of live web tasks (Jev 1.14: 70.0%) and 78% of Mind2Web steps (Jev 1.14: 60%). With Claude for the hard steps: 89%, equal to Claude alone; 61% vs 37% on our hardest test (with a larger budget).</div>
-          <div class="links"><a href="https://huggingface.co/decido-ai/decido-web-v2">Model card ↗</a><a href="/#agents">Overview</a></div></td>
+          <div class="links"><a href="https://huggingface.co/decido-ai/decido-web-v2">Model card ↗</a><a href="https://huggingface.co/decido-ai/decido-web-v2">Overview</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
       <tr>
         <td><a class="t" href="/research/grounding">Decido-1 Grounding: #2 on LLM-AggreFact</a>
-          <div class="d">Is the claim backed by the document? 79.3 mean balanced accuracy on the LLM-AggreFact test split, second only to nimble-v4-max (79.5); the open Decido-1, with no extra training, scores 78.5 (Jev 1.13: 78.7).</div>
+          <div class="d">Is the claim backed by the document? 79.3 mean balanced accuracy on the LLM-AggreFact test split, second only to nimble-v4-max (79.5); the released Decido-1, with no extra training, scores 78.5 (Jev 1.13: 78.7).</div>
           <div class="links"><a href="/research/grounding">Read the report</a><a href="/research/grounding#results">Results</a><a href="/research/grounding#try">Try it</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
@@ -173,8 +186,8 @@
         <td class="when">Nov 2026</td>
       </tr>
       <tr>
-        <td><a class="t" href="/research/decido-1">Decido 1: calibrated decision models for AI agents</a>
-          <div class="d">Six open text models. 85.4 on the six-benchmark suite on a laptop CPU and 89.2 with reasoning, vs 83.9 for Jev 1.13; bit-identical answers, calibration and limitations.</div>
+        <td><a class="t" href="/research/decido-1">Decido 1: decision models that run on your laptop</a>
+          <div class="d">Six decision models. 85.4 on the six-benchmark suite on a laptop CPU and 89.2 with reasoning, vs 83.9 for Jev 1.13; bit-identical answers, calibration and limitations.</div>
           <div class="links"><a href="/research/decido-1">Read the report</a><a href="/research/decido-1#results">Results</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Models ↗</a><a href="https://getdecido.ai/playground">Try it</a></div></td>
         <td class="when">Nov 2026</td>
       </tr>
@@ -182,13 +195,13 @@
         <td><span class="t">Case study: decision checks in production voice agents</span>
           <div class="d">Second opinions and step-rule checks on real agent turns, with a design partner.</div>
           </td>
-        <td class="when">coming soon</td>
+        <td class="when"></td>
       </tr>
       <tr class="soon">
         <td><span class="t">Your task next?</span>
           <div class="d">We publish losses too. If you want to see how Decido does on a decision your agents make, send us a note.</div>
           <div class="links"><a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a></div></td>
-        <td class="when">coming soon</td>
+        <td class="when"></td>
       </tr>
     </tbody>
   </table>
@@ -197,7 +210,7 @@
 
 <footer><div class="wrap">
   <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Quickstart</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <span class="fl"><a href="/research">Research</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
 </div></footer>
 <script src="/t.js" defer></script>
 </body>
