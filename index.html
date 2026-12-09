@@ -666,13 +666,22 @@ curl -s https://getdecido.ai/v1/systemone \
 <span class="c"># or from Python:</span>
 from decido import Decido
 Decido(<span class="s">"hosted:decido-1-fast"</span>, api_key=<span class="s">"dk_..."</span>).decide(<span class="s">"I was charged twice. Please refund one."</span>, <span class="s">"Is this a refund request?"</span>)</pre>
-<pre class="p3"><span class="c"># An HTTP endpoint on your own machines (same request format as the hosted API).</span>
+<pre class="p3"><span class="c"># An HTTP endpoint on your own machines. Same requests as the hosted API (and Jev 1.13).</span>
+pip install decido-ai
 decido serve decido-ai/decido-1-fast-1.7b --port 8080
+<span class="c"># first run downloads the model once (about 1.8 GB), then runs offline on your Mac GPU, CPU or NVIDIA GPU
+# serving http://127.0.0.1:8080   POST /v1/systemone · GET /v1/models · GET /health</span>
 
 curl -s localhost:8080/v1/systemone -H <span class="s">"Content-Type: application/json"</span> \
   -d <span class="s">'{"state": "I was charged twice. Please refund one.",
        "questions": {"refund": {"type": "noul", "instructions": "Is this a refund request?"}}}'</span>
-<span class="c"># {"answers": {"refund": {"type": "noul", "noul": 0.98}}, ...}</span></pre>
+<span class="c"># {"answers": {"refund": {"type": "noul", "noul": 0.98}}, ...}</span>
+
+<span class="c"># Options
+#   --host 0.0.0.0              serve other machines (default: this machine only)
+#   DECIDO_SERVER_KEY=secret    require "Authorization: Bearer secret"
+#   --workers 2                 more requests in parallel
+#   Serves decisions. Extract and summarize run from Python (first tab).</span></pre>
     </div>
   </div>
 </section>
