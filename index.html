@@ -641,6 +641,35 @@ body{font-family:var(--sans)}
   .board .bn { display: flex; align-items: center; gap: 9px; }
   .board .blogo { width: 22px; height: 22px; border-radius: 5px; flex: none; }
   .board .bmark { width: 22px; height: 22px; color: var(--ink); flex: none; }
+
+  /* ---- live demo v2: smooth + impactful */
+  .demo .demo-in, .demo .demo-out { transition: opacity .22s ease; }
+  .demo.fading .demo-in, .demo.fading .demo-out { opacity: .15; }
+  .demo .lbl { display: flex; align-items: center; gap: 8px; }
+  .demo .lat { font: 700 11.5px var(--round); letter-spacing: 0; text-transform: none; padding: 2px 8px; border-radius: 999px; background: var(--yellow); color: #fff;
+               opacity: 0; transform: scale(.7); transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); }
+  .demo .lat.on { opacity: 1; transform: scale(1); }
+  .demo .demo-arrow { transition: transform .3s, color .3s; }
+  .demo.thinking .demo-arrow { animation: arrowpulse .5s ease-in-out infinite alternate; }
+  @keyframes arrowpulse { from { transform: translateX(-3px); opacity: .5; } to { transform: translateX(4px); opacity: 1; } }
+  .demo.thinking .demo-out { background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--yellow) 18%, transparent) 50%, transparent 70%);
+                             background-size: 220% 100%; animation: shimmer .9s linear infinite; }
+  @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+  #demo-out { font: 14.5px/1.6 var(--mono); white-space: normal; }
+  .drow { display: grid; grid-template-columns: 70px 72px minmax(0, 1fr) 44px; align-items: center; gap: 10px; margin: 6px 0; transition: opacity .35s ease, transform .35s ease; }
+  .drow .dk { color: var(--muted); } .drow .dv { font-weight: 700; color: var(--ink); }
+  .drow .dbar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; }
+  .drow .dbar i { display: block; height: 100%; border-radius: 99px; background: var(--yellow); transition: width .8s cubic-bezier(.2,.8,.2,1); transition-delay: inherit; }
+  .drow .dp { font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+  .jl { white-space: pre-wrap; transition: opacity .35s ease, transform .35s ease; } .jl .jk { color: var(--muted); } .jl .jv { color: var(--accent-ink); }
+  .drow.pre, .jl.pre { opacity: 0; transform: translateY(6px); }
+  .capchips button { position: relative; overflow: hidden; }
+  .capchips button.prog::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; opacity: .55;
+                                 transform-origin: left; animation: tabprog var(--dur, 3600ms) linear forwards; }
+  .demo.paused .capchips button.prog::after { animation-play-state: paused; }
+  @keyframes tabprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @media (max-width: 520px) { .drow { grid-template-columns: 58px 62px minmax(0, 1fr) 40px; gap: 7px; } }
+  @media (prefers-reduced-motion: reduce) { .demo .demo-in, .demo .demo-out, .drow, .jl, .drow .dbar i, .demo .lat { transition: none; } .demo.thinking .demo-out, .demo.thinking .demo-arrow, .capchips button.prog::after { animation: none; } }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Decido","alternateName":"getdecido.ai","url":"https://getdecido.ai/"},{"@type":"Organization","name":"Decido","url":"https://getdecido.ai/","logo":"https://getdecido.ai/icon-512.png"}]}</script>
 </head>
@@ -663,8 +692,7 @@ body{font-family:var(--sans)}
     <div class="demo-body">
       <div class="demo-in"><span class="lbl">your text</span><pre id="demo-in">I was charged twice. Please refund one.</pre><div class="demo-ask" id="demo-ask">refund? · which team?</div></div>
       <div class="demo-arrow" aria-hidden="true">→</div>
-      <div class="demo-out"><span class="lbl">Decido</span><pre id="demo-out">refund   <b>yes · 98%</b>
-team     <b>billing · 89%</b></pre></div>
+      <div class="demo-out"><span class="lbl">Decido</span><div id="demo-out"><div class="drow"><span class="dk">refund</span><span class="dv">yes</span><span class="dbar"><i style="width:98%"></i></span><span class="dp">98%</span></div><div class="drow"><span class="dk">team</span><span class="dv">billing</span><span class="dbar"><i style="width:89%"></i></span><span class="dp">89%</span></div></div></div>
     </div>
   </div>
   <div class="ctas">

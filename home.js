@@ -2,69 +2,90 @@ document.documentElement.classList.add("js");
 (function(){var e=document.querySelector(".al-scroll");if(e&&e.scrollWidth>e.clientWidth)e.scrollLeft=e.querySelector("svg").clientWidth*0.6;})();
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // ---- live demo
+  // ---- live demo: type the input, think, reveal the answer (bars for decisions, JSON for extract / summarize)
   var EX = [
-    { inp: "I was charged twice. Please refund one.",
-      ask: "refund? · which team?",
-      out: ["refund   <b>yes · 98%</b>", "team     <b>billing · 89%</b>"] },
-    { inp: "Invoice 4471 from Acme Tools. Total due $61.00.",
-      ask: "{vendor, total}",
-      out: ['{ "vendor": <b>"Acme Tools"</b>,', '  "total":  <b>61.0</b> }'] },
-    { inp: "We'll move all 40 seats to the annual plan if the quote arrives by Friday.",
-      ask: "{summary, next_step}",
-      out: ['{ "summary":   <b>"Upgrade 40 seats to annual"</b>,', '  "next_step": <b>"Send the quote by Friday"</b> }'] }
+    { inp: "I was charged twice. Please refund one.", ask: "refund? · which team?", badge: "⚡ 69 ms", kind: "decide",
+      rows: [["refund", "yes", 98], ["team", "billing", 89]] },
+    { inp: "Invoice 4471 from Acme Tools. Total due $61.00.", ask: "{vendor, total}", badge: "on your laptop", kind: "json",
+      lines: [['{ "vendor": ', '"Acme Tools"', ','], ['  "total":  ', '61.0', ' }']] },
+    { inp: "We'll move all 40 seats to the annual plan if the quote arrives by Friday.", ask: "{summary, next_step}", badge: "on your laptop", kind: "json",
+      lines: [['{ "summary":   ', '"Upgrade 40 seats to annual"', ','], ['  "next_step": ', '"Send the quote by Friday"', ' }']] }
   ];
   var tabs = document.querySelectorAll("#demo [role=tab]"), elIn = document.getElementById("demo-in"),
-      elAsk = document.getElementById("demo-ask"), elOut = document.getElementById("demo-out");
+      elAsk = document.getElementById("demo-ask"), elOut = document.getElementById("demo-out"), box = document.getElementById("demo");
   if (!tabs.length || !elIn) return;
-  var cur = 0, timers = [], auto = true, paused = false;
-  // reserve the height of the tallest example so the page never jumps while the demo plays (phones stack in/out)
-  var body = document.querySelector("#demo .demo-body");
-  function reserve() {
-    if (!body) return;
-    body.style.minHeight = "";
-    var max = 0, keep = [elIn.innerHTML, elAsk.innerHTML, elOut.innerHTML];
-    EX.forEach(function (ex) {
-      elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.innerHTML = ex.out.join("\n");
-      max = Math.max(max, body.offsetHeight);
-    });
-    elIn.innerHTML = keep[0]; elAsk.innerHTML = keep[1]; elOut.innerHTML = keep[2];
-    if (max) body.style.minHeight = max + "px";
-  }
-  reserve();
-  var rt = null;
-  window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(reserve, 200); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+  var lbl = document.querySelector("#demo .demo-out .lbl"), body = document.querySelector("#demo .demo-body");
+  var badge = document.createElement("span"); badge.className = "lat"; if (lbl) lbl.appendChild(badge);
+  var HOLD = 3600, cur = 0, timers = [], auto = true, paused = false;
   function clear() { timers.forEach(clearTimeout); timers = []; }
   function later(f, ms) { timers.push(setTimeout(f, ms)); }
-  function show(i) {
-    clear(); cur = i;
-    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); });
-    var ex = EX[i];
-    if (reduce) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.innerHTML = ex.out.join("\n"); return next(6000); }
-    elIn.textContent = ""; elAsk.textContent = ""; elOut.innerHTML = "";
-    var n = 0, step = Math.max(1, Math.ceil(ex.inp.length / 60));
-    (function type() {
-      n = Math.min(ex.inp.length, n + step);
-      elIn.innerHTML = ""; elIn.appendChild(document.createTextNode(ex.inp.slice(0, n)));
-      if (n < ex.inp.length) { var c = document.createElement("span"); c.className = "caret"; elIn.appendChild(c); later(type, 22); }
-      else later(function () {
-        elAsk.textContent = ex.ask;
-        elOut.innerHTML = '<span class="think"><i></i><i></i><i></i></span>';
-        later(function () {
-          elOut.innerHTML = "";
-          ex.out.forEach(function (l, k) { later(function () { var s = document.createElement("span"); s.className = "ln"; s.innerHTML = l; elOut.appendChild(s); }, k * 260); });
-          next(ex.out.length * 260 + 3200);
-        }, 650);
-      }, 250);
-    })();
+  function outDom(ex, animate) {
+    var frag = document.createDocumentFragment();
+    if (ex.kind === "decide") ex.rows.forEach(function (r, k) {
+      var row = document.createElement("div"); row.className = "drow" + (animate ? " pre" : "");
+      row.innerHTML = '<span class="dk"></span><span class="dv"></span><span class="dbar"><i></i></span><span class="dp"></span>';
+      row.children[0].textContent = r[0]; row.children[1].textContent = r[1];
+      row.querySelector("i").style.width = animate ? "0%" : r[2] + "%"; row.children[3].textContent = animate ? "0%" : r[2] + "%";
+      row.dataset.p = r[2]; row.style.transitionDelay = (k * 120) + "ms"; frag.appendChild(row);
+    });
+    else ex.lines.forEach(function (l, k) {
+      var ln = document.createElement("div"); ln.className = "jl" + (animate ? " pre" : "");
+      ln.innerHTML = '<span class="jk"></span><b class="jv"></b><span class="jk"></span>';
+      ln.children[0].textContent = l[0]; ln.children[1].textContent = l[1]; ln.children[2].textContent = l[2];
+      ln.style.transitionDelay = (k * 160) + "ms"; frag.appendChild(ln);
+    });
+    return frag;
   }
-  function next(ms) { later(function () { if (auto && !paused) show((cur + 1) % EX.length); else next(1000); }, ms); }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { auto = false; show(+t.dataset.i); }); });
-  var box = document.getElementById("demo");
-  box.addEventListener("mouseenter", function () { paused = true; });
-  box.addEventListener("mouseleave", function () { paused = false; });
-  later(function () { show(0); }, 600);
+  function reserve() {                 // the tallest example's height, so the page never jumps (phones stack in/out)
+    if (!body) return;
+    body.style.minHeight = ""; var max = 0, keepIn = elIn.textContent, keepAsk = elAsk.textContent, keepOut = [].slice.call(elOut.childNodes);
+    EX.forEach(function (ex) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.textContent = ""; elOut.appendChild(outDom(ex, false)); max = Math.max(max, body.offsetHeight); });
+    elIn.textContent = keepIn; elAsk.textContent = keepAsk; elOut.textContent = ""; keepOut.forEach(function (n) { elOut.appendChild(n); });
+    if (max) body.style.minHeight = max + "px";
+  }
+  function setTab(i) {
+    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.classList.remove("prog"); });
+    if (auto && !reduce) { void tabs[i].offsetWidth; tabs[i].style.setProperty("--dur", HOLD + "ms"); }
+  }
+  function show(i) {
+    clear(); cur = i; setTab(i); var ex = EX[i];
+    if (reduce) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.textContent = ""; elOut.appendChild(outDom(ex, false)); badge.textContent = ex.badge; badge.className = "lat on"; return next(6000); }
+    box.classList.add("fading");
+    later(function () {
+      box.classList.remove("fading", "thinking"); badge.className = "lat"; elAsk.textContent = ""; elOut.textContent = "";
+      var txt = document.createTextNode(""), caret = document.createElement("span"); caret.className = "caret";
+      elIn.textContent = ""; elIn.appendChild(txt); elIn.appendChild(caret);
+      var n = 0, per = Math.max(14, Math.min(28, 900 / ex.inp.length));
+      (function type() {
+        n++; txt.data = ex.inp.slice(0, n);
+        if (n < ex.inp.length) return later(type, per);
+        later(function () {
+          caret.remove(); elAsk.textContent = ex.ask; box.classList.add("thinking");
+          later(function () {
+            box.classList.remove("thinking");
+            elOut.appendChild(outDom(ex, true));
+            requestAnimationFrame(function () { requestAnimationFrame(function () {
+              [].forEach.call(elOut.children, function (c) { c.classList.remove("pre");
+                if (c.classList.contains("drow")) { var p = +c.dataset.p, t0 = performance.now() + (parseInt(c.style.transitionDelay) || 0);
+                  c.querySelector("i").style.width = p + "%";
+                  (function cnt(now) { var q = Math.max(0, Math.min(1, (now - t0) / 700)); c.querySelector(".dp").textContent = Math.round(p * (1 - Math.pow(1 - q, 3))) + "%"; if (q < 1) requestAnimationFrame(cnt); })(performance.now()); } });
+              badge.textContent = ex.badge; badge.className = "lat on";
+              if (auto) tabs[cur].classList.add("prog");
+            }); });
+            next(HOLD);
+          }, 520);
+        }, 160);
+      })();
+    }, 220);
+  }
+  function next(ms) { later(function () { if (auto && !paused) show((cur + 1) % EX.length); else next(800); }, ms); }
+  tabs.forEach(function (t) { t.addEventListener("click", function () { auto = false; tabs.forEach(function (x) { x.classList.remove("prog"); }); show(+t.dataset.i); }); });
+  box.addEventListener("mouseenter", function () { paused = true; box.classList.add("paused"); });
+  box.addEventListener("mouseleave", function () { paused = false; box.classList.remove("paused"); });
+  reserve();
+  var rt = null; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(reserve, 200); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
+  later(function () { show(0); }, 500);
   // ---- copy buttons on code samples
   document.querySelectorAll(".panes pre, .snip pre").forEach(function (pre) {
     var b = document.createElement("button"); b.type = "button"; b.className = "copybtn"; b.textContent = "Copy";
