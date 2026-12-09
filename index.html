@@ -717,12 +717,18 @@ curl -s localhost:8080/v1/systemone -H <span class="s">"Content-Type: applicatio
   </div>
 
   <div class="figs">
+    
+    <figure class="fig" id="fig-speed">
+      <figcaption id="fs-t"><b>14× faster than Claude Opus 5.5</b><span>Time per answer. Decido-1-Fast: one decision on a short message, on a Mac (median of 20).
+      Frontier models: average one-token answer via API, AI Latency report, 1 Dec 2026.</span></figcaption>
+      <svg class="barchart" viewBox="0 0 520 206" role="img" aria-labelledby="fs-t"><line class="gr" x1="150" x2="150" y1="18" y2="182"/><text class="tk" x="150" y="198" text-anchor="middle">0 s</text><line class="gr" x1="233" x2="233" y1="18" y2="182"/><text class="tk" x="233" y="198" text-anchor="middle">1 s</text><line class="gr" x1="317" x2="317" y1="18" y2="182"/><text class="tk" x="317" y="198" text-anchor="middle">2 s</text><line class="gr" x1="400" x2="400" y1="18" y2="182"/><text class="tk" x="400" y="198" text-anchor="middle">3 s</text><g class="row us"><title>Decido-1-Fast: 69 ms per answer</title><text class="nm" x="140" y="41" text-anchor="end">Decido-1-Fast</text><rect class="bar" x="150" y="26" width="5.8" height="22" rx="4"/><text class="val" x="163.8" y="42">69 ms</text></g><g class="row ref"><title>Claude Opus 5.5: 942 ms per answer</title><text class="nm" x="140" y="81" text-anchor="end">Claude Opus 5.5</text><rect class="bar" x="150" y="66" width="78.5" height="22" rx="4"/><text class="val" x="236.5" y="82">942 ms</text></g><g class="row ref"><title>GPT-6.2 Sol: 1.2 s per answer</title><text class="nm" x="140" y="121" text-anchor="end">GPT-6.2 Sol</text><rect class="bar" x="150" y="106" width="100.0" height="22" rx="4"/><text class="val" x="258.0" y="122">1.2 s</text></g><g class="row ref"><title>Gemini 4 Argon: 3.6 s per answer</title><text class="nm" x="140" y="161" text-anchor="end">Gemini 4 Argon</text><rect class="bar" x="150" y="146" width="300.0" height="22" rx="4"/><text class="val" x="458.0" y="162">3.6 s</text></g></svg>
+      <table class="sr-only"><tr><th>Model</th><th>Time per answer</th></tr><tr><td>Decido-1-Fast</td><td>69 ms</td></tr><tr><td>Claude Opus 5.5</td><td>942 ms</td></tr><tr><td>GPT-6.2 Sol</td><td>1.2 s</td></tr><tr><td>Gemini 4 Argon</td><td>3.6 s</td></tr></table>
+    </figure>
     <figure class="fig" id="fig-acc">
       <figcaption id="fa-t"><b>More accurate than Jev 1.13</b><span>Mean accuracy on the six benchmarks Jev 1.13 is evaluated on (%).</span></figcaption>
       <svg class="dotplot" viewBox="0 0 520 180" role="img" aria-labelledby="fa-t"><line class="gr" x1="150" x2="150" y1="22" y2="150"/><text class="tk" x="150" y="168" text-anchor="middle">80</text><line class="gr" x1="216" x2="216" y1="22" y2="150"/><text class="tk" x="216" y="168" text-anchor="middle">82</text><line class="gr" x1="282" x2="282" y1="22" y2="150"/><text class="tk" x="282" y="168" text-anchor="middle">84</text><line class="gr" x1="348" x2="348" y1="22" y2="150"/><text class="tk" x="348" y="168" text-anchor="middle">86</text><line class="gr" x1="414" x2="414" y1="22" y2="150"/><text class="tk" x="414" y="168" text-anchor="middle">88</text><line class="gr" x1="480" x2="480" y1="22" y2="150"/><text class="tk" x="480" y="168" text-anchor="middle">90</text><g class="row ref"><title>Jev 1.13: 83.9 (published)</title><text class="nm" x="140" y="49" text-anchor="end">Jev 1.13</text><line class="stem" x1="150" x2="278.7" y1="44" y2="44"/><circle class="dot" cx="278.7" cy="44" r="7"/><text class="val" x="291.7" y="49">83.9</text></g><g class="row us"><title>Decido-1: 85.4 (laptop CPU)</title><text class="nm" x="140" y="91" text-anchor="end">Decido-1</text><line class="stem" x1="150" x2="328.2" y1="86" y2="86"/><circle class="dot" cx="328.2" cy="86" r="7"/><text class="val" x="341.2" y="91">85.4</text></g><g class="row us"><title>Decido-1-Max: 89.2 (reasons first, GPU)</title><text class="nm" x="140" y="133" text-anchor="end">Decido-1-Max</text><line class="stem" x1="150" x2="453.6" y1="128" y2="128"/><circle class="dot" cx="453.6" cy="128" r="7"/><text class="val" x="466.6" y="133">89.2</text></g></svg>
       <table class="sr-only"><tr><th>Model</th><th>Score</th></tr><tr><td>Jev 1.13</td><td>83.9</td></tr><tr><td>Decido-1</td><td>85.4</td></tr><tr><td>Decido-1-Max</td><td>89.2</td></tr></table>
     </figure>
-    <!--FIG_SPEED-->
   </div>
 </section>
 
@@ -737,7 +743,7 @@ curl -s localhost:8080/v1/systemone -H <span class="s">"Content-Type: applicatio
     <tr><th scope="row">Runs on</th><td class="us">your laptop or server</td><td>the provider's cloud</td></tr>
     <tr><th scope="row">Your data</th><td class="us">never leaves your machine</td><td>sent to the provider</td></tr>
     <tr><th scope="row">Cost</th><td class="us">no per-request fees</td><td>pay per token, every call</td></tr>
-    <tr><th scope="row">Speed</th><td class="us">69 ms per decision on a Mac</td><td>network round trip and queue</td></tr>
+    <tr><th scope="row">Speed</th><td class="us">69 ms per decision on a Mac</td><td>0.9–3.6 s per answer (Claude, GPT, Gemini)</td></tr>
     <tr><th scope="row">Same input, same output</th><td class="us">yes, every time</td><td>not guaranteed</td></tr>
     <tr><th scope="row">Probability on every answer</th><td class="us">yes</td><td>no</td></tr>
     <tr><th scope="row">Accuracy</th><td class="us">ahead of Jev 1.13 on decisions; within a few points of frontier models on extraction</td><td>strongest overall today</td></tr>
