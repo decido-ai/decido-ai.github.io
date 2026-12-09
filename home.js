@@ -96,34 +96,52 @@ document.documentElement.classList.add("js");
 
 
 
-/* ---- race (speed) + sliding dots (accuracy), started when visible */
+/* ---- race track + leaderboard climb: loop while visible */
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var race = document.getElementById("race"), again = document.getElementById("race-again"), dots = document.querySelector(".dotplot");
+  var race = document.getElementById("race"), board = document.getElementById("board");
   function fmt(ms) { return ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s"; }
-  function run() {
-    if (!race) return;
-    var lanes = [].slice.call(race.querySelectorAll(".lane"));
-    if (reduce) { lanes.forEach(function (l) { l.classList.add("done"); }); return; }
-    var t0 = performance.now();
-    lanes.forEach(function (l) { l.classList.remove("done"); l.querySelector(".fill").style.width = "0%"; l.querySelector(".ln-time").textContent = "0 ms"; });
+  var raceOn = false, boardOn = false, raceGen = 0, boardGen = 0;
+  function runRace(gen) {
+    if (!race || !raceOn || gen !== raceGen) return;
+    var lanes = [].slice.call(race.querySelectorAll(".lane2")), t0 = performance.now();
+    lanes.forEach(function (l) { l.classList.remove("done", "burst"); l.style.setProperty("--p", 0); l.querySelector(".l2-time").textContent = "0 ms"; });
     (function frame(now) {
       var el = now - t0, live = false;
       lanes.forEach(function (l) {
-        var ms = +l.dataset.ms, p = Math.min(1, el / ms);
-        l.querySelector(".fill").style.width = (p * 100).toFixed(1) + "%";
-        l.querySelector(".ln-time").textContent = fmt(Math.min(el, ms));
-        if (p >= 1) l.classList.add("done"); else live = true;
+        var ms = +l.dataset.ms, p = Math.min(1, el / ms), e = 1 - Math.pow(1 - p, 2);
+        l.style.setProperty("--p", e.toFixed(4));
+        l.querySelector(".l2-time").textContent = fmt(Math.min(el, ms));
+        if (p >= 1 && !l.classList.contains("done")) { l.classList.add("done"); if (l.classList.contains("us")) l.classList.add("burst"); }
+        if (p < 1) live = true;
       });
-      if (live) requestAnimationFrame(frame);
+      if (gen !== raceGen) return;
+      if (live) requestAnimationFrame(frame); else setTimeout(function () { runRace(gen); }, 2200);
     })(t0);
   }
-  if (again) again.addEventListener("click", run);
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      if (e.target === race) run(); else e.target.classList.add("go");
-      io.unobserve(e.target); }); }, { threshold: 0.4 });
-    if (race) io.observe(race); if (dots) io.observe(dots);
-  } else { run(); if (dots) dots.classList.add("go"); }
+  function runBoard(gen) {
+    if (!board || !boardOn || gen !== boardGen) return;
+    var rows = [].slice.call(board.querySelectorAll("li")), start = [83.9, 80.0, 80.0], t0 = performance.now(), D = 1600;
+    rows.forEach(function (r, k) { r.dataset.cur = start[k]; });
+    (function frame(now) {
+      var p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+      rows.forEach(function (r, k) { var to = +r.dataset.score, v = k === 0 ? to : start[k] + (to - start[k]) * e; r.dataset.cur = v; r.querySelector(".bs").textContent = v.toFixed(1); });
+      var order = rows.slice().sort(function (a, b) { return b.dataset.cur - a.dataset.cur; });
+      order.forEach(function (r, k) { r.style.setProperty("--r", k); r.querySelector(".rk").textContent = k + 1; r.classList.toggle("top", k === 0); });
+      if (gen !== boardGen) return;
+      if (p < 1) requestAnimationFrame(frame); else setTimeout(function () { runBoard(gen); }, 2600);
+    })(t0);
+  }
+  function finalStates() {
+    if (race) race.querySelectorAll(".lane2").forEach(function (l) { l.classList.add("done"); l.style.setProperty("--p", 1); });
+    if (board) { var rows = [].slice.call(board.querySelectorAll("li")); rows.sort(function (a, b) { return b.dataset.score - a.dataset.score; })
+      .forEach(function (r, k) { r.style.setProperty("--r", k); r.querySelector(".rk").textContent = k + 1; r.classList.toggle("top", k === 0); }); }
+  }
+  if (reduce || !("IntersectionObserver" in window)) { finalStates(); return; }
+  if (board) [].slice.call(board.querySelectorAll("li")).forEach(function (r, k) { r.style.setProperty("--r", k); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    if (e.target === race) { var was = raceOn; raceOn = e.isIntersecting; if (raceOn && !was) runRace(++raceGen); }
+    if (e.target === board) { var wb = boardOn; boardOn = e.isIntersecting; if (boardOn && !wb) runBoard(++boardGen); }
+  }); }, { threshold: 0.35 });
+  if (race) io.observe(race); if (board) io.observe(board);
 })();
