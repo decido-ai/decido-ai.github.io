@@ -568,6 +568,7 @@
 :root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
 body{font-family:var(--sans)}
   .demo-in pre, .demo-out pre { overflow-anchor: none; } .demo { overflow-anchor: none; }
+  .usehead { font: 700 18px var(--round); margin: var(--s4) 0 0; color: var(--ink); }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Decido","alternateName":"getdecido.ai","url":"https://getdecido.ai/"},{"@type":"Organization","name":"Decido","url":"https://getdecido.ai/","logo":"https://getdecido.ai/icon-512.png"}]}</script>
 </head>
@@ -634,59 +635,44 @@ urgency: <b>medium 61%</b></div></div>
  "next_steps": ["Send revised quote by Friday", …]}</div></div>
     </div>
   </div>
-  <p class="scribble sc-code">three lines of code ↓</p>
+  <p class="usehead">Use it your way</p>
   <div class="code">
-    <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3"><input type="radio" name="tab" id="t4"><input type="radio" name="tab" id="t5">
-    <div class="tabs"><label for="t1">Decide</label><label for="t2">Extract</label><label for="t3">Summarize</label><label for="t4">Command line</label><label for="t5">HTTP server</label></div>
+    <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3">
+    <div class="tabs"><label for="t1">Python · on your machine</label><label for="t2">Hosted API · no install</label><label for="t3">Your own server</label></div>
     <div class="panes">
-<pre class="p1"><span class="c"># pip install decido-ai</span>
+<pre class="p1"><span class="c"># Runs locally: free, private, no API key.   pip install decido-ai</span>
 from decido import Decido
 
-m = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>)        <span class="c"># downloads once, then runs locally</span>
-r = m.decide(<span class="s">"Hi, I was charged twice for my March invoice. Can you refund the duplicate?"</span>, {
-    <span class="s">"refund"</span>:  <span class="s">"Is the customer asking for a refund?"</span>,
-    <span class="s">"team"</span>:    {<span class="s">"q"</span>: <span class="s">"Which team?"</span>, <span class="s">"options"</span>: [<span class="s">"billing"</span>, <span class="s">"technical"</span>, <span class="s">"sales"</span>]},
-    <span class="s">"urgency"</span>: {<span class="s">"q"</span>: <span class="s">"How urgent?"</span>, <span class="s">"scale"</span>: [<span class="s">"low"</span>, <span class="s">"medium"</span>, <span class="s">"high"</span>]},
-})
-<span class="c"># r["refund"] -> {"yes": 0.98, "no": 0.02}    r["team"] -> {"billing": 0.95, "technical": 0.02, "sales": 0.03}</span>
+<span class="c"># Decide: answers with a probability</span>
+decide = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>)
+decide.decide(<span class="s">"I was charged twice. Please refund one."</span>, {<span class="s">"refund"</span>: <span class="s">"Is this a refund request?"</span>})
+<span class="c"># {'refund': {'yes': 0.98, 'no': 0.02}}</span>
 
-if r[<span class="s">"refund"</span>][<span class="s">"yes"</span>] &gt;= 0.9:
-    issue_refund()          <span class="c"># sure: act       (your own functions)</span>
-else:
-    send_to_human()         <span class="c"># unsure: ask a person</span></pre>
-<pre class="p2">from decido import Decido
+<span class="c"># Extract: your JSON, filled in</span>
+text = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
+text.extract(<span class="s">"Invoice 4471 from Acme Tools. Total due $61.00."</span>, {<span class="s">"vendor"</span>: <span class="s">"string"</span>, <span class="s">"total"</span>: <span class="s">"number"</span>})[<span class="s">"result"</span>]
+<span class="c"># {'vendor': 'Acme Tools', 'total': 61.0}</span>
 
-invoice_text = open(<span class="s">"invoice.txt"</span>).read()       <span class="c"># any text: email, invoice, contract, transcript</span>
-m = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
-r = m.extract(invoice_text, {
-    <span class="s">"customer"</span>: <span class="s">"string"</span>, <span class="s">"invoice_number"</span>: <span class="s">"string"</span>, <span class="s">"total"</span>: <span class="s">"number"</span>,
-    <span class="s">"currency"</span>: [<span class="s">"USD"</span>, <span class="s">"EUR"</span>, <span class="s">"GBP"</span>],
-    <span class="s">"items"</span>: [{<span class="s">"name"</span>: <span class="s">"string"</span>, <span class="s">"qty"</span>: <span class="s">"integer"</span>, <span class="s">"price"</span>: <span class="s">"number"</span>}],
-})
-<span class="c"># r["result"] -> {"customer": "Emily Carter", "invoice_number": "4471", "total": 61.0, "currency": "USD", "items": [...]}
-# r["fields"]["customer"] -> confidence 0.99, position in the text 44-56</span></pre>
-<pre class="p3">from decido import Decido
+<span class="c"># Summarize: written fields</span>
+notes = Decido(<span class="s">"decido-ai/decido-notes"</span>)
+notes.extract(call_transcript, {<span class="s">"summary"</span>: <span class="s">"One-sentence summary"</span>, <span class="s">"next_step"</span>: <span class="s">"Next step"</span>})[<span class="s">"result"</span>]</pre>
+<pre class="p2"><span class="c"># Nothing to install. Get a free key at getdecido.ai/api (decisions; 25 requests a day).</span>
+curl -s https://getdecido.ai/v1/systemone \
+  -H <span class="s">"Authorization: Bearer $DECIDO_API_KEY"</span> -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"state": "I was charged twice. Please refund one.",
+       "questions": {"refund": {"type": "noul", "instructions": "Is this a refund request?"}}}'</span>
+<span class="c"># {"model": "decido-1-fast", "answers": {"refund": {"type": "noul", "noul": 0.98}}}</span>
 
-call_transcript = open(<span class="s">"call.txt"</span>).read()
-m = Decido(<span class="s">"decido-ai/decido-notes"</span>)
-r = m.extract(call_transcript, {
-    <span class="s">"summary"</span>:    <span class="s">"Summary of the call in 3 sentences"</span>,
-    <span class="s">"decisions"</span>:  [<span class="s">"Decisions that were made"</span>],
-    <span class="s">"next_steps"</span>: [<span class="s">"Next steps, with owner and date"</span>],
-})
-<span class="c"># r["result"]["summary"] -> "The customer wants to move 40 seats to the annual plan before renewal ..."</span></pre>
-<pre class="p4">decido models                                         <span class="c"># every model, scores and latency</span>
-decido run decido-ai/decido-1-fast-1.7b <span class="s">"Hi, I was charged twice for my March invoice."</span> \
-    -q refund=<span class="s">"Is the customer asking for a refund?"</span> \
-    -q team=<span class="s">"Which team?|billing,technical,sales"</span></pre>
-<pre class="p5">decido serve decido-ai/decido-1-fast-1.7b --port 8080    <span class="c"># local API, Jev 1.13 wire format</span>
+<span class="c"># or from Python:</span>
+from decido import Decido
+Decido(<span class="s">"hosted:decido-1-fast"</span>, api_key=<span class="s">"dk_..."</span>).decide(<span class="s">"I was charged twice. Please refund one."</span>, <span class="s">"Is this a refund request?"</span>)</pre>
+<pre class="p3"><span class="c"># An HTTP endpoint on your own machines (same request format as the hosted API).</span>
+decido serve decido-ai/decido-1-fast-1.7b --port 8080
 
-curl localhost:8080/v1/systemone -H <span class="s">"content-type: application/json"</span> -d <span class="s">'{
-  "state": "Hi, I was charged twice for my March invoice. Can you refund the duplicate?",
-  "questions": {"refund": {"type": "noul", "instructions": "Is the customer asking for a refund?"}}
-}'</span>
-<span class="c"># -> {"answers": {"refund": {"type": "noul", "noul": 0.98}}, ...}
-# Jev SDK clients work unchanged: TypeSafeClient(base_url="http://127.0.0.1:8080", api_key="local")</span></pre>
+curl -s localhost:8080/v1/systemone -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{"state": "I was charged twice. Please refund one.",
+       "questions": {"refund": {"type": "noul", "instructions": "Is this a refund request?"}}}'</span>
+<span class="c"># {"answers": {"refund": {"type": "noul", "noul": 0.98}}, ...}</span></pre>
     </div>
   </div>
 </section>
