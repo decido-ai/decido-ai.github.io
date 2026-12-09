@@ -569,6 +569,24 @@
 body{font-family:var(--sans)}
   .demo-in pre, .demo-out pre { overflow-anchor: none; } .demo { overflow-anchor: none; }
   .usehead { font: 700 18px var(--round); margin: var(--s4) 0 0; color: var(--ink); }
+
+  /* ---- figures in "Why" */
+  .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3); }
+  .figs:has(> .fig:only-child) { grid-template-columns: minmax(0, 640px); }
+  @media (max-width: 800px) { .figs { grid-template-columns: 1fr; } }
+  .fig { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 14px; }
+  .fig figcaption b { display: block; font: 700 17px var(--round); color: var(--ink); }
+  .fig figcaption span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+  .dotplot, .barchart { display: block; width: 100%; height: auto; margin-top: 10px; }
+  .dotplot .gr, .barchart .gr { stroke: var(--line); stroke-width: 1; }
+  .dotplot .tk, .barchart .tk { font: 12px var(--mono); fill: var(--muted); }
+  .dotplot .nm, .barchart .nm { font: 600 14px var(--round); fill: var(--ink); }
+  .dotplot .val, .barchart .val { font: 700 14px var(--round); fill: var(--ink); }
+  .dotplot .stem { stroke: var(--line); stroke-width: 2; }
+  .dotplot .us .dot, .barchart .us .bar { fill: var(--yellow); }
+  .dotplot .ref .dot, .barchart .ref .bar { fill: #8f8a82; }
+  .dotplot .row:hover .dot { stroke: var(--ink); stroke-width: 2; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Decido","alternateName":"getdecido.ai","url":"https://getdecido.ai/"},{"@type":"Organization","name":"Decido","url":"https://getdecido.ai/","logo":"https://getdecido.ai/icon-512.png"}]}</script>
 </head>
@@ -696,6 +714,15 @@ curl -s localhost:8080/v1/systemone -H <span class="s">"Content-Type: applicatio
     <div><i>⚡</i><b>Super fast</b><span><b class="count" data-to="69" data-suf=" ms">69 ms</b> per decision on a Mac.</span></div>
     <div><i>🎯</i><b>Accurate</b><span>Beats Jev 1.13, the leading decision API: <b class="count" data-to="85.4" data-dec="1">85.4</b> vs 83.9.</span></div>
     <div><i>✅</i><b>Predictable</b><span>Same input, same output. Every time.</span></div>
+  </div>
+
+  <div class="figs">
+    <figure class="fig" id="fig-acc">
+      <figcaption id="fa-t"><b>More accurate than Jev 1.13</b><span>Mean accuracy on the six benchmarks Jev 1.13 is evaluated on (%).</span></figcaption>
+      <svg class="dotplot" viewBox="0 0 520 180" role="img" aria-labelledby="fa-t"><line class="gr" x1="150" x2="150" y1="22" y2="150"/><text class="tk" x="150" y="168" text-anchor="middle">80</text><line class="gr" x1="216" x2="216" y1="22" y2="150"/><text class="tk" x="216" y="168" text-anchor="middle">82</text><line class="gr" x1="282" x2="282" y1="22" y2="150"/><text class="tk" x="282" y="168" text-anchor="middle">84</text><line class="gr" x1="348" x2="348" y1="22" y2="150"/><text class="tk" x="348" y="168" text-anchor="middle">86</text><line class="gr" x1="414" x2="414" y1="22" y2="150"/><text class="tk" x="414" y="168" text-anchor="middle">88</text><line class="gr" x1="480" x2="480" y1="22" y2="150"/><text class="tk" x="480" y="168" text-anchor="middle">90</text><g class="row ref"><title>Jev 1.13: 83.9 (published)</title><text class="nm" x="140" y="49" text-anchor="end">Jev 1.13</text><line class="stem" x1="150" x2="278.7" y1="44" y2="44"/><circle class="dot" cx="278.7" cy="44" r="7"/><text class="val" x="291.7" y="49">83.9</text></g><g class="row us"><title>Decido-1: 85.4 (laptop CPU)</title><text class="nm" x="140" y="91" text-anchor="end">Decido-1</text><line class="stem" x1="150" x2="328.2" y1="86" y2="86"/><circle class="dot" cx="328.2" cy="86" r="7"/><text class="val" x="341.2" y="91">85.4</text></g><g class="row us"><title>Decido-1-Max: 89.2 (reasons first, GPU)</title><text class="nm" x="140" y="133" text-anchor="end">Decido-1-Max</text><line class="stem" x1="150" x2="453.6" y1="128" y2="128"/><circle class="dot" cx="453.6" cy="128" r="7"/><text class="val" x="466.6" y="133">89.2</text></g></svg>
+      <table class="sr-only"><tr><th>Model</th><th>Score</th></tr><tr><td>Jev 1.13</td><td>83.9</td></tr><tr><td>Decido-1</td><td>85.4</td></tr><tr><td>Decido-1-Max</td><td>89.2</td></tr></table>
+    </figure>
+    <!--FIG_SPEED-->
   </div>
 </section>
 
