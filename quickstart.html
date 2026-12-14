@@ -288,14 +288,15 @@ print(m.decide({"claim": "the tire is flat", "photo": "IMG_1"},
     <a href="https://huggingface.co/decido-ai/decido-vision-v2">vision</a>.</p>
   </details>
     <details class="more" id="browser"><summary>Browser agent (NVIDIA GPU)</summary>
-    <p>Decido-Web v2 drives Chrome and Claude takes the hard steps. One command on a Linux machine with an 80 GB NVIDIA GPU,
-    Chrome and Python 3.11+:</p>
+    <p>Decido-Web 3 Fast drives Chrome and Claude takes the steps it is unsure about. One command on a Linux machine with a
+    24 GB+ NVIDIA GPU, Chrome and Python 3.11+:</p>
     <pre tabindex="0" data-lang="sh">pip install "decido-ai[agent,vllm]"
 export ANTHROPIC_API_KEY=sk-ant-...
 decido agent run "Find the cheapest 1 m USB-C cable and open its page" --start https://www.example-shop.com</pre>
     <p class="muted">Chrome on your laptop, model on a GPU server: run <code>decido agent serve --engine vllm --host 0.0.0.0</code>
     on the server (with <code>DECIDO_SERVER_KEY</code> set) and add <code>--endpoint http://&lt;server&gt;:8090</code> on the laptop.
-    Models and results: <a href="https://huggingface.co/decido-ai/decido-web-v2">browser agents</a>.</p>
+    Without Claude: add <code>--no-claude</code> and a small text model (<code>--text-url</code>); Decido-Web 3 alone finishes
+    86–87% of our live web tasks. Models and results: <a href="https://huggingface.co/decido-ai/decido-web-3">browser agents</a>.</p>
   </details>
     <details class="more" id="help"><summary>Troubleshooting</summary>
       <pre tabindex="0" data-lang="sh">decido doctor</pre>

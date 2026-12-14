@@ -154,7 +154,7 @@ header.nav::after{display:none !important}header.nav{border-bottom:1px solid var
     <div class="stat"><div class="v">94.1%</div><div class="t">right operation, e.g. click, type or stop (Jev 1.14: 86.8%)</div></div>
     <div class="stat"><div class="v">72.5%</div><div class="t">of 100 live tasks completed (Jev 1.14: 70.0%)</div></div>
   </div>
-  <p class="cap"><b>Newer model:</b> <a href="https://huggingface.co/decido-ai/decido-web-v2">Decido-Web v2</a> finishes 79.5% of these live tasks (Jev 1.14: 70.0%).</p>
+  <p class="cap"><b>Newer model:</b> <a href="https://huggingface.co/decido-ai/decido-web-3">Decido-Web 3</a> finishes 87.0% of these live tasks (Jev 1.14: 68.5%, same day).</p>
   <div class="abstract">
     <b class="h">ABSTRACT</b>
     <p>A browser agent makes one decision at every step: given the page, what should it do next, and to which element? Fast browser agents send this decision to a small decision model instead of a large LLM. We trained a version of Decido-1 for this decision, Decido-1 (web-trained), put it into Jev Ultrafast, Browser Use's open-source browser agent built around TypeSafe's Jev, and compared it with Jev on exactly the same requests. The released Decido-1 has no web training. On 1,500 steps from the Mind2Web test sets, Decido-1 (web-trained) chooses the right action on the right element 78.6% of the time, against 59.9% for Jev 1.14 and 54.4% for Jev 1.13. It is ahead on all three test sets, including websites and whole domains that were not in its training data. On live websites Decido is also ahead (72.5% vs 70.0% of 100 new tasks), with a few extra checks described below.</p>
@@ -232,7 +232,7 @@ header.nav::after{display:none !important}header.nav{border-bottom:1px solid var
     </tbody>
   </table></div>
   <p class="cap"><b>TABLE 3</b> Live websites, % of 200 runs that passed the task's check. Both systems ran on the same day, since live sites change.</p>
-  <p>Live, Decido is slightly ahead, but the 19-point offline lead does not fully carry over. Most of Decido's live failures are stopping too early, when the page mentions the target before the task is done, and repeating an action that does nothing. We trained on the agent's own live runs to fix both: the result is Decido-Web v2, which finishes 79.5% of the live tasks (Jev 1.14: 70.0%; <a href="https://huggingface.co/decido-ai/decido-web-v2">model card</a>).</p>
+  <p>Live, Decido is slightly ahead, but the 19-point offline lead does not fully carry over. Most of Decido's live failures are stopping too early, when the page mentions the target before the task is done, and repeating an action that does nothing. We trained on the agent's own live runs to fix both: the result was Decido-Web v2 (79.5% of the live tasks; Jev 1.14: 70.0%), and its successor <a href="https://huggingface.co/decido-ai/decido-web-3">Decido-Web 3</a> finishes 87.0% (Jev 1.14: 68.5%, same day).</p>
 </section>
 
 <section id="limitations">
@@ -240,7 +240,7 @@ header.nav::after{display:none !important}header.nav{border-bottom:1px solid var
   <ul>
     <li>Decido-1 (web-trained)'s training data is separate from the test sets: no shared tasks or near-duplicate goals, and no websites from the "new websites" and "new domains" sets; "new tasks" uses websites it was trained on, by design. Jev's training data is not public. No outputs from Jev or any closed model were used.</li>
     <li>Offline replay gives the model the true earlier steps and 50 candidate elements; a live agent sees its own history and every element on the page. The text typed into fields is not scored offline; live, it can affect whether a task passes, equally for every system.</li>
-    <li>Decido-1 (web-trained) is on Hugging Face: <a href="https://huggingface.co/decido-ai/decido-1-web-26b-a4b">weights on Hugging Face</a> (Apache-2.0, one 80 GB GPU), drop-in for Jev Ultrafast via <code>decido serve</code>. Decido-1 without web training scores 42.5% on these steps.</li>
+    <li>The Decido-1 (web-trained) weights have been retired; its successor <a href="https://huggingface.co/decido-ai/decido-web-3">Decido-Web 3</a> is on Hugging Face (Apache-2.0, NVIDIA GPU or Mac), drop-in for Jev Ultrafast via <code>decido serve</code>. Decido-1 without web training scores 42.5% on these steps.</li>
   </ul>
 </section>
 
