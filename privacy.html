@@ -30,18 +30,7 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
-  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 700 19px var(--round); letter-spacing: .02em; text-decoration: none; }
-  .brand svg { width: 30px; height: 30px; }
-  .brand rect { fill: var(--accent); stroke: var(--ink); stroke-width: 3; } .brand .e { fill: #fff; stroke: var(--ink); stroke-width: 2; } .brand .p { fill: #1c1b19; }
-  .menu { display: flex; align-items: center; gap: 24px; font: 500 15px var(--round); }
-  .menu a { text-decoration: none; color: var(--muted); } .menu a:hover { color: var(--ink); }
-  .menu a[aria-current=page] { color: var(--ink); }
-  @media (max-width: 760px) {                      /* phones: the four links get their own full-width row under the logo */
-    header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  }
+
   .btn { display: inline-block; cursor: pointer; text-decoration: none; font: 600 15px var(--round); padding: 10px 20px; border-radius: 8px; background: var(--yellow); color: var(--ink); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow); transition: transform .12s, box-shadow .12s; }
   .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
   .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
@@ -97,17 +86,7 @@
   pre { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.55 var(--mono); white-space: pre; }
   .local { margin-top: 24px; background: var(--panel); }
   .local ul { margin: 6px 0 0; padding-left: 20px; } .local li { margin: 3px 0; }
-  footer { margin-top: 56px; border-top: 1px solid var(--ink); padding: 22px 0 40px; font-size: 14px; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  footer a { margin-left: 16px; text-decoration: none; } footer a:hover { color: var(--ink); }
-  footer .fl { display: flex; flex-wrap: wrap; gap: 6px 18px; } footer .fl a { margin-left: 0; }
   b, strong { font-weight: 600; }
-  /* header edge: a chart axis (baseline + minor ticks every 12px, major every 48px) */
-  header.nav { border-bottom: 0; }
-  header.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; pointer-events: none;
-    background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 1px no-repeat,
-                repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
-                repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
   /* early-access bar above the header */
   .eab { background: #ffe27a; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
@@ -117,9 +96,7 @@
   .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
   @media (max-width: 600px) { .eab { font-size: 13px; } .eab-tag { display: none; } }
 
-.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
-.btn:not(.line),.menu .navcta{color:#ffffff !important}.btn.line{color:var(--ink) !important}
+.btn:not(.line){color:#ffffff !important}.btn.line{color:var(--ink) !important}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 :root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
@@ -128,7 +105,6 @@ body{font-family:var(--sans)}
 /* site-wide additions (2026-12-09) */
 :root{--bg:#fffdfa;--paper:#fffdfa;--card:#ffffff;--panel:#f8f5f0;--line:#ece6dc;--rule:#ece6dc;--yellow:#e8590c;--blue:#f1ece4;--pink:#fbe4df;--mint:#e2f3e6;--accent:#c2410c;--accent-ink:#a3360a;--shadow:transparent}
 @media (prefers-color-scheme: dark){:root{--bg:#121110;--paper:#121110;--card:#1a1917;--panel:#1f1d1a;--line:#302c27;--rule:#302c27;--yellow:#c2410c;--blue:#24211d;--pink:#4d2a35;--mint:#1f4433;--accent:#ff8a4c;--accent-ink:#ffa06b}}
-header.nav::after{display:none !important}header.nav{border-bottom:1px solid var(--line) !important}
 .card{border-color:var(--line) !important}
 .tunewrap{margin-top:24px}.tunewrap>summary{cursor:pointer;font-weight:700;color:var(--accent-ink);padding:10px 0;list-style:none}.tunewrap>summary::-webkit-details-marker{display:none}.tunewrap[open]>summary{margin-bottom:8px}
 </style>
@@ -136,39 +112,63 @@ header.nav::after{display:none !important}header.nav{border-bottom:1px solid var
   main.doc { max-width: 760px; } main.doc h2 { font: 800 22px var(--round); margin: 30px 0 8px; } main.doc p, main.doc li { color: var(--ink); }
   main.doc .upd { font: 13px var(--mono); color: var(--faint); }
 </style>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="site-head"><div class="site-bar">
   <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
-  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a><a href="/about">About</a><a class="navcta" href="/quickstart">Get started</a></nav>
+  <button type="button" class="menu-toggle" hidden aria-label="Navigation menu" aria-expanded="false" aria-controls="main-links"></button>
+  <nav class="site-links" id="main-links" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="/research">Research</a><a href="/about">About</a></nav>
+  <a class="start-link" href="https://getdecido.ai/playground">Playground</a>
 </div></header>
 
-<main class="wrap doc">
+<main class="wrap doc reading legal">
   <h1>Privacy</h1>
   <p class="upd">Last updated 4 December 2026</p>
-  <p>Short version: <b>what you type into the playground is not stored.</b> The open models you download from Hugging Face run on
-  your own machine and send us nothing.</p>
-  <h2>Playground and hosted API</h2>
-  <ul>
-    <li><b>Your inputs</b> (the document, questions and answers) are processed in memory to compute the answer and then discarded.
+  <p><b>We don’t store playground inputs.</b> Models you run locally send us nothing.</p>
+<div class="legal-sections">
+  <details class="fold">
+    <summary>Playground and API data</summary>
+    <div class="fold-body">
+<ul>
+<li><b>Your inputs</b> (the document, questions and answers) are processed in memory to compute the answer and then discarded.
     We do not store them, log them, or use them to train models.</li>
-    <li><b>Request metadata</b> is kept for up to <b>30 days</b> to run and protect the service: time, status, latency, model,
+<li><b>Request metadata</b> is kept for up to <b>30 days</b> to run and protect the service: time, status, latency, model,
     request sizes and number of questions, country, and network data our providers record (such as IP address).</li>
-    <li><b>Abuse protection:</b> Cloudflare Turnstile checks that requests come from a person. After the check passes, our
+<li>Please do not paste personal, confidential or regulated data into the public playground. For sensitive data, run
+    Decido locally (<code>pip install decido-ai</code>); then nothing leaves your machine.</li>
+  </ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Security and usage statistics</summary>
+    <div class="fold-body">
+<ul>
+<li><b>Abuse protection:</b> Cloudflare Turnstile checks that requests come from a person. After the check passes, our
     server sets one short-lived, strictly necessary session cookie (<code>__Host-dps</code>, 30 minutes) on getdecido.ai.
     We set no advertising or analytics cookies; Turnstile runs in a Cloudflare frame under Cloudflare's own privacy policy.</li>
-    <li><b>Rate limits:</b> to enforce fair-use limits we keep counters keyed by your IP address (for IPv6, its /64 network),
+<li><b>Rate limits:</b> to enforce fair-use limits we keep counters keyed by your IP address (for IPv6, its /64 network),
     by the random session id, and (for new API keys) by your wider network (IPv4 /24 or IPv6 /48) for about <b>2 days</b>,
     then delete them. While you wait in the playground's line, your place is held in memory with the same IP key for at most
     a minute after your page stops asking.</li>
-    <li><b>Usage statistics:</b> we keep daily totals only: how many answers, sign-ins, new keys and waiting-line visits
+<li><b>Usage statistics:</b> we keep daily totals only: how many answers, sign-ins, new keys and waiting-line visits
     there were each day, and how many distinct visitors (a number, not who), for up to 400 days. They contain no IP
     addresses, emails, keys, account ids or inputs.</li>
-    <li><b>Page statistics:</b> a small script of ours (<code>/t.js</code>, no third parties) counts, as daily totals, which pages
+<li><b>Page statistics:</b> a small script of ours (<code>/t.js</code>, no third parties) counts, as daily totals, which pages
     are viewed, where a visit came from (the referring website, or the <code>utm_source</code> tag of a link) and which links,
     buttons and copy actions are used. It sets no cookies, stores nothing in your browser and sends no identifiers; we keep only
     the counts, for up to 400 days.</li>
-    <li><b>Accounts (for API keys):</b> you sign in with Google. We keep which provider you used, its user id for
+<li><b>Status page:</b> the minute checks behind <a href="https://getdecido.ai/status">getdecido.ai/status</a> use a fixed test request and keep only
+    their time, result and speed (90 days); real requests add only to daily counts of answer times.</li>
+  </ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Accounts, keys and payments</summary>
+    <div class="fold-body">
+<ul>
+<li><b>Accounts (for API keys):</b> you sign in with Google. We keep which provider you used, its user id for
     you, your verified email address, and when the account was created
     and last used, plus how many API requests the account made each day (kept 90 days). We use this to give each person one account
     and one key, to enforce the limits, to understand how the API is used, and to contact you about the service if needed. We ask the provider only for your email address (scopes <code>openid email</code>), do not
@@ -178,26 +178,33 @@ header.nav::after{display:none !important}header.nav{border-bottom:1px solid var
     <a href="https://getdecido.ai/api#key">API page</a>: the account, its keys, sessions and daily request counts are deleted right away (rate-limit
     counters expire within about 2 days). Accounts unused for 12 months are deleted automatically, unless they still have credit. Legal basis: providing the
     service you asked for, and our legitimate interest in preventing abuse.</li>
-    <li><b>API keys:</b> a key is shown once and we store only its SHA-256 hash, never the key itself. With it we keep a short
+<li><b>API keys:</b> a key is shown once and we store only its SHA-256 hash, never the key itself. With it we keep a short
     display prefix (e.g. <code>dk_abcdefgh</code>), your optional label, the account it belongs to, and when it was created and
     last used. Replaced or revoked keys stop working at once; keys unused for 90 days are deleted. Keys created before sign-in
     existed also kept the IP address they were created from (IPv6: its /64 network); they stopped working on 23 November 2026 and are deleted on 23 December 2026.
     API requests are handled like playground requests: inputs are not stored; request metadata (including the key prefix) is kept
     up to 30 days.</li>
-    <li><b>Payments (credit):</b> card payments are handled by Stripe; we never see your card details. We keep your credit balance,
+<li><b>Payments (credit):</b> card payments are handled by Stripe; we never see your card details. We keep your credit balance,
     for each top-up its amount, date and Stripe's payment id, and how many requests were paid from credit each day (400 days).
     The top-up records (amount, date, Stripe's payment id and a hashed account id) are kept for bookkeeping after an account is
     deleted; Stripe keeps its own payment records under its privacy policy.</li>
-    <li><b>Status page:</b> the minute checks behind <a href="https://getdecido.ai/status">getdecido.ai/status</a> use a fixed test request and keep only
-    their time, result and speed (90 days); real requests add only to daily counts of answer times.</li>
-    <li><b>Processors:</b> Cloudflare (website, edge, Turnstile, account data), Google Cloud (model servers, us-central1) and Stripe
+  </ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Service providers</summary>
+    <div class="fold-body">
+<ul>
+<li><b>Processors:</b> Cloudflare (website, edge, Turnstile, account data), Google Cloud (model servers, us-central1) and Stripe
     (card payments); Google also for sign-in. Data may be
     processed in the United States.</li>
-    <li>Please do not paste personal, confidential or regulated data into the public playground. For sensitive data, run
-    Decido locally (<code>pip install decido-ai</code>); then nothing leaves your machine.</li>
   </ul>
-  <h2>Fine-tuning (“Make it yours” in the playground, and /fine-tune)</h2>
-  <ul>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Fine-tuning and uploads</summary>
+    <div class="fold-body">
+<ul>
     <li><b>What we receive:</b> your model's name, your questions and notes, and your data: an uploaded file, or your Langfuse
     address, keys and the name of the step we should read.</li>
     <li><b>What we use it for:</b> only to train and test your model. Your data is not used for any other customer's model or
@@ -209,18 +216,47 @@ header.nav::after{display:none !important}header.nav{border-bottom:1px solid var
     <li><b>Deleting:</b> “Delete” on a model’s card removes its data, keys and the model. Deleting your
     account removes all of your models and their data.</li>
   </ul>
-  <h2>Local use</h2>
-  <p>The <code>decido-ai</code> package downloads model files from Hugging Face (subject to Hugging Face's privacy policy), or
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Local use</summary>
+    <div class="fold-body">
+<p>The <code>decido-ai</code> package downloads model files from Hugging Face (subject to Hugging Face's privacy policy), or
   your own fine-tuned models from getdecido.ai with your API key, and then runs offline. It contains no telemetry.</p>
-  <h2>Email</h2>
-  <p>If you write to us, we keep the correspondence to reply and follow up. Ask us any time to delete it.</p>
+    </div>
+  </details>
+  <details class="fold">
+    <summary>Email</summary>
+    <div class="fold-body">
+<p>If you write to us, we keep the correspondence to reply and follow up. Ask us any time to delete it.</p>
+    </div>
+  </details>
+  </div>
   <h2>Contact</h2>
+
   <p><a href="mailto:founders@getdecido.ai">founders@getdecido.ai</a> for questions, access or deletion requests.</p>
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="/about">About</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <div class="signature"><a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a><span>© 2026 Decido</span></div>
+  <div class="footlinks"><b>Product</b>
+    <a href="https://getdecido.ai/playground">Playground</a>
+    <a href="https://getdecido.ai/fine-tune">Your models</a>
+    <a href="/research">Research</a>
+    <a href="https://getdecido.ai/status">Status</a>
+  </div>
+  <div class="footlinks"><b>Developers</b>
+    <a href="/quickstart">Docs</a>
+    <a href="https://getdecido.ai/api">API</a>
+    <a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a>
+    <a href="https://pypi.org/project/decido-ai/">PyPI</a>
+  </div>
+  <div class="footlinks"><b>Company</b>
+    <a href="/about">About</a>
+    <a href="mailto:founders@getdecido.ai">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </div>
 </div></footer>
 <script src="/t.js" defer></script>
 </body>

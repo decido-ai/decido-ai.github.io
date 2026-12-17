@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { --paper:#fffdf8; --wire:#6d6c64; --soft:#c5c1b5; --hot:#e65316; --tint:#ffede1; }
+    @media (prefers-color-scheme:dark) {
+      svg { --paper:#232320; --wire:#c0bcb2; --soft:#67635b; --hot:#ff8848; --tint:#492b1f; }
+    }
+    .wire { stroke:var(--wire) }
+    .soft { stroke:var(--soft) }
+    .hot { stroke:var(--hot) }
+    .paper { fill:var(--paper) }
+    .tint { fill:var(--tint) }
+  </style>
+  <path class="soft" stroke-dasharray="2 5" d="M48 20v120m192-120v120M318 20v120"/>
+  <path class="wire" stroke-width="1.1" opacity="0.48" d="M28 21C86 21 81 170 141 139S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.59" d="M28 25C86 25 81 164 141 135S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.71" d="M28 29C86 29 81 157 141 131S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.81" d="M28 34C86 34 81 151 141 126S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.93" d="M28 38C86 38 81 144 141 122S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.93" d="M28 42C86 42 81 138 141 118S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.81" d="M28 46C86 46 81 131 141 114S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.71" d="M28 50C86 50 81 125 141 110S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.59" d="M28 55C86 55 81 119 141 105S203 60 240 60"/>
+  <path class="wire" stroke-width="1.1" opacity="0.48" d="M28 59C86 59 81 112 141 101S203 60 240 60"/>
+  <path class="hot" stroke-width="1.1" opacity="0.48" d="M28 63C86 63 81 106 141 97S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.59" d="M28 67C86 67 81 99 141 93S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.71" d="M28 72C86 72 81 93 141 88S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.81" d="M28 76C86 76 81 86 141 84S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.93" d="M28 80C86 80 81 80 141 80S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.93" d="M28 84C86 84 81 74 141 76S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.81" d="M28 88C86 88 81 67 141 72S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.71" d="M28 93C86 93 81 61 141 67S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.59" d="M28 97C86 97 81 54 141 63S203 80 240 80"/>
+  <path class="hot" stroke-width="1.1" opacity="0.48" d="M28 101C86 101 81 48 141 59S203 80 240 80"/>
+  <path class="wire" stroke-width="1.1" opacity="0.48" d="M28 105C86 105 81 41 141 55S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.59" d="M28 110C86 110 81 35 141 50S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.71" d="M28 114C86 114 81 29 141 46S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.81" d="M28 118C86 118 81 22 141 42S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.93" d="M28 122C86 122 81 16 141 38S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.93" d="M28 126C86 126 81 9 141 34S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.81" d="M28 131C86 131 81 3 141 29S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.71" d="M28 135C86 135 81 -4 141 25S203 100 240 100"/>
+  <path class="wire" stroke-width="1.1" opacity="0.59" d="M28 139C86 139 81 -10 141 21S203 100 240 100"/>
+  <path class="wire" d="M240 60h78" stroke-width="3"/>
+  <circle class="wire paper" cx="240" cy="60" r="4" stroke-width="1.5"/>
+  <path class="hot" d="M240 80h62" stroke-width="3"/>
+  <circle class="hot paper" cx="240" cy="80" r="4" stroke-width="1.5"/>
+  <path class="wire" d="M240 100h45" stroke-width="3"/>
+  <circle class="wire paper" cx="240" cy="100" r="4" stroke-width="1.5"/>
+</svg>

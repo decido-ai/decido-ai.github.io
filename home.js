@@ -1,168 +1,114 @@
-document.documentElement.classList.add("js");
-(function(){var e=document.querySelector(".al-scroll");if(e&&e.scrollWidth>e.clientWidth)e.scrollLeft=e.querySelector("svg").clientWidth*0.6;})();
-(function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // ---- live demo: type the input, think, reveal the answer (bars for decisions, JSON for extract / summarize)
-  var EX = [
-    { inp: "I was charged twice. Please refund one.", ask: "refund? · which team?", badge: "⚡ 69 ms", kind: "decide",
-      rows: [["refund", "yes", 98], ["team", "billing", 89]] },
-    { inp: "Invoice 4471 from Acme Tools. Total due $61.00.", ask: "{vendor, total}", badge: "", kind: "json",
-      lines: [['{ "vendor": ', '"Acme Tools"', ','], ['  "total":  ', '61.0', ' }']] },
-    { inp: "We'll move all 40 seats to the annual plan if the quote arrives by Friday.", ask: "{summary, next_step}", badge: "", kind: "json",
-      lines: [['{ "summary":   ', '"Upgrade 40 seats to annual"', ','], ['  "next_step": ', '"Send the quote by Friday"', ' }']] }
-  ];
-  var tabs = document.querySelectorAll("#demo [role=tab]"), elIn = document.getElementById("demo-in"),
-      elAsk = document.getElementById("demo-ask"), elOut = document.getElementById("demo-out"), box = document.getElementById("demo");
-  if (!tabs.length || !elIn) return;
-  var lbl = document.querySelector("#demo .demo-out .lbl"), body = document.querySelector("#demo .demo-body");
-  var badge = document.createElement("span"); badge.className = "lat"; if (lbl) lbl.appendChild(badge);
-  var HOLD = 3600, cur = 0, timers = [], auto = true, paused = false;
-  function clear() { timers.forEach(clearTimeout); timers = []; }
-  function later(f, ms) { timers.push(setTimeout(f, ms)); }
-  function outDom(ex, animate) {
-    var frag = document.createDocumentFragment();
-    if (ex.kind === "decide") ex.rows.forEach(function (r, k) {
-      var row = document.createElement("div"); row.className = "drow" + (animate ? " pre" : "");
-      row.innerHTML = '<span class="dk"></span><span class="dv"></span><span class="dbar"><i></i></span><span class="dp"></span>';
-      row.children[0].textContent = r[0]; row.children[1].textContent = r[1];
-      row.querySelector("i").style.width = animate ? "0%" : r[2] + "%"; row.children[3].textContent = animate ? "0%" : r[2] + "%";
-      row.dataset.p = r[2]; row.style.transitionDelay = (k * 120) + "ms"; frag.appendChild(row);
+(() => {
+  const tablist = document.querySelector("#demo [role=tablist]");
+  const tabs = Array.from(tablist.querySelectorAll("[role=tab]"));
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+
+  const choices = document.querySelector(".choices");
+  const examples = Array.from(choices.querySelectorAll("[data-example]"));
+  const snippets = document.querySelectorAll("[data-python]");
+  const code = document.getElementById("sample-code");
+  const modes = Array.from(code.querySelectorAll('input[type="radio"]'));
+
+  function showCode(task) {
+    examples.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.example === task)));
+    snippets.forEach(snippet => { snippet.hidden = snippet.dataset.python !== task; });
+    // Only the decision model supports the HTTP examples.
+    modes[0].checked = true;
+    modes.slice(1).forEach(mode => {
+      mode.disabled = task !== "decide";
+      mode.labels[0].hidden = mode.disabled;
     });
-    else ex.lines.forEach(function (l, k) {
-      var ln = document.createElement("div"); ln.className = "jl" + (animate ? " pre" : "");
-      ln.innerHTML = '<span class="jk"></span><b class="jv"></b><span class="jk"></span>';
-      ln.children[0].textContent = l[0]; ln.children[1].textContent = l[1]; ln.children[2].textContent = l[2];
-      ln.style.transitionDelay = (k * 160) + "ms"; frag.appendChild(ln);
-    });
-    return frag;
   }
-  function reserve() {                 // the tallest example's height, so the page never jumps (phones stack in/out)
-    if (!body) return;
-    body.style.minHeight = ""; var max = 0, keepIn = elIn.textContent, keepAsk = elAsk.textContent, keepOut = [].slice.call(elOut.childNodes);
-    EX.forEach(function (ex) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.textContent = ""; elOut.appendChild(outDom(ex, false)); max = Math.max(max, body.offsetHeight); });
-    elIn.textContent = keepIn; elAsk.textContent = keepAsk; elOut.textContent = ""; keepOut.forEach(function (n) { elOut.appendChild(n); });
-    if (max) body.style.minHeight = max + "px";
-  }
-  function setTab(i) {
-    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.classList.remove("prog"); });
-    if (auto && !reduce) { void tabs[i].offsetWidth; tabs[i].style.setProperty("--dur", HOLD + "ms"); }
-  }
-  function show(i) {
-    clear(); cur = i; setTab(i); var ex = EX[i];
-    if (reduce) { elIn.textContent = ex.inp; elAsk.textContent = ex.ask; elOut.textContent = ""; elOut.appendChild(outDom(ex, false)); badge.textContent = ex.badge; badge.className = ex.badge ? "lat on" : "lat"; return next(6000); }
-    box.classList.add("fading");
-    later(function () {
-      box.classList.remove("fading", "thinking"); badge.className = "lat"; elAsk.textContent = ""; elOut.textContent = "";
-      var txt = document.createTextNode(""), caret = document.createElement("span"); caret.className = "caret";
-      elIn.textContent = ""; elIn.appendChild(txt); elIn.appendChild(caret);
-      var n = 0, per = Math.max(14, Math.min(28, 900 / ex.inp.length));
-      (function type() {
-        n++; txt.data = ex.inp.slice(0, n);
-        if (n < ex.inp.length) return later(type, per);
-        later(function () {
-          caret.remove(); elAsk.textContent = ex.ask; box.classList.add("thinking");
-          later(function () {
-            box.classList.remove("thinking");
-            elOut.appendChild(outDom(ex, true));
-            requestAnimationFrame(function () { requestAnimationFrame(function () {
-              [].forEach.call(elOut.children, function (c) { c.classList.remove("pre");
-                if (c.classList.contains("drow")) { var p = +c.dataset.p, t0 = performance.now() + (parseInt(c.style.transitionDelay) || 0);
-                  c.querySelector("i").style.width = p + "%";
-                  (function cnt(now) { var q = Math.max(0, Math.min(1, (now - t0) / 700)); c.querySelector(".dp").textContent = Math.round(p * (1 - Math.pow(1 - q, 3))) + "%"; if (q < 1) requestAnimationFrame(cnt); })(performance.now()); } });
-              badge.textContent = ex.badge; badge.className = ex.badge ? "lat on" : "lat";
-              if (auto) tabs[cur].classList.add("prog");
-            }); });
-            next(HOLD);
-          }, 520);
-        }, 160);
-      })();
-    }, 220);
-  }
-  function next(ms) { later(function () { if (auto && !paused) show((cur + 1) % EX.length); else next(800); }, ms); }
-  tabs.forEach(function (t) { t.addEventListener("click", function () { auto = false; tabs.forEach(function (x) { x.classList.remove("prog"); }); show(+t.dataset.i); }); });
-  box.addEventListener("mouseenter", function () { paused = true; box.classList.add("paused"); });
-  box.addEventListener("mouseleave", function () { paused = false; box.classList.remove("paused"); });
-  reserve();
-  var rt = null; window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(reserve, 200); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserve);
-  later(function () { show(0); }, 500);
-  // ---- copy buttons on code samples
-  document.querySelectorAll(".panes pre, .snip pre").forEach(function (pre) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "copybtn"; b.textContent = "Copy";
-    b.addEventListener("click", function () {
-      var t = pre.cloneNode(true); t.querySelectorAll(".copybtn").forEach(function (x) { x.remove(); });
-      (navigator.clipboard ? navigator.clipboard.writeText(t.textContent) : Promise.reject()).then(function () {
-        b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); }, function () { b.textContent = "Select + Cmd-C"; });
-    });
-    pre.appendChild(b);
+  examples.forEach((button, index) => button.addEventListener("click", () => select(index)));
+  choices.hidden = false;
+  panels.forEach(panel => {
+    panel.querySelector(".view-code").addEventListener("click", () => showCode(panel.id.slice(4)));
   });
-  // ---- count-up numbers + section reveal
-  function countUp(el) {
-    var to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || "", t0 = null;
-    if (reduce || !to) return;
-    function f(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 900), v = to * (1 - Math.pow(1 - p, 3));
-      el.textContent = v.toFixed(dec) + suf; if (p < 1) requestAnimationFrame(f); }
-    requestAnimationFrame(f);
+
+  function select(index) {
+    showCode(panels[index].id.slice(4));
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+      // Keep all panels in the grid so changing tasks never shifts the layout.
+      panels[i].hidden = false;
+      panels[i].setAttribute("aria-hidden", String(!active));
+      panels[i].inert = !active;
+    });
   }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return;
-      e.target.classList.add("in"); e.target.querySelectorAll(".count").forEach(countUp); io.unobserve(e.target); }); }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal, .hstrip").forEach(function (el) { io.observe(el); });
-  } else document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
-})();
+  // Keep the Quickstart links as fallbacks if scripts are unavailable.
+  document.querySelectorAll("[data-code]").forEach(link => {
+    const index = panels.findIndex(panel => panel.id === "cap-" + link.dataset.code);
+    if (index < 0) return;
+    link.href = "#what";
+    link.addEventListener("click", () => select(index));
+  });
 
+  function followHash() {
+    const index = panels.findIndex(panel => "#" + panel.id === location.hash);
+    if (index >= 0) select(index);
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => select(i));
+    tab.addEventListener("keydown", event => {
+      const next = { ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length,
+        Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+  tablist.hidden = false;
+  select(0);
+  followHash();
+  window.addEventListener("hashchange", followHash);
 
+  function chart(id, update) {
+    const figure = document.getElementById(id);
+    const select = figure.querySelector("select");
+    const refresh = () => update(figure, select.selectedIndex);
+    select.addEventListener("change", refresh);
+    figure.querySelector(".filter").hidden = false;
+    refresh();
+  }
 
+  function setMeasure(row, position, label) {
+    row.querySelector(".measure").style.setProperty("--position", position + "%");
+    row.querySelector("dd span:last-child").textContent = label;
+  }
 
+  chart("fig-speed", (figure, index) => {
+    const short = index === 0;
+    const local = figure.querySelector("#local-times");
+    local.hidden = short;
+    figure.querySelector("#short-times").hidden = !short;
+    figure.querySelectorAll(".method").forEach((note, i) => { note.hidden = i !== Number(!short); });
 
-
-
-/* ---- race track + leaderboard climb: loop while visible */
-(function () {
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var race = document.getElementById("race"), board = document.getElementById("board");
-  function fmt(ms) { return ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(1) + " s"; }
-  var raceOn = false, boardOn = false, raceGen = 0, boardGen = 0;
-  function runRace(gen) {
-    if (!race || !raceOn || gen !== raceGen) return;
-    var lanes = [].slice.call(race.querySelectorAll(".lane2")), t0 = performance.now();
-    lanes.forEach(function (l) { l.classList.remove("done", "burst"); l.style.setProperty("--p", 0); l.querySelector(".l2-time").textContent = "0 ms"; });
-    (function frame(now) {
-      var el = now - t0, live = false;
-      lanes.forEach(function (l) {
-        var ms = +l.dataset.ms, p = Math.min(1, el / ms), e = 1 - Math.pow(1 - p, 2);
-        l.style.setProperty("--p", e.toFixed(4));
-        l.querySelector(".l2-time").textContent = fmt(Math.min(el, ms));
-        if (p >= 1 && !l.classList.contains("done")) { l.classList.add("done"); if (l.classList.contains("us")) l.classList.add("burst"); }
-        if (p < 1) live = true;
+    // The time bars start at zero. Use an axis in seconds and display subsecond results in ms.
+    const seconds = [4, 5, 1.2][index];
+    figure.querySelectorAll(".axis span").forEach((tick, i) => {
+      tick.textContent = i === 0 ? "0" : seconds * i / 2 + " s";
+    });
+    let fast = "69";
+    if (!short) {
+      local.querySelectorAll("[data-scores]").forEach(row => {
+        const ms = Number(row.dataset.scores.split(" ")[index - 1]);
+        if (row.classList.contains("primary")) fast = String(ms);
+        setMeasure(row, ms / (seconds * 1000) * 100, ms >= 1000 ? ms / 1000 + " s" : ms + " ms");
       });
-      if (gen !== raceGen) return;
-      if (live) requestAnimationFrame(frame); else setTimeout(function () { runRace(gen); }, 2200);
-    })(t0);
-  }
-  function runBoard(gen) {
-    if (!board || !boardOn || gen !== boardGen) return;
-    var rows = [].slice.call(board.querySelectorAll("li")), start = [83.9, 80.0, 80.0], t0 = performance.now(), D = 1600;
-    rows.forEach(function (r, k) { r.dataset.cur = start[k]; });
-    (function frame(now) {
-      var p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
-      rows.forEach(function (r, k) { var to = +r.dataset.score, v = k === 0 ? to : start[k] + (to - start[k]) * e; r.dataset.cur = v; r.querySelector(".bs").textContent = v.toFixed(1); });
-      var order = rows.slice().sort(function (a, b) { return b.dataset.cur - a.dataset.cur; });
-      order.forEach(function (r, k) { r.style.setProperty("--r", k); r.querySelector(".rk").textContent = k + 1; r.classList.toggle("top", k === 0); });
-      if (gen !== boardGen) return;
-      if (p < 1) requestAnimationFrame(frame); else setTimeout(function () { runBoard(gen); }, 2600);
-    })(t0);
-  }
-  function finalStates() {
-    if (race) race.querySelectorAll(".lane2").forEach(function (l) { l.classList.add("done"); l.style.setProperty("--p", 1); });
-    if (board) { var rows = [].slice.call(board.querySelectorAll("li")); rows.sort(function (a, b) { return b.dataset.score - a.dataset.score; })
-      .forEach(function (r, k) { r.style.setProperty("--r", k); r.querySelector(".rk").textContent = k + 1; r.classList.toggle("top", k === 0); }); }
-  }
-  if (reduce || !("IntersectionObserver" in window)) { finalStates(); return; }
-  if (board) [].slice.call(board.querySelectorAll("li")).forEach(function (r, k) { r.style.setProperty("--r", k); });
-  var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
-    if (e.target === race) { var was = raceOn; raceOn = e.isIntersecting; if (raceOn && !was) runRace(++raceGen); }
-    if (e.target === board) { var wb = boardOn; boardOn = e.isIntersecting; if (boardOn && !wb) runBoard(++boardGen); }
-  }); }, { threshold: 0.35 });
-  if (race) io.observe(race); if (board) io.observe(board);
+    }
+    figure.querySelector(".metric-value").textContent = fast;
+    figure.querySelector(".context").textContent = ["Decido-1-Fast on a Mac", "Decido-1-Fast on M4 Pro CPU", "Decido-1-Fast on M4 Pro GPU"][index];
+  });
+
+  chart("fig-acc", (figure, index) => {
+    // Keep the same 70–100% dot plot scale across benchmarks, including scores below Max's mean.
+    figure.querySelectorAll("[data-scores]").forEach(row => {
+      const score = row.dataset.scores.split(" ")[index];
+      setMeasure(row, (Number(score) - 70) / 30 * 100, score + "%");
+      if (row.classList.contains("primary")) figure.querySelector(".metric-value").textContent = score;
+    });
+  });
 })();

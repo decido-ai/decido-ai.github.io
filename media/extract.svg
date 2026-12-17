@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { --paper:#fffdf8; --wire:#6d6c64; --soft:#c5c1b5; --hot:#e65316; --tint:#ffede1; }
+    @media (prefers-color-scheme:dark) {
+      svg { --paper:#232320; --wire:#c0bcb2; --soft:#67635b; --hot:#ff8848; --tint:#492b1f; }
+    }
+    .wire { stroke:var(--wire) }
+    .soft { stroke:var(--soft) }
+    .hot { stroke:var(--hot) }
+    .paper { fill:var(--paper) }
+    .tint { fill:var(--tint) }
+  </style>
+  <defs>
+    <path id="sheet" d="M70 0 180-39 290 0 180 39Z"/>
+    <path id="rows" d="m109-4 67-24m-53 29 67-24M137 6l22-8m-8 13 22-8m-8 13 22-8m-8 13 22-8M174-8l27-10M188-3l27-10M202 2l27-10m-13 15 27-10"/>
+  </defs>
+  <g stroke-width="1.2">
+    <use href="#sheet" y="109" class="wire paper"/>
+    <use href="#rows" y="109" class="soft"/>
+    <path class="soft" stroke-dasharray="2 4" d="M70 51v58m220-58v58m-110-20v59"/>
+    <use href="#sheet" y="80" class="hot tint"/>
+    <use href="#rows" y="80" class="hot"/>
+    <use href="#sheet" y="51" class="wire paper"/>
+    <path class="wire" d="m112 48 68-24m-54 29 68-24m-10 45 68-24"/>
+    <path class="hot tint" d="m131 58 41 15 66-24-41-15z"/>
+    <path class="hot" d="m146 58 49-18m-37 22 32-12m-21 16 43-16"/>
+  </g>
+  <circle cx="70" cy="80" r="3.5" fill="var(--hot)"/>
+  <circle cx="290" cy="80" r="3.5" fill="var(--hot)"/>
+  <circle cx="180" cy="119" r="3.5" fill="var(--hot)"/>
+</svg>

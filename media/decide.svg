@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    svg { --paper:#fffdf8; --wire:#6d6c64; --soft:#c5c1b5; --hot:#e65316; --tint:#ffede1; }
+    @media (prefers-color-scheme:dark) {
+      svg { --paper:#232320; --wire:#c0bcb2; --soft:#67635b; --hot:#ff8848; --tint:#492b1f; }
+    }
+    .wire { stroke:var(--wire) }
+    .soft { stroke:var(--soft) }
+    .hot { stroke:var(--hot) }
+    .paper { fill:var(--paper) }
+    .tint { fill:var(--tint) }
+  </style>
+  <path class="soft" stroke-dasharray="2 5" d="M49 23v114M150 23v114M260 23v114M311 23v114"/>
+  <g class="wire" stroke-width="1.1">
+    <path opacity="0.35" d="M28 80.5C93 80.5 101 80 150 80S211 121 261 121Q285 121 309 131"/>
+    <path opacity="0.48" d="M28 83C93 83 101 80 150 80S211 123 261 123Q285 123 309 131"/>
+    <path opacity="0.61" d="M28 85.5C93 85.5 101 80 150 80S211 125 261 125Q285 125 309 131"/>
+    <path opacity="0.74" d="M28 88C93 88 101 80 150 80S211 127 261 127Q285 127 309 131"/>
+    <path opacity="0.87" d="M28 90.5C93 90.5 101 80 150 80S211 129 261 129Q285 129 309 131"/>
+    <path opacity="1.0" d="M28 93C93 93 101 80 150 80S211 131 261 131Q285 131 309 131"/>
+    <path opacity="0.87" d="M28 95.5C93 95.5 101 80 150 80S211 133 261 133Q285 133 309 131"/>
+    <path opacity="0.74" d="M28 98C93 98 101 80 150 80S211 135 261 135Q285 135 309 131"/>
+    <path opacity="0.61" d="M28 100.5C93 100.5 101 80 150 80S211 137 261 137Q285 137 309 131"/>
+    <path opacity="0.48" d="M28 103C93 103 101 80 150 80S211 139 261 139Q285 139 309 131"/>
+    <path opacity="0.35" d="M28 105.5C93 105.5 101 80 150 80S211 141 261 141Q285 141 309 131"/>
+  </g>
+  <g class="wire" stroke-width="1.1">
+    <path opacity="0.35" d="M28 67.5C93 67.5 101 80 150 80S211 70 261 70Q285 70 309 80"/>
+    <path opacity="0.48" d="M28 70C93 70 101 80 150 80S211 72 261 72Q285 72 309 80"/>
+    <path opacity="0.61" d="M28 72.5C93 72.5 101 80 150 80S211 74 261 74Q285 74 309 80"/>
+    <path opacity="0.74" d="M28 75C93 75 101 80 150 80S211 76 261 76Q285 76 309 80"/>
+    <path opacity="0.87" d="M28 77.5C93 77.5 101 80 150 80S211 78 261 78Q285 78 309 80"/>
+    <path opacity="1.0" d="M28 80C93 80 101 80 150 80S211 80 261 80Q285 80 309 80"/>
+    <path opacity="0.87" d="M28 82.5C93 82.5 101 80 150 80S211 82 261 82Q285 82 309 80"/>
+    <path opacity="0.74" d="M28 85C93 85 101 80 150 80S211 84 261 84Q285 84 309 80"/>
+    <path opacity="0.61" d="M28 87.5C93 87.5 101 80 150 80S211 86 261 86Q285 86 309 80"/>
+    <path opacity="0.48" d="M28 90C93 90 101 80 150 80S211 88 261 88Q285 88 309 80"/>
+    <path opacity="0.35" d="M28 92.5C93 92.5 101 80 150 80S211 90 261 90Q285 90 309 80"/>
+  </g>
+  <g class="hot" stroke-width="1.1">
+    <path opacity="0.35" d="M28 54.5C93 54.5 101 80 150 80S211 19 261 19Q285 19 309 29"/>
+    <path opacity="0.48" d="M28 57C93 57 101 80 150 80S211 21 261 21Q285 21 309 29"/>
+    <path opacity="0.61" d="M28 59.5C93 59.5 101 80 150 80S211 23 261 23Q285 23 309 29"/>
+    <path opacity="0.74" d="M28 62C93 62 101 80 150 80S211 25 261 25Q285 25 309 29"/>
+    <path opacity="0.87" d="M28 64.5C93 64.5 101 80 150 80S211 27 261 27Q285 27 309 29"/>
+    <path opacity="1.0" d="M28 67C93 67 101 80 150 80S211 29 261 29Q285 29 309 29"/>
+    <path opacity="0.87" d="M28 69.5C93 69.5 101 80 150 80S211 31 261 31Q285 31 309 29"/>
+    <path opacity="0.74" d="M28 72C93 72 101 80 150 80S211 33 261 33Q285 33 309 29"/>
+    <path opacity="0.61" d="M28 74.5C93 74.5 101 80 150 80S211 35 261 35Q285 35 309 29"/>
+    <path opacity="0.48" d="M28 77C93 77 101 80 150 80S211 37 261 37Q285 37 309 29"/>
+    <path opacity="0.35" d="M28 79.5C93 79.5 101 80 150 80S211 39 261 39Q285 39 309 29"/>
+  </g>
+  <circle class="wire paper" cx="150" cy="80" r="11" stroke-width="1.4"/>
+  <circle cx="150" cy="80" r="7" fill="var(--wire)"/>
+  <circle class="wire paper" cx="310" cy="131" r="6" stroke-width="1.4"/>
+  <circle cx="310" cy="131" r="2" fill="var(--wire)"/>
+  <circle class="wire paper" cx="310" cy="80" r="6" stroke-width="1.4"/>
+  <circle cx="310" cy="80" r="2" fill="var(--wire)"/>
+  <circle class="hot paper" cx="310" cy="29" r="11" stroke-width="1.4"/>
+  <circle cx="310" cy="29" r="7" fill="var(--hot)"/>
+</svg>

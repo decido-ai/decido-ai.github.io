@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="st-clean st-min">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,912 +7,431 @@
 <meta name="description" content="Decido turns messy text into decisions and clean data your code can use: answers with probabilities, filled-in JSON and written summaries. Runs on your own laptop or server. pip install decido-ai.">
 <link rel="canonical" href="https://getdecido.ai/">
 <meta property="og:title" content="Decido: turn messy text into decisions and clean data">
-<meta property="og:description" content="Decide, extract and summarize on your own machine. Private, fast, the same answer every time. pip install decido-ai.">
+<meta property="og:description" content="Decide, extract and summarize on your own machine. Run small AI models locally with Python. pip install decido-ai.">
 <meta property="og:url" content="https://getdecido.ai/">
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
 <link rel="icon" href="/icon-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <style>
-  :root {
-    --btn-ink: #ffffff; --edge: #e8590c;
-    --bg: #fffdfa; --card: #ffffff; --panel: #f8f5f0; --ink: #1c1b19; --muted: #5a5853; --faint: #6f6c66; --line: #ece6dc;
-    --accent: #c2410c; --accent-ink: #a3360a; --ref: #8f8d86; --shadow: #1c1b19;
-    --yellow: #e8590c; --blue: #f1ece4; --pink: #fbe4df; --mint: #e2f3e6;
-    --round: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif;
-    --hand: "Bradley Hand", "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #121110; --card: #1a1917; --panel: #1f1d1a; --ink: #f1efe8; --muted: #b0ada5; --faint: #8f8c85; --line: #302c27;
-            --accent: #ff8a4c; --accent-ink: #ffa06b; --ref: #77746d; --shadow: #000000;
-            --yellow: #c2410c; --blue: #1f1d1a; --pink: #4d2a35; --mint: #1f4433; }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 80px; }      /* anchors land below the sticky top bar */
-  @media (max-width: 760px) { html { scroll-padding-top: 100px; } }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
-  .hl { background: none; padding: 0; }
-
-  /* nav */
-  header.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); }
-  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font: 700 19px var(--round); letter-spacing: .02em; text-decoration: none; }
-  .brand svg { width: 30px; height: 30px; }
-  .menu { display: flex; align-items: center; gap: 26px; font: 500 15px var(--round); }
-  .menu a { text-decoration: none; color: var(--muted); }
-  .menu a:hover { color: var(--ink); }
-  .menu a[aria-current=page] { color: var(--ink); }
-  @media (max-width: 760px) {                      /* phones: the four links get their own full-width row under the logo */
-    header.nav .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 4px; }
-    .menu { order: 3; width: 100%; justify-content: flex-start; gap: 16px; font-size: 14px; padding-bottom: 2px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
-  }
-  .btn { display: inline-block; text-decoration: none; font: 600 15px var(--round); padding: 11px 20px; border-radius: 8px; background: var(--yellow); color: var(--ink) !important; border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--shadow); transition: transform .12s, box-shadow .12s; }
-  .btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
-  .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--shadow); }
-  .btn.line { background: var(--card); }
-  .btn.sm { padding: 7px 14px; font-size: 14px; }
-
-  /* hero */
-  .hero { text-align: center; padding: 34px 0 30px; }
-  .mascot { width: 170px; height: auto; display: block; margin: 0 auto; overflow: visible; }
-  .kicker { display: inline-block; font: 600 12.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: var(--blue); border: 1px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
-  .hero .kicker { margin-top: 18px; }
-  h1 { font: 600 clamp(52px, 8vw, 92px)/1 var(--round); letter-spacing: -.035em; margin: 16px 0 0; }
-  .squiggle { display: block; width: 230px; height: 18px; margin: 4px auto 0; }
-  .squiggle path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; }
-  /* the wave draws itself left to right once, when the page loads */
-  .squiggle path { stroke-dasharray: 1; stroke-dashoffset: 0; animation: squiggle-draw 1.1s cubic-bezier(.45,.05,.3,1) .25s both; }
-  @keyframes squiggle-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }   /* no animation support -> the wave just shows */
-  @media (prefers-reduced-motion: reduce) { .squiggle path { animation: none; stroke-dashoffset: 0; } }
-  .solo { max-width: 760px; }
-  .hero p { font-size: 20px; color: var(--muted); margin: 22px auto 0; max-width: 640px; line-height: 1.5; }
-  .hero .ctas { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 30px; flex-wrap: wrap; }
-  .hero .ctas .btn { font-size: 17px; padding: 13px 24px; }
-  .hero .ctas .install { margin-top: 0; }
-  .proof { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 22px auto 0; }
-  .pf { display: flex; align-items: center; gap: 12px; text-align: left; text-decoration: none; color: var(--ink); background: var(--card);
-        border: 1px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--shadow); padding: 10px 16px 10px 14px; transition: transform .12s, box-shadow .12s; }
-  .pf:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
-  .pf-n { font: 600 30px/1 var(--round); letter-spacing: -.02em; color: var(--accent-ink); }
-  .pf-t { font: 14.5px/1.35 var(--round); color: var(--muted); }
-  .pf-t i { display: block; font: 600 11px ui-monospace, Menlo, monospace; font-style: normal; letter-spacing: .04em; color: var(--faint); margin-top: 3px; }
-  @media (max-width: 600px) { .pf { width: 100%; } .pf-n { font-size: 26px; min-width: 92px; } .pf-t br { display: none; } }
-  .date { margin-top: 20px; font: 15px var(--hand); color: var(--faint); }
-
-  /* figures */
-  figure { margin: 0; }
-  .figcard { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 26px 0 0; box-shadow: none; }
-  .figcard.hero-fig { margin: 50px auto 0; max-width: 940px; }
-  @media (max-width: 600px) { .figcard { padding: 18px 0 0; overflow-x: auto; } .figcard .chart { min-width: 440px; } .figcard.hero-fig .chart { min-width: 620px; } .chart .tk { font-size: 13px; } .chart .sb { font-size: 13.5px; } }
-  figcaption { font-size: 14px; color: var(--muted); margin-top: 16px; line-height: 1.5; }
-  figcaption b { font: 600 12px var(--mono); letter-spacing: .05em; color: var(--ink); margin-right: 6px; }
-  figcaption .more-in { color: var(--accent-ink); font-weight: 500; text-decoration: none; white-space: nowrap; }
-  .chart { width: 100%; height: auto; display: block; overflow: visible; font-family: var(--sans); }
-  .chart .g { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
-  .chart .tk { font: 11px var(--mono); fill: var(--faint); }
-  .chart .nm { font: 600 15.5px var(--round); fill: var(--ink); }
-  .chart .nm.bd { font-weight: 700; }
-  .chart .sb { font: 400 12.5px var(--sans); fill: var(--muted); }
-  .chart .vl { font: 600 14px var(--mono); fill: var(--ink); }
-  .chart .b { stroke: var(--ink); stroke-width: 2; }
-  .chart .us .b, .chart circle.us { fill: var(--accent); }
-  .chart .ref .b, .chart circle.ref { fill: var(--ref); }
-  .chart circle { stroke: var(--ink); stroke-width: 2; }
-  .chart .cn { stroke: var(--ink); stroke-width: 2; opacity: .35; }
-  .chart .lg text { font-size: 13px; fill: var(--muted); }
-  .chart .hit { fill: transparent; }
-  .chart .note text { font: 19px var(--hand); fill: var(--accent-ink); }
-  .chart .note .arr, .chart .note .ah { fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linecap: round; }
-
-  /* highlight stickers */
-  .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 58px; }
-  .highlights a { text-decoration: none; display: block; padding: 22px 24px 20px; border: 1px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--shadow); transition: transform .15s; }
-  .highlights a:nth-child(1) { background: var(--yellow); transform: rotate(-1.2deg); }
-  .highlights a:nth-child(2) { background: var(--blue); transform: rotate(.8deg); }
-  .highlights a:nth-child(3) { background: var(--pink); transform: rotate(-.6deg); }
-  .highlights a:hover { transform: rotate(0) translateY(-3px); }
-  .highlights .k { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-  .highlights .v { font: 700 46px/1.05 var(--round); letter-spacing: -.02em; margin-top: 8px; }
-  .highlights .t { font-size: 15px; color: var(--ink); opacity: .8; margin-top: 6px; }
-  @media (max-width: 760px) { .highlights { grid-template-columns: 1fr; } }
-
-  /* sections */
-  section { padding: 110px 0 0; }
-  h2 { font: 700 clamp(32px, 4.2vw, 46px)/1.1 var(--round); letter-spacing: -.02em; margin: 14px 0 0; }
-  .split { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 60px; align-items: center; }
-  .split.rev { grid-template-columns: 1.15fr 0.85fr; }
-  .split.rev > :first-child { order: 2; }
-  @media (max-width: 900px) { .split, .split.rev { grid-template-columns: 1fr; gap: 30px; } .split.rev > :first-child { order: 0; } }
-  .split p { color: var(--muted); margin: 18px 0 0; }
-  .split p a { color: var(--accent-ink); }
-  .split .big { font: 600 54px/1 var(--round); letter-spacing: -.03em; margin-top: 28px; }
-  .split .big small { display: block; font: 14.5px/1.45 var(--sans); color: var(--muted); letter-spacing: 0; margin-top: 10px; }
-  .more { display: inline-block; margin-top: 22px; font: 600 15px var(--round); color: var(--accent-ink); text-decoration: none; }
-  .more:hover { text-decoration: underline; text-decoration-style: wavy; }
-
-  /* speed table */
-  table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 13px 0; border-bottom: 2px dashed var(--line); }
-  th { font: 600 12px var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
-  td:last-child, th:last-child { text-align: right; }
-  td small { display: block; color: var(--muted); font-size: 13px; }
-  td.v { font: 600 15px var(--mono); white-space: nowrap; padding-left: 14px; }
-  tr.us td.v { color: var(--accent-ink); }
-  tr:last-child td { border-bottom: 0; }
-
-  /* how it works */
-  .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
-  @media (max-width: 900px) { .how { grid-template-columns: 1fr; } }
-  .how div { background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 20px 22px; box-shadow: 2px 2px 0 var(--shadow); }
-  .how i { font: normal 800 15px var(--round); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--mint); border: 1px solid var(--ink); margin-bottom: 10px; }
-  .how b { display: block; font: 700 18px var(--round); }
-  .how span { color: var(--muted); font-size: 15.5px; }
-  .code { margin-top: 30px; border: 1px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 2px 2px 0 var(--shadow); }
-  .code input { position: absolute; opacity: 0; pointer-events: none; }
-  .tabs { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--ink); background: var(--panel); overflow-x: auto; }
-  .tabs label { font: 600 13.5px var(--round); color: var(--muted); padding: 6px 14px; cursor: pointer; border: 1px solid transparent; border-radius: 8px; white-space: nowrap; }
-  .tabs label:hover { color: var(--ink); }
-  .panes pre { display: none; margin: 0; padding: 24px 28px; font: 13.5px/1.7 var(--mono); overflow-x: auto; }
-  #t1:checked ~ .tabs label[for=t1], #t2:checked ~ .tabs label[for=t2], #t3:checked ~ .tabs label[for=t3], #t4:checked ~ .tabs label[for=t4], #t5:checked ~ .tabs label[for=t5] { color: var(--ink); background: var(--yellow); border-color: var(--ink); }
-  #t1:checked ~ .panes .p1, #t2:checked ~ .panes .p2, #t3:checked ~ .panes .p3, #t4:checked ~ .panes .p4, #t5:checked ~ .panes .p5 { display: block; }
-  .code input:focus-visible ~ .tabs { outline: 3px solid var(--accent); outline-offset: -3px; }
-  pre .c { color: var(--faint); } pre .s { color: var(--accent-ink); }
-  .avail { font-size: 14.5px; color: var(--muted); margin-top: 18px; }
-  .avail a { color: var(--accent-ink); }
-
-  /* models */
-  .models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 40px; }
-  @media (max-width: 900px) { .models { grid-template-columns: 1fr; } }
-  .model { background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 26px; display: flex; flex-direction: column; box-shadow: 2px 2px 0 var(--shadow); }
-  .model .k { align-self: flex-start; font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: 999px; padding: 3px 10px; }
-  .model:nth-child(1) .k { background: var(--mint); } .model:nth-child(2) .k { background: var(--yellow); } .model:nth-child(3) .k { background: var(--blue); } .model:nth-child(4) .k { background: var(--pink); } .model:nth-child(5) .k { background: var(--accent); color: #fff; } .model:nth-child(6) .k { background: var(--panel); }
-  .model.soon { opacity: .75; border-style: dashed; }
-  .install { display: inline-block; margin-top: 26px; font: 500 15px var(--mono); background: var(--card); border: 1px solid var(--ink); border-radius: 8px; padding: 9px 16px; box-shadow: 2px 2px 0 var(--shadow); user-select: all; }
-  .lead { max-width: 760px; margin-top: 18px; color: var(--muted); font-size: 18px; }
-  .snip { margin-top: 26px; border: 1px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); box-shadow: 2px 2px 0 var(--shadow); }
-  .snip pre { margin: 0; padding: 22px 26px; font: 13.5px/1.7 var(--mono); overflow-x: auto; }
-  .chooser { margin-top: 30px; }
-  .chooser td:last-child, .chooser th:last-child { text-align: left; }
-  .chooser td { padding-right: 18px; } .chooser a { color: var(--accent-ink); }
-  .models.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (max-width: 900px) { .models.two { grid-template-columns: 1fr; } }
-  .research-note { margin-top: 26px; font-size: 15px; color: var(--muted); }
-  .research-note a { color: var(--accent-ink); }
-  .model h3 { font: 700 28px/1.1 var(--round); margin: 14px 0 0; }
-  .model .d { color: var(--muted); font-size: 15px; margin-top: 8px; }
-  .model dl { display: grid; grid-template-columns: 8.4em minmax(0, 1fr); gap: 9px 14px; margin: 22px 0 0; font-size: 14.5px; padding-top: 16px; border-top: 2px dashed var(--line); }
-  .model dt { color: var(--muted); } .model dd .nw { white-space: nowrap; } .model dd { margin: 0; font: 500 14px var(--mono); }
-  .model .foot { margin-top: auto; padding-top: 22px; font: 600 15px var(--round); }
-  .model .foot a { color: var(--accent-ink); text-decoration: none; }
-
-  /* research */
-  .papers { margin-top: 36px; display: grid; gap: 16px; }
-  .paper { display: grid; grid-template-columns: 130px 1fr auto; gap: 24px; align-items: center; padding: 20px 24px; background: var(--card); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--shadow); text-decoration: none; transition: transform .12s, box-shadow .12s; }
-  .paper:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--shadow); }
-  .paper .when { font: 600 12.5px var(--mono); color: var(--muted); }
-  .paper h3 { font: 700 20px/1.25 var(--round); margin: 0; }
-  .paper p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
-  .paper .go { font: 700 22px var(--round); }
-  @media (max-width: 700px) { .paper { grid-template-columns: 1fr; gap: 6px; } .paper .go { display: none; } }
-
-  /* contact */
-  .contact { margin-top: 120px; text-align: center; padding: 56px 28px 60px; background: var(--blue); border: 1px solid var(--ink); border-radius: 10px; box-shadow: 2px 2px 0 var(--shadow); position: relative; }
-  .contact .kicker { background: var(--card); }
-  .contact p { color: var(--ink); opacity: .8; font-size: 18px; max-width: 560px; margin: 16px auto 0; }
-  .contact .ctas { display: flex; justify-content: center; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
-  .contact .doodle { position: absolute; right: 34px; top: -26px; font: 22px var(--hand); color: var(--accent-ink); transform: rotate(6deg); background: var(--bg); padding: 0 8px; }
-  footer { margin-top: 70px; border-top: 1px solid var(--ink); }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 24px 28px 44px; font-size: 14px; color: var(--faint); }
-  footer a { color: var(--muted); text-decoration: none; margin-left: 22px; font-weight: 500; }
-  footer a:hover { color: var(--ink); }
-
-  .m-ink { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .m-body { fill: var(--accent); } .m-eye { fill: #fff; } .m-pupil { fill: #1c1b19; } .m-cheek { fill: #ff9fb4; opacity: .8; }
-  .m-paper { fill: var(--card); } .m-line { stroke-width: 2; stroke-linecap: round; }
-  .m-sign { fill: var(--yellow); } .m-bulb { fill: var(--yellow); } .m-shadow { fill: var(--ink); opacity: .12; }
-  .m-text { font: 700 13px var(--round); fill: var(--ink); } .m-spark { fill: var(--accent); stroke: none; }
-  .m-none { fill: none; }
-  footer .fl { display: flex; flex-wrap: wrap; gap: 6px 18px; } footer .fl a { margin-left: 0; }
-  b, strong { font-weight: 600; }
-  /* header edge: a chart axis (baseline + minor ticks every 12px, major every 48px) */
-  header.nav { border-bottom: 0; }
-  header.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; pointer-events: none;
-    background: linear-gradient(var(--ink), var(--ink)) bottom / 100% 1px no-repeat,
-                repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 48px) bottom / 100% 8px no-repeat,
-                repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 12px) bottom / 100% 4px no-repeat; }
-  /* mascot: hover (or tap / focus) and it gets to work: thinking dots -> green tick; bulb glows, then turns green with the sign */
-  .mascot-wrap { position: relative; width: 170px; margin: 0 auto; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
-  .mascot-wrap .bubble { position: absolute; left: calc(44% - 66px); top: -14px; width: 48px; height: 30px; background: #fff; border: 1px solid var(--ink);
-                         border-radius: 15px; box-shadow: 2px 2px 0 var(--shadow); opacity: 0; transform: scale(.5); transform-origin: 85% 100%;
-                         transition: opacity .18s, transform .18s; pointer-events: none; }
-  .mascot-wrap .bubble::after { content: ""; position: absolute; right: 6px; bottom: -6px; width: 9px; height: 9px; background: #fff;
-                                border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); transform: rotate(35deg) skew(10deg); }
-  .mascot-wrap .dots { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
-  .mascot-wrap .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .35; }
-  .mascot-wrap .ok { position: absolute; left: 50%; top: 50%; width: 8px; height: 14px; border: solid #1f9d55; border-width: 0 3px 3px 0;
-                     transform: translate(-50%, -62%) rotate(45deg); opacity: 0; }
-  .mascot-wrap .mojo-cap { position: absolute; right: calc(100% + 2px); top: 52%; white-space: nowrap; font: 16px/1.2 var(--hand); text-align: right;
-                           color: var(--accent-ink); opacity: 0; transition: opacity .3s; pointer-events: none; transform: rotate(-4deg); }
-  @media (max-width: 520px) { .mascot-wrap .mojo-cap { display: none; } }
-  .mascot-wrap .m-pupil { transform-box: fill-box; transform-origin: center; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .mascot { animation: m-bob 1.2s ease-in-out infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .m-pupil { animation: m-look 2.4s ease-in-out infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .m-sign { animation: m-decide 2.4s steps(1, end) infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .m-bulb { animation: m-bulb 2.4s ease-in-out infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .bubble { opacity: 1; transform: scale(1); }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .dots { animation: m-phase-a 2.4s steps(1, end) infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .ok { animation: m-phase-b 2.4s steps(1, end) infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .dots i { animation: m-dot .8s ease-in-out infinite; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .dots i:nth-child(2) { animation-delay: .13s; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .dots i:nth-child(3) { animation-delay: .26s; }
-  .mascot-wrap:is(:hover, :focus-visible, :active) .mojo-cap { opacity: 1; }
-  @keyframes m-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(-1.5deg); } }
-  @keyframes m-look { 0%, 100% { transform: translate(0, 0); } 30% { transform: translate(-3px, -2px); } 55% { transform: translate(3px, -1px); } }
-  @keyframes m-decide { 0% { fill: var(--yellow); } 66% { fill: var(--mint); } }
-  @keyframes m-bulb { 0%, 100% { fill: var(--yellow); } 20%, 50% { fill: #ffc21a; } 66%, 95% { fill: #7fd8a6; } }
-  @keyframes m-phase-a { 0% { opacity: 1; } 66% { opacity: 0; } }
-  @keyframes m-phase-b { 0% { opacity: 0; } 66% { opacity: 1; } }
-  @keyframes m-dot { 0%, 80%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-4px); opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) {
-    .mascot-wrap:is(:hover, :focus-visible, :active) :is(.mascot, .m-pupil, .m-sign, .m-bulb, .dots, .ok, .dots i) { animation: none; }
-    .mascot-wrap:is(:hover, :focus-visible, :active) .dots { opacity: 0; }
-    .mascot-wrap:is(:hover, :focus-visible, :active) .ok { opacity: 1; }
-  }
-  /* early-access bar above the header */
-  .eab { background: #e8590c; border-bottom: 1px solid #1c1b19; text-align: center; font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
-  .eab a { display: block; padding: 8px 16px; color: #1c1b19; text-decoration: none; }
-  .eab-tag { display: inline-block; font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; background: #1c1b19; color: #ffffff;
-             padding: 2px 8px; border-radius: 999px; margin-right: 8px; vertical-align: 1px; }
-  .eab-cta { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-  .eab a:hover .eab-cta { text-decoration-thickness: 2px; }
-  @media (max-width: 600px) { .eab { font-size: 13px; } .eab-tag { display: none; } }
-  /* hand-drawn touches */
-  .chart line, .chart .b, .chart .cn { filter: url(#hand); }
-  .figcard { border-top: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 C 40 3, 80 6, 120 4.2 S 200 2.8, 240 4.6 S 330 6, 399 3.8' fill='none' stroke='%231c1b19' stroke-width='1.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") top left / 100% 8px no-repeat; }
-  @media (prefers-color-scheme: dark) { .figcard { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 C 40 3, 80 6, 120 4.2 S 200 2.8, 240 4.6 S 330 6, 399 3.8' fill='none' stroke='%23f1efe8' stroke-width='1.4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); } }
-  .scribble { font: 20px/1.2 var(--hand); color: var(--accent-ink); letter-spacing: 0; }
-  .sc-bytes { display: inline-block; font-size: 19px; font-weight: 400; vertical-align: middle; transform: rotate(-4deg); margin-left: 10px; }
-  .sc-code { text-align: right; margin: 22px 14px -18px 0; transform: rotate(-2deg); }
-  .sc-res { margin: 6px 0 0 4px; transform: rotate(-1.5deg); transform-origin: left; }
-  .model.zip { position: relative; }
-  .model .bolt { position: absolute; top: -18px; right: 22px; width: 30px; height: 40px; transform: rotate(10deg); filter: url(#hand); }
-  .model .bolt path { fill: var(--yellow); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
-  .model .zip-note { position: absolute; top: 16px; right: 60px; font-size: 18px; transform: rotate(-5deg); }
-  .al .hn .ha { fill: none; stroke: var(--accent-ink); stroke-width: 1.6; stroke-linecap: round; filter: url(#wob); }
-  .al .zone { fill: var(--yellow); opacity: .28; }
-  .al .jref { stroke: var(--ink); stroke-width: 1.3; stroke-dasharray: 5 4; opacity: .6; }
-  .al .zl { font: 600 11.5px var(--mono); letter-spacing: .04em; fill: var(--ink); opacity: .7; }
-  .al .tl { font-size: 13px; fill: var(--muted); }
-  .al .ref .lab { font-size: 15.5px; font-weight: 700; fill: var(--ink); } .al .ref .lab .v { font-size: 14.5px; font-weight: 700; }
-  .al .ref .pt { stroke-width: 2.5; }
-  .al .hn text { font-size: 21px !important; } .al .hn text + text { fill: var(--ink) !important; }
-  /* hero: claim + leaderboard */
-  .hero .claim { font: 600 clamp(24px, 3.4vw, 34px)/1.2 var(--round); letter-spacing: -.02em; color: var(--ink); margin: 18px auto 0; max-width: none; }
-  .hero .claim .u { background: linear-gradient(transparent 60%, var(--yellow) 60%, var(--yellow) 92%, transparent 92%); padding: 0 .06em; }
-  .hero p:not(.claim) { font-size: 18px; margin-top: 12px; }
-  .lb-fig { margin: 40px auto 0; max-width: 900px; text-align: left; }
-  .lb-k { font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 14px; }
-  .al { width: 100%; height: auto; display: block; overflow: visible; }
-  .al-hint { display: none; }
-  @media (max-width: 640px) { .al-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 0 0 6px; } .al-in { width: 860px; padding-right: 80px; box-sizing: border-box; } .al-hint { display: block; text-align: right; font: 12px var(--mono); color: var(--faint); margin-top: 4px; } }
-  .al .ax { stroke: var(--ink); stroke-width: 1.4; } .al .tk { stroke: var(--ink); opacity: .45; } .al .tk.mj { opacity: 1; }
-  .al .tl { font: 11.5px var(--mono); fill: var(--faint); }
-  .al .side { font: 600 11px var(--mono); letter-spacing: .08em; fill: var(--faint); }
-  .al .st { stroke: var(--line); stroke-width: 1.2; } .al .us .st { stroke: color-mix(in srgb, var(--accent) 55%, transparent); }
-  .al .pt { fill: #a9a59b; stroke: var(--bg); stroke-width: 2; } .al .us .pt { fill: var(--accent); } .al .ref .pt { fill: var(--bg); stroke: var(--ink); }
-  .al .lab { font: 13px var(--round); fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
-  .al .lab .v { font: 12.5px var(--mono); }
-  .al .ax, .al .tk, .al .st { filter: url(#wob); }
-  .al .ax { stroke-width: 1.8; stroke-linecap: round; }
-  .al .pt { stroke: var(--ink); stroke-width: 1.5; } .al .us .pt { stroke: var(--ink); }
-  .al .hn text { font: 17px var(--hand); fill: var(--accent-ink); } .al .hn text + text { fill: var(--muted); }
-  .al .hn .spk { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
-  .al .us .lab { fill: var(--ink); font-weight: 600; } .al .us .lab .v { font-weight: 600; } .al .ref .lab { fill: var(--ink); }
-  .lb-fig figcaption { margin-top: 10px; font-size: 13.5px; }
-  .lb-fig .key { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 5px 0 2px; vertical-align: 0; }
-  .lb-fig .key.us { background: var(--accent); } .lb-fig .key.ot { background: #a9a59b; }
-
-  .capchips { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 0 0 14px; }
-  .capchips button { font: 700 15px var(--round); color: var(--ink); cursor: pointer; border: 1px solid var(--ink); border-radius: 999px; padding: 7px 18px; background: var(--card); box-shadow: 2px 2px 0 var(--shadow); transition: transform .15s, background .15s; }
-  .capchips button[aria-selected="true"] { background: var(--yellow); transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--shadow); }
-  .demo { max-width: 860px; margin: 24px auto 4px; text-align: left; }
-  .demo-body { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; align-items: stretch; background: var(--card); border: 1px solid var(--ink); border-radius: 12px; padding: 16px; box-shadow: 3px 3px 0 var(--shadow); min-height: 190px; }
-  .demo-body pre { margin: 0; font: 13.5px/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
-  .demo-in, .demo-out { border-radius: 8px; padding: 12px 14px; }
-  .demo-in { background: var(--panel); } .demo-out { background: var(--blue); }
-  .demo .lbl { display: block; font: 700 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-  .demo-ask { font: 13px var(--mono); color: var(--accent-ink); margin-top: 8px; min-height: 1.4em; }
-  .demo-arrow { align-self: center; font: 800 26px var(--round); color: var(--accent-ink); }
-  .demo .caret { display: inline-block; width: 7px; height: 1.05em; background: var(--ink); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-  .demo .think i { display: inline-block; width: 6px; height: 6px; margin-right: 4px; border-radius: 50%; background: var(--ink); opacity: .3; animation: think 1s infinite; }
-  .demo .think i:nth-child(2) { animation-delay: .15s; } .demo .think i:nth-child(3) { animation-delay: .3s; }
-  .demo-out .ln { display: block; animation: pop .35s ease-out both; }
-  @keyframes blink { 50% { opacity: 0; } } @keyframes think { 50% { opacity: 1; } }
-  @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 700px) { .demo-body { grid-template-columns: 1fr; } .demo-arrow { transform: rotate(90deg); justify-self: center; } }
-  html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-  html.js .reveal.in { opacity: 1; transform: none; }
-  .cap, .uses div, .why div, .morecards a, .model { transition: transform .18s ease, box-shadow .18s ease; }
-  .cap:hover, .uses div:hover, .why div:hover, .morecards a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--shadow); }
-  @media (prefers-reduced-motion: reduce) { html.js .reveal { opacity: 1; transform: none; transition: none; } .demo .caret, .demo .think i, .demo-out .ln { animation: none; } .cap, .uses div, .why div, .morecards a { transition: none; } }
-  .hstrip { display: flex; gap: 10px 26px; flex-wrap: wrap; justify-content: center; margin: 22px 0 0; font-size: 15px; color: var(--muted); }
-  .hstrip b { color: var(--ink); font: 800 17px var(--round); font-variant-numeric: tabular-nums; }
-  .hsub { max-width: 760px; margin-left: auto; margin-right: auto; }
-  .capchips a { font: 700 15px var(--round); color: var(--ink); text-decoration: none; border: 1px solid var(--ink); border-radius: 999px; padding: 6px 16px; background: var(--yellow); box-shadow: 2px 2px 0 var(--shadow); }
-  .caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 36px; }
-  .cap { background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 24px; box-shadow: 2px 2px 0 var(--shadow); display: flex; flex-direction: column; }
-  .cap .k { align-self: flex-start; font: 600 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--ink); border-radius: 999px; padding: 3px 10px; background: var(--mint); }
-  .cap h3 { font: 700 21px/1.25 var(--round); margin: 12px 0 14px; }
-  .cap p { color: var(--muted); font-size: 15px; margin: 14px 0 0; }
-  .io { display: grid; gap: 8px; font: 13px/1.5 var(--mono); }
-  .io > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .io .in { background: var(--panel); } .io .out { background: var(--blue); }
-  .io span { display: block; font: 700 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .io em { display: block; font-style: normal; color: var(--accent-ink); margin-top: 6px; }
-  .uses, .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 32px; }
-  .uses div, .why div { background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 18px 20px; box-shadow: 2px 2px 0 var(--shadow); }
-  .uses b, .why b { display: block; font: 700 17px var(--round); margin-bottom: 6px; }
-  .uses span, .why span { color: var(--muted); font-size: 15px; }
-  .why i { font-style: normal; font-size: 22px; display: block; margin-bottom: 6px; }
-  .morecards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
-  .morecards a { display: block; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 10px; padding: 16px 18px; box-shadow: 2px 2px 0 var(--shadow); }
-  .morecards a:hover { background: var(--panel); }
-  .morecards b { display: block; font: 700 16px var(--round); } .morecards span { color: var(--muted); font-size: 14.5px; }
-  .allmodels { margin-top: 26px; } .allmodels summary { cursor: pointer; font: 700 16px var(--round); color: var(--accent-ink); }
-  @media (max-width: 900px) { .caps, .morecards { grid-template-columns: 1fr; } .uses, .why { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .uses, .why { grid-template-columns: 1fr; } }
-
-  section { padding-top: 92px; }
-  @media (max-width: 700px) { section { padding-top: 64px; } .mascot-wrap, .mascot { width: 128px; } }
-  .hero .claim { font-size: clamp(28px, 4.6vw, 46px); line-height: 1.12; font-weight: 750; max-width: 900px; margin-left: auto; margin-right: auto; }
-  .hero .hsub { color: var(--muted); font-size: clamp(16px, 2vw, 19px); }
-  .menu .navcta { padding: 7px 14px; font-size: 14px; margin-left: 6px; box-shadow: 2px 2px 0 var(--shadow); }
-  @media (max-width: 700px) { .menu .navcta { display: none; } }
-  .tag { display: inline-block; font: 700 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); border: 1px solid var(--ink); border-radius: 999px; padding: 2px 8px; margin-left: 6px; vertical-align: 2px; }
-  .chooser tr.star td { background: var(--panel); }
-  .panes pre { position: relative; }
-  .copybtn { position: absolute; top: 10px; right: 10px; font: 600 12.5px var(--round); color: var(--ink); background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; opacity: .85; }
-  .copybtn:hover { opacity: 1; background: var(--yellow); }
-  h2 + .lead, h2 + p.lead { margin-top: 14px; }
-.menu .navcta{display:inline-block;padding:6px 13px;margin-left:6px;border:1px solid currentColor;border-radius:8px;background:var(--yellow,#e8590c);color:#ffffff !important;font-weight:700;text-decoration:none}@media(max-width:700px){.menu .navcta{display:none}}
-  .also { margin-top: 16px; color: var(--muted); font-size: 15px; } .also a { color: var(--accent-ink); }
-
-  /* ---- style variants (preview switcher; the chosen one becomes the default) */
-  html.st-clean .cap, html.st-clean .why div, html.st-clean .model, html.st-clean .demo-body, html.st-clean .code,
-  html.st-clean .chooser, html.st-clean .contact, html.st-clean .how div {
-    border: 1px solid var(--line) !important; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 30px rgba(16,24,40,.06) !important; border-radius: 16px !important; }
-  html.st-clean .cap:hover, html.st-clean .why div:hover { transform: translateY(-3px) !important; box-shadow: 0 2px 4px rgba(16,24,40,.05), 0 16px 40px rgba(16,24,40,.10) !important; }
-  html.st-clean .btn, html.st-clean .capchips button, html.st-clean .kicker, html.st-clean .cap .k, html.st-clean .tag, html.st-clean .copybtn {
-    box-shadow: none !important; border-color: transparent !important; }
-  html.st-clean .btn { border-radius: 999px !important; padding-left: 22px; padding-right: 22px; }
-  html.st-clean .btn.line { border-color: var(--line) !important; }
-  html.st-clean .capchips button { border: 1px solid var(--line) !important; }
-  html.st-clean .capchips button[aria-selected="true"] { transform: none; border-color: transparent !important; }
-  html.st-clean .why i { display: none; }
-  html.st-clean .tabs { border-bottom-color: var(--line); }
-  html.st-clean header.nav { border-bottom: 1px solid var(--line); }
-  html.st-clean header.nav::after { display: none; }
-  html.st-clean .mascot-wrap, html.st-clean .mascot { width: 118px; }
-  html.st-clean .mascot-wrap:is(:hover, :focus-visible, :active) .mascot { animation: none; }
-  html.st-clean h2 { letter-spacing: -.03em; }
-  html.st-min .scribble, html.st-min .doodle, html.st-min .mascot-wrap, html.st-min .squiggle, html.st-min .hn { display: none !important; }
-
-  /* ---- type + spacing system */
-  :root { --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 104px; }
-  .hero { padding: var(--s5) 0 var(--s4); }
-  .hero .headline { font: 650 clamp(36px, 5.4vw, 62px)/1.08 var(--round); letter-spacing: -.025em; margin: var(--s3) auto 0; max-width: 980px; }
-  .hero .headline .u { background: linear-gradient(transparent 62%, var(--yellow) 62%, var(--yellow) 92%, transparent 92%); padding: 0 .05em; }
-  .hero .squiggle { margin-top: var(--s2); }
-  .hero .hsub { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 620px; margin: var(--s2) auto 0; }
-  .hero .ctas { margin-top: var(--s4); gap: var(--s3); }
-  .tlink { color: var(--accent-ink); font: 600 15px var(--round); text-decoration: none; border-bottom: 1px solid currentColor; }
-  .tlink:hover { opacity: .8; }
-  section { padding-top: var(--s6); }
-  @media (max-width: 700px) { section { padding-top: var(--s5); } }
-  h2 { font: 800 clamp(30px, 4.4vw, 48px)/1.06 var(--round); letter-spacing: -.03em; }
-  .cap h3 { font: 700 20px/1.25 var(--round); }
-  .caps, .why { gap: var(--s3); margin-top: var(--s4); }
-  .cap, .why div { padding: var(--s3); }
-  .why b { font-size: 18px; } .why span { font-size: 15.5px; }
-  .contact h2 { margin-top: 0; }
-  .contact .ctas { align-items: center; gap: var(--s3); }
-
-  /* ---- logo */
-  .brand { gap: 10px; }
-  .brand .logo-mark { width: 30px; height: 30px; flex: none; color: var(--ink); }
-  .brand .wordmark { font: 700 21px var(--round); letter-spacing: -.03em; color: var(--ink); text-transform: lowercase; }
-  .brand .wm-dot { color: inherit; position: relative; }
-  .brand .idot { display: inline-block; position: relative; }
-  .brand .idot::after { content: ""; position: absolute; left: 50%; top: .02em; width: .3em; height: .3em; border-radius: 50%; background: #e8590c; transform: translateX(-50%); box-shadow: 0 0 0 1.5px var(--ink); }
-  .brand .idot.ink { color: transparent; }
-  .brand .idot .stem { color: var(--ink); }
-  @media (prefers-color-scheme: dark) { .brand .logo-mark rect { fill: #f1efe8; } .brand .logo-mark path:first-of-type { stroke: #16171d; } }
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}.brand .logo-mark{width:28px;height:28px;flex:none;color:var(--ink)}.brand .wordmark{font-weight:700;font-size:21px;letter-spacing:-.03em;text-transform:lowercase;color:var(--ink)}
-
-  sup a { color: var(--accent-ink); text-decoration: none; font-size: .7em; margin-left: 1px; }
-  .figcap { font-size: 13.5px; color: var(--muted); margin: 10px 2px 0; text-align: left; }
-  .notes { padding-top: var(--s4); } .notes ol { margin: 0; padding-left: 20px; font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
-  .notes li { margin: 4px 0; } .notes a { color: var(--accent-ink); }
-  /* ---- research style */
-  html.st-research { --serif: "Newsreader", "Source Serif 4", "Iowan Old Style", Georgia, serif; }
-  html.st-research h1, html.st-research h2, html.st-research .cap h3, html.st-research .contact h2 { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -.015em !important; }
-  html.st-research .hero .headline { font-size: clamp(40px, 6vw, 68px) !important; }
-  html.st-research main { counter-reset: sec; }
-  html.st-research section:not(.notes) { border-top: 1px solid var(--line); margin-top: var(--s5); padding-top: var(--s4); counter-increment: sec; }
-  html.st-research .kicker { background: none !important; border: 0 !important; padding: 0 !important; font: 500 12.5px var(--mono) !important; letter-spacing: .1em; color: var(--muted) !important; }
-  html.st-research section .kicker::before { content: counter(sec, decimal-leading-zero) " · "; color: var(--ink); }
-  html.st-research .cap, html.st-research .why div, html.st-research .demo-body, html.st-research .code { border-radius: 4px !important; box-shadow: none !important; border: 1px solid var(--line) !important; }
-  html.st-research .cap .k { border-radius: 2px !important; background: none !important; border: 1px solid var(--line) !important; }
-  html.st-research .btn { border-radius: 3px !important; background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; box-shadow: none !important; }
-  html.st-research .capchips button { border-radius: 3px !important; box-shadow: none !important; }
-  html.st-research .capchips button[aria-selected="true"] { background: var(--ink) !important; color: var(--bg) !important; }
-  html.st-research .chooser { border-collapse: collapse; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); box-shadow: none !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
-  html.st-research .chooser thead th { border-bottom: 1px solid var(--ink); font: 600 12.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; }
-  html.st-research .chooser td, html.st-research .chooser th { border-left: 0 !important; border-right: 0 !important; }
-  html.st-research .chooser tr.star td { background: none; }
-  html.st-research .figcap { font-family: var(--serif); font-size: 15px; }
-  html.st-research .why i { display: none; }
-
-  /* ---- model table: even columns, padded, left-aligned */
-  .chooser { table-layout: fixed; width: 100%; margin-top: var(--s4); border-collapse: collapse; }
-  .chooser th:nth-child(1), .chooser td:nth-child(1) { width: 36%; }
-  .chooser th, .chooser td { text-align: left !important; vertical-align: middle; padding: 15px 18px !important; border-bottom: 1px solid var(--line); }
-  .chooser thead th { border-bottom: 1px solid var(--ink); padding-top: 10px !important; padding-bottom: 10px !important; }
-  .chooser tbody tr:last-child td { border-bottom: 0; }
-  .chooser td:nth-child(2) a { font-weight: 650; }
-  .chooser td:nth-child(3) { color: var(--muted); }
-  .chooser tr.star td { background: var(--panel); }
-  html.st-clean .chooser { border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
-  html.st-research .chooser th, html.st-research .chooser td { padding-left: 4px !important; padding-right: 12px !important; }
-  @media (max-width: 600px) { .chooser th, .chooser td { padding: 12px 10px !important; font-size: 14px; } .chooser th:nth-child(1), .chooser td:nth-child(1) { width: 40%; } }
-  .also { margin-top: var(--s2); padding-left: 18px; }
-
-  /* ---- hero demo as an app window */
-  .demo { max-width: 980px; background: var(--card); border: 1px solid var(--ink); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 50px rgba(16,24,40,.12), 3px 3px 0 var(--shadow); }
-  .demo-bar { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
-  .demo-bar .dots i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #ff5f57; }
-  .demo-bar .dots i:nth-child(2) { background: #febc2e; } .demo-bar .dots i:nth-child(3) { background: #28c840; }
-  .demo-bar .title { font: 600 13px var(--mono); color: var(--muted); margin-right: auto; }
-  .demo-bar .capchips { margin: 0; gap: 6px; }
-  .demo-bar .capchips button { padding: 5px 14px; font-size: 14px; box-shadow: none; }
-  .demo .demo-body { border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 150px; padding: 18px; align-items: center; }
-  .demo .demo-body pre { font-size: 14.5px; }
-  html.st-clean .demo { border-color: var(--line); box-shadow: 0 18px 50px rgba(16,24,40,.12); }
-  html.st-research .demo { border-radius: 6px; box-shadow: 0 12px 36px rgba(16,24,40,.10); border-color: var(--line); }
-  .team { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px 22px; margin: 20px auto 0; font-size: 14px; color: var(--muted); }
-  .team img { display: block; width: auto; }
-  @media (prefers-color-scheme: dark) { .team img { background: #fff; padding: 4px 8px; border-radius: 6px; box-sizing: content-box; } }
-  /* ---- comparison table */
-  .vs { table-layout: fixed; width: 100%; margin-top: var(--s4); border-collapse: collapse; }
-  .vs th, .vs td { text-align: left !important; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15.5px; }
-  .vs thead th { font: 700 15px var(--round); color: var(--ink); text-transform: none; letter-spacing: 0; border-bottom: 1px solid var(--ink); }
-  .vs thead th:nth-child(2) { color: var(--accent-ink); }
-  .vs tbody th { width: 30%; font: 600 14.5px var(--round); color: var(--ink); text-transform: none; letter-spacing: 0; }
-  .vs td.us { font-weight: 600; background: color-mix(in srgb, var(--panel) 70%, transparent); }
-  .vs td:not(.us) { color: var(--muted); }
-  .vs tbody tr:last-child th, .vs tbody tr:last-child td { border-bottom: 0; }
-  @media (max-width: 600px) { .vs th, .vs td { padding: 11px 8px; font-size: 14px; } .vs tbody th { width: 34%; } }
-
-  /* ================= SHARP style: one system ================= */
-  html.st-sharp { --bg: #fffdfa; --card: #ffffff; --panel: #f6f7f9; --line: #e5e7eb; --ink: #0b0c0f; --muted: #5b616e; --faint: #8a909c;
-                  --acc: #ffd23f; --blue: #f6f7f9; --mint: #f6f7f9; --pink: #f6f7f9; --yellow: #ffd23f; --accent: #0b0c0f; --accent-ink: #0b0c0f; --shadow: transparent;
-                  --round: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; --sans: var(--round); }
-  @media (prefers-color-scheme: dark) { html.st-sharp { --bg: #0b0c0f; --card: #111318; --panel: #15181e; --line: #262a33; --ink: #f2f3f5; --muted: #a0a6b2; --faint: #7d8492; --accent: #f2f3f5; --accent-ink: #f2f3f5; } }
-  html.st-sharp body { font-size: 16.5px; line-height: 1.6; }
-  /* type scale */
-  html.st-sharp .hero .headline { font: 650 clamp(38px, 5.2vw, 60px)/1.06 var(--round) !important; letter-spacing: -.03em !important; }
-  html.st-sharp h2 { font: 650 clamp(28px, 3.6vw, 40px)/1.1 var(--round) !important; letter-spacing: -.025em !important; }
-  html.st-sharp .cap h3 { font: 600 18px/1.3 var(--round) !important; }
-  html.st-sharp .hero .hsub { font-size: 18px; color: var(--muted); }
-  /* kicker: plain label */
-  html.st-sharp .kicker { background: none !important; border: 0 !important; padding: 0 !important; font: 500 12.5px var(--mono) !important; letter-spacing: .08em; color: var(--muted) !important; text-transform: uppercase; }
-  /* one line weight, one radius, no offset shadows */
-  html.st-sharp .cap, html.st-sharp .why div, html.st-sharp .model, html.st-sharp .contact { border: 1px solid var(--line) !important; border-radius: 8px !important; box-shadow: none !important; background: var(--card); }
-  html.st-sharp .cap:hover, html.st-sharp .why div:hover { transform: none !important; box-shadow: none !important; border-color: var(--ink) !important; }
-  html.st-sharp .cap .k { border: 1px solid var(--line) !important; background: var(--panel) !important; border-radius: 6px !important; }
-  html.st-sharp .io > div { border-color: var(--line) !important; border-radius: 6px; }
-  html.st-sharp .io .out, html.st-sharp .demo-out { background: var(--panel) !important; box-shadow: inset 3px 0 0 var(--acc); }
-  html.st-sharp .io .in, html.st-sharp .demo-in { background: var(--panel) !important; }
-  html.st-sharp .why i { display: none; }
-  /* buttons: one accent */
-  html.st-sharp .btn { background: var(--acc) !important; color: #0b0c0f !important; border: 1px solid var(--acc) !important; border-radius: 8px !important; box-shadow: none !important; }
-  html.st-sharp .btn.line { background: transparent !important; color: var(--ink) !important; border-color: var(--line) !important; }
-  html.st-sharp .tlink { color: var(--ink); }
-  html.st-sharp .menu .navcta { background: var(--acc) !important; color: #0b0c0f !important; border: 0 !important; box-shadow: none !important; border-radius: 8px !important; }
-  html.st-sharp .install { border: 1px solid var(--line) !important; border-radius: 8px !important; box-shadow: none !important; background: var(--panel) !important; }
-  html.st-sharp header.nav { border-bottom: 1px solid var(--line) !important; background: color-mix(in srgb, var(--bg) 88%, transparent); }
-  html.st-sharp header.nav::after { display: none !important; }
-  html.st-sharp .brand .logo-mark circle[fill="#e8590c"] { fill: var(--acc); }
-  /* demo window */
-  html.st-sharp .demo { border: 1px solid var(--line) !important; border-radius: 10px !important; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 20px 50px rgba(15,18,25,.10) !important; }
-  html.st-sharp .demo-bar { background: var(--panel); border-bottom: 1px solid var(--line); }
-  html.st-sharp .capchips button { border: 1px solid var(--line) !important; border-radius: 6px !important; box-shadow: none !important; background: var(--card) !important; color: var(--muted) !important; transform: none !important; }
-  html.st-sharp .capchips button[aria-selected="true"] { background: var(--ink) !important; color: var(--bg) !important; border-color: var(--ink) !important; }
-  /* dark code blocks */
-  html.st-sharp .code { border: 1px solid #1d2028 !important; border-radius: 10px !important; box-shadow: none !important; background: #0b0c0f !important; }
-  html.st-sharp .code .tabs { background: #111318 !important; border-bottom: 1px solid #1d2028 !important; }
-  html.st-sharp .code .tabs label { color: #8a909c !important; border-radius: 6px !important; }
-  html.st-sharp .code input:checked + * , html.st-sharp #t1:checked ~ .tabs label[for=t1], html.st-sharp #t2:checked ~ .tabs label[for=t2], html.st-sharp #t3:checked ~ .tabs label[for=t3],
-  html.st-sharp #t4:checked ~ .tabs label[for=t4], html.st-sharp #t5:checked ~ .tabs label[for=t5] { color: #0b0c0f !important; background: var(--acc) !important; border-color: var(--acc) !important; }
-  html.st-sharp .panes pre { background: #0b0c0f !important; color: #e6e8ec !important; }
-  html.st-sharp .panes pre .c { color: #7d8492 !important; } html.st-sharp .panes pre .s { color: #ffd23f !important; }
-  html.st-sharp .copybtn { background: #1a1d24 !important; color: #e6e8ec !important; border-color: #2b2f39 !important; }
-  /* tables: hairlines */
-  html.st-sharp .chooser thead th, html.st-sharp .vs thead th { border-bottom: 1px solid var(--ink) !important; }
-  html.st-sharp .chooser tr.star td { background: var(--panel); }
-  html.st-sharp .chooser tr.star .tag, html.st-sharp .tag { background: var(--acc) !important; border-color: var(--acc) !important; color: #0b0c0f !important; }
-  html.st-sharp .vs td.us { background: var(--panel); }
-  html.st-sharp .vs thead th:nth-child(2) { color: var(--ink); }
-  /* alignment: centred hero, everything else left */
-  html.st-sharp .contact { text-align: left !important; padding: 40px !important; }
-  html.st-sharp .contact .ctas { justify-content: flex-start !important; }
-  html.st-sharp .contact .doodle { display: none; }
-  html.st-sharp .scribble { color: var(--faint) !important; }
-  html.st-sharp sup a { color: var(--muted); }
-  html.st-sharp .notes ol { border-top-color: var(--line); }
-
-  /* ---- single-accent palettes (F2-F4): button text colour + accent edge on output panels */
-  .btn, .menu .navcta { color: var(--btn-ink, var(--ink)) !important; }
-  .capchips button[aria-selected="true"] { color: var(--btn-ink, var(--ink)) !important; }
-  .tag { color: var(--btn-ink, var(--ink)); }
-  .io .out, .demo-out { box-shadow: inset 3px 0 0 var(--edge, transparent); }
-  #t1:checked ~ .tabs label[for=t1], #t2:checked ~ .tabs label[for=t2], #t3:checked ~ .tabs label[for=t3], #t4:checked ~ .tabs label[for=t4], #t5:checked ~ .tabs label[for=t5] { color: var(--btn-ink, var(--ink)); }
-  .hstrip b, .why span b { color: var(--accent-ink); }
-.btn:not(.line),.menu .navcta{color:#ffffff !important}.btn.line{color:var(--ink) !important}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"Manrope";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--round:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
-body{font-family:var(--sans)}
-  .demo-in pre, .demo-out pre { overflow-anchor: none; } .demo { overflow-anchor: none; }
-  .usehead { font: 700 18px var(--round); margin: var(--s4) 0 0; color: var(--ink); }
-
-  /* ---- figures in "Why" */
-  .figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3); }
-  .figs:has(> .fig:only-child) { grid-template-columns: minmax(0, 640px); }
-  @media (max-width: 800px) { .figs { grid-template-columns: 1fr; } }
-  .fig { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 14px; }
-  .fig figcaption b { display: block; font: 700 17px var(--round); color: var(--ink); }
-  .fig figcaption span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-  .dotplot, .barchart { display: block; width: 100%; height: auto; margin-top: 10px; }
-  .dotplot .gr, .barchart .gr { stroke: var(--line); stroke-width: 1; }
-  .dotplot .tk, .barchart .tk { font: 12px var(--mono); fill: var(--muted); }
-  .dotplot .nm, .barchart .nm { font: 600 14px var(--round); fill: var(--ink); }
-  .dotplot .val, .barchart .val { font: 700 14px var(--round); fill: var(--ink); }
-  .dotplot .stem { stroke: var(--line); stroke-width: 2; }
-  .dotplot .us .dot, .barchart .us .bar { fill: var(--yellow); }
-  .dotplot .ref .dot, .barchart .ref .bar { fill: #8f8a82; }
-  .dotplot .row:hover .dot { stroke: var(--ink); stroke-width: 2; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* ---- race animation (speed) */
-  .race { margin-top: 14px; display: grid; gap: 12px; }
-  .lane { display: grid; grid-template-columns: 128px minmax(0, 1fr) 64px; align-items: center; gap: 10px; }
-  .ln-name { font: 600 14px var(--round); color: var(--ink); text-align: right; }
-  .track { position: relative; height: 22px; border-radius: 6px; background: var(--panel); overflow: hidden; }
-  .fill { position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: 6px; background: #8f8a82; }
-  .lane.us .fill { background: var(--yellow); }
-  .ln-time { font: 700 14px var(--round); color: var(--ink); font-variant-numeric: tabular-nums; }
-  .lane.us.done .ln-time::after { content: " ✓"; color: var(--yellow); }
-  .race-again { justify-self: start; margin-left: 138px; font: 600 13px var(--round); color: var(--accent-ink); background: none; border: 0; padding: 2px 0; cursor: pointer; }
-  @media (max-width: 520px) { .lane { grid-template-columns: 96px minmax(0, 1fr) 58px; } .ln-name { font-size: 12.5px; } .race-again { margin-left: 106px; } }
-  /* ---- accuracy dots slide in */
-  html.js .dotplot .dot, html.js .dotplot .val { transition: transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .4s; }
-  html.js .dotplot:not(.go) .dot { transform: translateX(var(--from, 0px)); }
-  html.js .dotplot:not(.go) .val { opacity: 0; }
-  html.js .dotplot:not(.go) .stem { stroke-dasharray: 0 400; }
-  html.js .dotplot .stem { transition: stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1); stroke-dasharray: 400 0; }
-  @media (prefers-reduced-motion: reduce) { html.js .dotplot .dot, html.js .dotplot .val, html.js .dotplot .stem { transition: none; } }
-
-  /* ---- race track */
-  .track2 { margin-top: 16px; display: grid; gap: 14px; }
-  .lane2 { display: grid; grid-template-columns: 118px minmax(0, 1fr) 58px; align-items: center; gap: 10px; }
-  .l2-name { font: 600 13.5px var(--round); text-align: right; color: var(--ink); }
-  .l2-run { position: relative; height: 30px; border-bottom: 1px solid var(--line); }
-  .runner { position: absolute; top: 2px; left: calc(var(--p, 1) * (100% - 26px)); width: 26px; height: 26px; border-radius: 50%; background: #8f8a82; color: #fff;
-            display: grid; place-items: center; font: 800 10.5px var(--round); box-shadow: 0 2px 6px rgba(0,0,0,.12); z-index: 2; }
-  .lane2.us .runner { background: var(--yellow); width: 28px; height: 28px; top: 1px; }
-  .runner svg { width: 18px; height: 18px; }
-  .trail { position: absolute; left: 0; top: 13px; height: 4px; width: calc(var(--p, 1) * (100% - 26px) + 6px); border-radius: 4px; background: color-mix(in srgb, #8f8a82 35%, transparent); }
-  .lane2.us .trail { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--yellow) 75%, transparent)); height: 6px; top: 12px; }
-  .flag { position: absolute; right: -4px; top: -2px; width: 6px; height: 32px; background: repeating-linear-gradient(0deg, var(--ink) 0 4px, var(--card) 4px 8px); border-radius: 1px; opacity: .55; }
-  .l2-time { font: 700 14px var(--round); font-variant-numeric: tabular-nums; color: var(--muted); }
-  .lane2.done .l2-time { color: var(--ink); }
-  .lane2.us.done .l2-time::after { content: " ✓"; color: var(--yellow); }
-  .lane2.us.burst .runner { animation: burst .6s ease-out; }
-  @keyframes burst { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--yellow) 60%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
-  @media (max-width: 520px) { .lane2 { grid-template-columns: 88px minmax(0, 1fr) 52px; } .l2-name { font-size: 12px; } }
-  /* ---- leaderboard climb */
-  .board { list-style: none; margin: 16px 0 6px; padding: 0; position: relative; height: 156px; }
-  .board li { position: absolute; left: 0; right: 0; height: 46px; display: grid; grid-template-columns: 34px minmax(0, 1fr) 70px; align-items: center; gap: 10px;
-              padding: 0 14px; border-radius: 10px; background: var(--panel); transform: translateY(calc(var(--r, 0) * 52px)); transition: transform .55s cubic-bezier(.2,.8,.2,1), background .3s; }
-  .board li.us { background: color-mix(in srgb, var(--yellow) 12%, var(--card)); }
-  .board li.top { box-shadow: inset 3px 0 0 var(--yellow); }
-  .board .rk { font: 800 15px var(--round); color: var(--muted); }
-  .board .bn { font: 700 15px var(--round); color: var(--ink); } .board .bn small { font-weight: 500; color: var(--muted); font-size: 12px; }
-  .board .bs { font: 800 17px var(--round); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
-  @media (prefers-reduced-motion: reduce) { .board li { transition: none; } }
-
-  .runner.logo { background: #fff; border: 1px solid var(--line); }
-  .runner.logo img { width: 17px; height: 17px; display: block; }
-  .board .bn { display: flex; align-items: center; gap: 9px; }
-  .board .blogo { width: 22px; height: 22px; border-radius: 5px; flex: none; }
-  .board .bmark { width: 22px; height: 22px; color: var(--ink); flex: none; }
-
-  /* ---- live demo v2: smooth + impactful */
-  .demo .demo-in, .demo .demo-out { transition: opacity .22s ease; }
-  .demo.fading .demo-in, .demo.fading .demo-out { opacity: .15; }
-  .demo .lbl { display: flex; align-items: center; gap: 8px; }
-  .demo .lat { font: 700 11.5px var(--round); letter-spacing: 0; text-transform: none; padding: 2px 8px; border-radius: 999px; background: var(--yellow); color: #fff;
-               opacity: 0; transform: scale(.7); transition: opacity .25s, transform .35s cubic-bezier(.3,1.6,.5,1); }
-  .demo .lat.on { opacity: 1; transform: scale(1); }
-  .demo .demo-arrow { transition: transform .3s, color .3s; }
-  .demo.thinking .demo-arrow { animation: arrowpulse .5s ease-in-out infinite alternate; }
-  @keyframes arrowpulse { from { transform: translateX(-3px); opacity: .5; } to { transform: translateX(4px); opacity: 1; } }
-  .demo.thinking .demo-out { background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--yellow) 18%, transparent) 50%, transparent 70%);
-                             background-size: 220% 100%; animation: shimmer .9s linear infinite; }
-  @keyframes shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
-  #demo-out { font: 14.5px/1.6 var(--mono); white-space: normal; }
-  .drow { display: grid; grid-template-columns: 70px 72px minmax(0, 1fr) 44px; align-items: center; gap: 10px; margin: 6px 0; transition: opacity .35s ease, transform .35s ease; }
-  .drow .dk { color: var(--muted); } .drow .dv { font-weight: 700; color: var(--ink); }
-  .drow .dbar { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; }
-  .drow .dbar i { display: block; height: 100%; border-radius: 99px; background: var(--yellow); transition: width .8s cubic-bezier(.2,.8,.2,1); transition-delay: inherit; }
-  .drow .dp { font-weight: 800; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
-  .jl { white-space: pre-wrap; transition: opacity .35s ease, transform .35s ease; } .jl .jk { color: var(--muted); } .jl .jv { color: var(--accent-ink); }
-  .drow.pre, .jl.pre { opacity: 0; transform: translateY(6px); }
-  .capchips button { position: relative; overflow: hidden; }
-  .capchips button.prog::after { content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: currentColor; opacity: .55;
-                                 transform-origin: left; animation: tabprog var(--dur, 3600ms) linear forwards; }
-  .demo.paused .capchips button.prog::after { animation-play-state: paused; }
-  @keyframes tabprog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @media (max-width: 520px) { .drow { grid-template-columns: 58px 62px minmax(0, 1fr) 40px; gap: 7px; } }
-  @media (prefers-reduced-motion: reduce) { .demo .demo-in, .demo .demo-out, .drow, .jl, .drow .dbar i, .demo .lat { transition: none; } .demo.thinking .demo-out, .demo.thinking .demo-arrow, .capchips button.prog::after { animation: none; } }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Decido","alternateName":"getdecido.ai","url":"https://getdecido.ai/"},{"@type":"Organization","name":"Decido","url":"https://getdecido.ai/","logo":"https://getdecido.ai/icon-512.png"}]}</script>
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0"><filter id="hand" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2400" height="1600"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></svg>
+<svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="i-decide" viewBox="0 0 24 24"><path d="M6 4h12v5H6zM12 9v4M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z"/></symbol>
+  <symbol id="i-extract" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M8 10h8m-8 4h5"/></symbol>
+  <symbol id="i-summarize" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h10M5 20h6"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4zM8 9h8m-8 4h5"/></symbol>
+  <symbol id="i-invoice" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h5"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9-1h7"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0Zm-5 0a4 4 0 1 1-8 0 4 4 0 1 1 8 0Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 
-<header class="nav"><div class="wrap">
+  <symbol id="i-logo" viewBox="0 0 40 40"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+<header class="site-head"><div class="site-bar">
   <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
-  <nav class="menu" aria-label="Main"><a href="/#what">What it does</a><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/playground">Playground</a><a href="/research">Research</a><a href="/about">About</a><a class="navcta" href="/quickstart">Get started</a></nav>
+  <button type="button" class="menu-toggle" hidden aria-label="Navigation menu" aria-expanded="false" aria-controls="main-links"></button>
+  <nav class="site-links" id="main-links" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="/research">Research</a><a href="/about">About</a></nav>
+  <a class="start-link" href="https://getdecido.ai/playground">Playground</a>
 </div></header>
 
 <main class="wrap">
-
-<div class="hero">
-  
-  <h1 class="headline">Decide. Extract. Summarize.</h1>
-  <p class="hsub">Small, fast, low-cost AI models for any text. Run them anywhere, even on a laptop.</p>
-  <div class="demo" id="demo" aria-label="Live example">
-    <div class="demo-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">decido · live</span><div class="capchips" role="tablist"><button type="button" role="tab" aria-selected="true" data-i="0">Decide</button><button type="button" role="tab" aria-selected="false" data-i="1">Extract</button><button type="button" role="tab" aria-selected="false" data-i="2">Summarize</button></div></div>
-    <div class="demo-body">
-      <div class="demo-in"><span class="lbl">your text</span><pre id="demo-in">I was charged twice. Please refund one.</pre><div class="demo-ask" id="demo-ask">refund? · which team?</div></div>
-      <div class="demo-arrow" aria-hidden="true">→</div>
-      <div class="demo-out"><span class="lbl">Decido</span><div id="demo-out"><div class="drow"><span class="dk">refund</span><span class="dv">yes</span><span class="dbar"><i style="width:98%"></i></span><span class="dp">98%</span></div><div class="drow"><span class="dk">team</span><span class="dv">billing</span><span class="dbar"><i style="width:89%"></i></span><span class="dp">89%</span></div></div></div>
+  <section class="hero" aria-labelledby="headline">
+    <div class="pitch">
+      <h1 id="headline">Decide. <br>Extract.<br><span>Summarize.</span></h1>
+      <p>Turn messy text into decisions, JSON, and notes with small AI models that run on your laptop.</p>
+      <div class="actions">
+        <a class="primary-link" href="https://getdecido.ai/playground">Try the playground <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="secondary-link" href="/quickstart"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Run locally</a>
+      </div>
+      <div class="install"><code>pip install decido-ai</code></div>
     </div>
+    <div id="demo" aria-label="Examples" role="region">
+      <div class="switch" role="tablist" aria-label="Example task" hidden>
+        <button id="task-decide" role="tab" aria-selected="true" aria-controls="cap-decide"><svg class="icon" aria-hidden="true"><use href="#i-decide"/></svg>Decide</button>
+        <button id="task-extract" role="tab" aria-selected="false" aria-controls="cap-extract" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-extract"/></svg>Extract</button>
+        <button id="task-summarize" role="tab" aria-selected="false" aria-controls="cap-summarize" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg>Summarize</button>
+      </div>
+      <div class="examples">
+        <div id="cap-decide" role="tabpanel" aria-labelledby="task-decide" tabindex="0">
+          <div class="source">
+            <div class="example-heading">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Support ticket</span>
+              <a href="#what" class="view-code" aria-label="View ticket routing code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+            </div>
+            <p>“I was charged twice for order 4821. Please <mark>refund one of the charges.</mark>”</p>
+          </div>
+          <div class="flow" aria-hidden="true">
+            <svg viewBox="0 0 400 100" preserveAspectRatio="none" fill="none">
+              <path d="M200 0V32 Q200 50 182 50H113Q95 50 95 68V100M200 0V32 Q200 50 218 50H287Q305 50 305 68V100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          </div>
+          <div class="results">
+            <div><span class="field">Refund request</span><strong>Yes</strong><span class="meter"><i style="width:98%"></i></span><span class="percent">98%</span></div>
+            <div><span class="field">Route to</span><strong>Billing</strong><span class="meter"><i style="width:94%"></i></span><span class="percent">94%</span></div>
+          </div>
+        </div>
+        <div id="cap-extract" role="tabpanel" aria-labelledby="task-extract" tabindex="0" hidden>
+          <div class="source">
+            <div class="example-heading">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-invoice"/></svg>Invoice</span>
+              <a href="#what" class="view-code" aria-label="View extraction code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+            </div>
+            <p>“Invoice 4471 from <mark>Acme Tools</mark>. Total due <mark>$61.00</mark>.”</p>
+          </div>
+          <div class="flow" aria-hidden="true">
+            <svg viewBox="0 0 400 100" preserveAspectRatio="none" fill="none">
+              <path d="M200 0V32 Q200 50 182 50H113Q95 50 95 68V100M200 0V32 Q200 50 218 50H287Q305 50 305 68V100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          </div>
+          <div class="results">
+            <div><span class="field">Vendor</span><strong>Acme Tools</strong></div>
+            <div><span class="field">Total</span><strong>$61.00</strong></div>
+          </div>
+        </div>
+        <div id="cap-summarize" role="tabpanel" aria-labelledby="task-summarize" tabindex="0" hidden>
+          <div class="source">
+            <div class="example-heading">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Call transcript</span>
+              <a href="#what" class="view-code" aria-label="View summarization code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+            </div>
+            <p>“We’ll move <mark>40 seats</mark> to the annual plan if the quote arrives <mark>by Friday.</mark>”</p>
+          </div>
+          <div class="flow" aria-hidden="true">
+            <svg viewBox="0 0 400 100" preserveAspectRatio="none" fill="none">
+              <path d="M200 0V32 Q200 50 182 50H113Q95 50 95 68V100M200 0V32 Q200 50 218 50H287Q305 50 305 68V100" vector-effect="non-scaling-stroke"/>
+            </svg>
+            <span><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          </div>
+          <div class="results">
+            <div><span class="field">Summary</span><strong>40 seats on an annual plan</strong></div>
+            <div><span class="field">Next step</span><strong>Send a quote by Friday</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="metrics" aria-label="Local performance">
+    <a href="#fig-speed"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><b>69 ms</b><span>Per short decision<br>Decido-1-Fast on Mac</span></a>
+    <a href="#fig-acc"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><b>85.4%</b><span>Mean accuracy<br>Decido-1 · 6 benchmarks</span></a>
+    <a href="/privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><b>0 bytes</b><span>Sent to the cloud<br>during local inference</span></a>
   </div>
-  <div class="ctas">
-    <a class="btn" href="/quickstart">Get started →</a>
-    <code class="install" title="Select to copy">pip install decido-ai</code>
-    <a class="tlink" href="https://getdecido.ai/playground">or try it in the browser</a>
-  </div>
-  <div class="hstrip"><span><b class="count" data-to="85.4" data-dec="1">85.4</b> vs 83.9 for Jev 1.13, the leading decision API</span><span><b class="count" data-to="69" data-suf=" ms">69 ms</b> per decision on a Mac</span><span><b class="count" data-to="0" data-suf=" bytes">0 bytes</b> leave your machine</span></div>
   <p class="team"><span>Built by engineers from</span><img src="/media/logos/meta.svg" alt="Meta" height="18"><img src="/media/logos/uber.svg" alt="Uber" height="16"><img src="/media/logos/amazon.svg" alt="Amazon" height="20"></p>
-</div>
 
-
-
-<section id="what" class="reveal">
-  <div class="kicker">What it does</div>
-  <h2>Three jobs. One call.</h2>
-  <div class="caps">
-    <div class="cap" id="cap-decide">
-      <div class="k">Decide</div><h3>Answers, with a probability</h3>
-      <div class="io"><div class="in"><span>in</span>"Hi, I was charged twice for my March invoice. Can you refund the duplicate?"
-<em>refund? · which team? · how urgent?</em></div>
-      <div class="out"><span>out</span>refund: <b>yes 98%</b>
-team: <b>billing 95%</b>
-urgency: <b>medium 61%</b></div></div>
+  <section id="what">
+    <div class="guide">
+      <div class="kicker">What it does</div>
+      <h2>From text to <br>structured data</h2>
+      <div class="choices" role="group" aria-label="Choose a code example" hidden>
+        <button type="button" aria-controls="sample-code" data-example="decide" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-decide"/></svg><span><b>Route a ticket</b><small>Get a probability for every answer.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <button type="button" aria-controls="sample-code" data-example="extract" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-extract"/></svg><span><b>Read an invoice</b><small>Fill your JSON schema from a document.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <button type="button" aria-controls="sample-code" data-example="summarize" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg><span><b>Summarize a call</b><small>Pull out decisions and next steps.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="cap" id="cap-extract">
-      <div class="k">Extract</div><h3>Your JSON, filled in</h3>
-      <div class="io"><div class="in"><span>in</span>"Invoice #4471 from Acme Tools Ltd. Bill to: Emily Carter. 2x drill bits $18.50, 1x hammer $24.00. Total due: $61.00."
-<em>{customer, invoice_number, total, items[]}</em></div>
-      <div class="out"><span>out</span>{"customer": "Emily Carter",
- "invoice_number": "4471",
- "total": 61.0,
- "items": [{"name": "drill bits", "qty": 2, …}, …]}</div></div>
-    </div>
-    <div class="cap" id="cap-summarize">
-      <div class="k">Summarize</div><h3>Summaries and notes, written</h3>
-      <div class="io"><div class="in"><span>in</span>a 45-minute call transcript
-<em>{summary, decisions, next_steps[]}</em></div>
-      <div class="out"><span>out</span>{"summary": "The customer wants to move 40 seats to the annual plan before renewal …",
- "next_steps": ["Send revised quote by Friday", …]}</div></div>
-    </div>
-  </div>
-  <p class="usehead">Use it your way</p>
-  <div class="code">
-    <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3">
-    <div class="tabs"><label for="t1">Python · on your machine</label><label for="t2">Hosted API · no install</label><label for="t3">Your own server</label></div>
-    <div class="panes">
-<pre class="p1"><span class="c"># Runs locally: free, private, no API key.   pip install decido-ai</span>
-from decido import Decido
+    <div class="snippet">
+      <div class="code" id="sample-code" role="group" aria-label="Deployment examples">
+        <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3">
+        <div class="tabs"><label for="t1">Python</label><label for="t2">Hosted API</label><label for="t3">Self-hosted</label></div>
+        <div class="panes">
+<pre tabindex="0" class="p1" data-python="decide"><span class="kw">from</span> decido <span class="kw">import</span> Decido
 
-<span class="c"># Decide: answers with a probability</span>
-decide = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>)
-decide.decide(<span class="s">"I was charged twice. Please refund one."</span>, {<span class="s">"refund"</span>: <span class="s">"Is this a refund request?"</span>})
-<span class="c"># {'refund': {'yes': 0.98, 'no': 0.02}}</span>
+model = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>)
+answers = model.decide(
+    <span class="s">"Customer: I was charged twice for order 4821. "</span>
+    <span class="s">"Please refund one of the charges."</span>,
+    {
+        <span class="s">"refund"</span>: <span class="s">"Is this a refund request?"</span>,
+        <span class="s">"team"</span>: {
+            <span class="s">"q"</span>: <span class="s">"Which team should handle it?"</span>,
+            <span class="s">"options"</span>: [<span class="s">"billing"</span>, <span class="s">"shipping"</span>, <span class="s">"tech"</span>],
+        },
+    },
+)
+print(answers)</pre>
+<pre tabindex="0" class="p1" data-python="extract" hidden><span class="kw">from</span> decido <span class="kw">import</span> Decido
 
-<span class="c"># Extract: your JSON, filled in</span>
-text = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
-text.extract(<span class="s">"Invoice 4471 from Acme Tools. Total due $61.00."</span>, {<span class="s">"vendor"</span>: <span class="s">"string"</span>, <span class="s">"total"</span>: <span class="s">"number"</span>})[<span class="s">"result"</span>]
-<span class="c"># {'vendor': 'Acme Tools', 'total': 61.0}</span>
+model = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
+invoice = (
+    <span class="s">"Invoice 4471 from Acme Tools. "</span>
+    <span class="s">"Total due $61.00."</span>
+)
 
-<span class="c"># Summarize: written fields</span>
-notes = Decido(<span class="s">"decido-ai/decido-notes"</span>)
-notes.extract(call_transcript, {<span class="s">"summary"</span>: <span class="s">"One-sentence summary"</span>, <span class="s">"next_step"</span>: <span class="s">"Next step"</span>})[<span class="s">"result"</span>]</pre>
-<pre class="p2"><span class="c"># Nothing to install. Get a free key at getdecido.ai/api (decisions; 25 requests a day).</span>
+data = model.extract(invoice, {
+    <span class="s">"vendor"</span>: <span class="s">"string"</span>,
+    <span class="s">"total"</span>: <span class="s">"number"</span>,
+})
+
+print(data[<span class="s">"result"</span>])</pre>
+<pre tabindex="0" class="p1" data-python="summarize" hidden><span class="kw">from</span> decido <span class="kw">import</span> Decido
+
+model = Decido(<span class="s">"decido-ai/decido-notes"</span>)
+call = (
+    <span class="s">"We'll move all 40 seats to the annual plan "</span>
+    <span class="s">"if the quote arrives by Friday."</span>
+)
+
+notes = model.extract(call, {
+    <span class="s">"summary"</span>: <span class="s">"One sentence about the request"</span>,
+    <span class="s">"next_step"</span>: <span class="s">"What to do next and by when"</span>,
+})
+
+print(notes[<span class="s">"result"</span>])</pre>
+<pre tabindex="0" class="p2"><span class="c"># Set DECIDO_API_KEY from getdecido.ai/api</span>
 curl -s https://getdecido.ai/v1/systemone \
-  -H <span class="s">"Authorization: Bearer $DECIDO_API_KEY"</span> -H <span class="s">"Content-Type: application/json"</span> \
-  -d <span class="s">'{"state": "I was charged twice. Please refund one.",
-       "questions": {"refund": {"type": "noul", "instructions": "Is this a refund request?"}}}'</span>
-<span class="c"># {"model": "decido-1-fast", "answers": {"refund": {"type": "noul", "noul": 0.98}}}</span>
-
-<span class="c"># or from Python:</span>
-from decido import Decido
-Decido(<span class="s">"hosted:decido-1-fast"</span>, api_key=<span class="s">"dk_..."</span>).decide(<span class="s">"I was charged twice. Please refund one."</span>, <span class="s">"Is this a refund request?"</span>)</pre>
-<pre class="p3"><span class="c"># An HTTP endpoint on your own machines. Same requests as the hosted API (and Jev 1.13).</span>
+  -H <span class="s">"Authorization: Bearer $DECIDO_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+    "state": "I was charged twice. Please refund one.",
+    "questions": {
+      "refund": {
+        "type": "noul",
+        "instructions": "Is this a refund request?"
+      }
+    }
+  }'</span></pre>
+<pre tabindex="0" class="p3"><span class="c"># Start a local decision server</span>
 pip install decido-ai
 decido serve decido-ai/decido-1-fast-1.7b --port 8080
-<span class="c"># first run downloads the model once (about 1.8 GB), then runs offline on your Mac GPU, CPU or NVIDIA GPU
-# serving http://127.0.0.1:8080   POST /v1/systemone · GET /v1/models · GET /health</span>
 
-curl -s localhost:8080/v1/systemone -H <span class="s">"Content-Type: application/json"</span> \
-  -d <span class="s">'{"state": "I was charged twice. Please refund one.",
-       "questions": {"refund": {"type": "noul", "instructions": "Is this a refund request?"}}}'</span>
-<span class="c"># {"answers": {"refund": {"type": "noul", "noul": 0.98}}, ...}</span>
-
-<span class="c"># Options
-#   --host 0.0.0.0              serve other machines (default: this machine only)
-#   DECIDO_SERVER_KEY=secret    require "Authorization: Bearer secret"
-#   --workers 2                 more requests in parallel
-#   Serves decisions. Extract and summarize run from Python (first tab).</span></pre>
+<span class="c"># The first run downloads the model (about 1.8 GB).
+# Send the same JSON as the hosted API to
+# http://127.0.0.1:8080/v1/systemone</span></pre>
+        </div>
+      </div>
+      <p class="setup"><a href="/quickstart">Read the quickstart →</a><a href="https://getdecido.ai/api#key">Get a free API key →</a></p>
     </div>
-  </div>
-</section>
+  </section>
 
-
-
-<section id="why" class="reveal">
-  <div class="kicker">Why Decido</div>
-  <h2>Private. Fast. Predictable.</h2>
-  <div class="why">
-    <div><i>🔒</i><b>Private</b><span>Runs on your machine. No data leaves.</span></div>
-    <div><i>⚡</i><b>Super fast</b><span><b class="count" data-to="69" data-suf=" ms">69 ms</b> per decision on a Mac.</span></div>
-    <div><i>🎯</i><b>Accurate</b><span>Beats Jev 1.13, the leading decision API: <b class="count" data-to="85.4" data-dec="1">85.4</b> vs 83.9.</span></div>
-    <div><i>✅</i><b>Predictable</b><span>Same input, same output. Every time.</span></div>
-  </div>
-
-  <div class="figs">
-    
-    <figure class="fig" id="fig-speed">
-      <figcaption id="fs-t"><b>14× faster than Claude Opus 5.5</b><span>Time per answer. Decido-1-Fast: one decision on a short message, on a Mac (median of 20).
-      Frontier models: average one-token answer via API, AI Latency report, 1 Dec 2026.</span></figcaption>
-      <div class="track2" id="race" aria-label="Race: Decido answers in 69 ms; Claude Opus 5.5 in 942 ms; GPT-6.2 Sol in 1.2 s; Gemini 4 Argon in 3.6 s"><div class="lane2 us" data-ms="69"><span class="l2-name">Decido</span><span class="l2-run"><span class="trail"></span><span class="runner"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 9L11.5 27M20 9L28.5 27" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="20" cy="9" r="4.4" fill="#fff"/><circle cx="11.5" cy="28" r="4.4" fill="#fff"/><circle cx="28.5" cy="28" r="5" fill="#fff"/></svg></span><span class="flag" aria-hidden="true"></span></span><span class="l2-time">69 ms</span></div><div class="lane2 ref" data-ms="942"><span class="l2-name">Claude Opus 5.5</span><span class="l2-run"><span class="trail"></span><span class="runner logo"><img src="/media/logos/claude.svg" alt="Claude" width="18" height="18"></span><span class="flag" aria-hidden="true"></span></span><span class="l2-time">942 ms</span></div><div class="lane2 ref" data-ms="1200"><span class="l2-name">GPT-6.2 Sol</span><span class="l2-run"><span class="trail"></span><span class="runner logo"><img src="/media/logos/openai.svg" alt="OpenAI" width="18" height="18"></span><span class="flag" aria-hidden="true"></span></span><span class="l2-time">1.2 s</span></div><div class="lane2 ref" data-ms="3600"><span class="l2-name">Gemini 4 Argon</span><span class="l2-run"><span class="trail"></span><span class="runner logo"><img src="/media/logos/gemini.svg" alt="Gemini" width="18" height="18"></span><span class="flag" aria-hidden="true"></span></span><span class="l2-time">3.6 s</span></div></div>
-      <table class="sr-only"><tr><th>Model</th><th>Time per answer</th></tr><tr><td>Decido-1-Fast</td><td>69 ms</td></tr><tr><td>Claude Opus 5.5</td><td>942 ms</td></tr><tr><td>GPT-6.2 Sol</td><td>1.2 s</td></tr><tr><td>Gemini 4 Argon</td><td>3.6 s</td></tr></table>
-    </figure>
-    <figure class="fig" id="fig-acc">
-      <figcaption id="fa-t"><b>More accurate than Jev 1.13</b><span>Six-benchmark mean accuracy (%), Jev 1.13 as published.</span></figcaption>
-      <ol class="board" id="board" aria-label="Leaderboard: Decido-1-Max 89.2, Decido-1 85.4, Jev 1.13 83.9"><li class="ref" data-score="83.9"><span class="rk">1</span><span class="bn"><img class="blogo" src="/media/logos/jev.png" alt="" width="22" height="22">Jev 1.13</span><span class="bs">83.9</span></li><li class="us" data-score="85.4"><span class="rk">2</span><span class="bn"><svg class="bmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><circle cx="20" cy="8" r="4.4" fill="currentColor"/><circle cx="10" cy="29" r="4.4" fill="currentColor"/><circle cx="30" cy="29" r="5.2" fill="#e8590c"/></svg>Decido-1 <small>laptop</small></span><span class="bs">85.4</span></li><li class="us" data-score="89.2"><span class="rk">3</span><span class="bn"><svg class="bmark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><circle cx="20" cy="8" r="4.4" fill="currentColor"/><circle cx="10" cy="29" r="4.4" fill="currentColor"/><circle cx="30" cy="29" r="5.2" fill="#e8590c"/></svg>Decido-1-Max</span><span class="bs">89.2</span></li></ol>
-      <table class="sr-only"><tr><th>Model</th><th>Score</th></tr><tr><td>Jev 1.13</td><td>83.9</td></tr><tr><td>Decido-1</td><td>85.4</td></tr><tr><td>Decido-1-Max</td><td>89.2</td></tr></table>
-    </figure>
-  </div>
-</section>
-
-
-
-<section id="compare" class="reveal">
-  <div class="kicker">Compared</div>
-  <h2>Why not just call a big model API?</h2>
+  <section id="why" aria-labelledby="bench-title">
+    <div class="kicker">Benchmarks</div>
+    <div class="section-title">
+      <h2 id="bench-title">Speed and accuracy</h2>
+      <a href="/research/decido-1#results">Read the report →</a>
+    </div>
+    <div class="figs">
+      <figure id="fig-speed">
+        <figcaption>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Response time</span>
+          <label class="filter" hidden>
+            <select aria-label="Response time workload">
+              <option>Short message</option>
+              <option>5 questions · CPU</option>
+              <option>5 questions · GPU</option>
+            </select>
+          </label>
+        </figcaption>
+        <div class="headline-metric" aria-live="polite" aria-atomic="true">
+          <span class="metric-value">69</span><span class="unit">ms</span>
+          <span class="context">Decido-1-Fast on a Mac</span>
+        </div>
+        <dl class="plot-area" id="short-times">
+          <div class="primary">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1-Fast</dt>
+            <dd><span class="measure" style="--position:1.725%" aria-hidden="true"></span><span>69 ms</span></dd>
+          </div>
+          <div>
+            <dt><img src="/media/logos/claude.svg" alt="" width="18" height="18">Claude Opus 5.5</dt>
+            <dd><span class="measure" style="--position:23.55%" aria-hidden="true"></span><span>942 ms</span></dd>
+          </div>
+          <div>
+            <dt><img src="/media/logos/openai.svg" alt="" width="18" height="18">GPT-6.2 Sol</dt>
+            <dd><span class="measure" style="--position:30%" aria-hidden="true"></span><span>1.2 s</span></dd>
+          </div>
+          <div>
+            <dt><img src="/media/logos/gemini.svg" alt="" width="18" height="18">Gemini 4 Argon</dt>
+            <dd><span class="measure" style="--position:90%" aria-hidden="true"></span><span>3.6 s</span></dd>
+          </div>
+        </dl>
+        <dl class="plot-area" id="local-times" hidden>
+          <div data-scores="410 130">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1-Ultra</dt>
+            <dd><span class="measure" style="--position:8.2%" aria-hidden="true"></span><span>410 ms</span></dd>
+          </div>
+          <div class="primary" data-scores="640 300">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1-Fast</dt>
+            <dd><span class="measure" style="--position:12.8%" aria-hidden="true"></span><span>640 ms</span></dd>
+          </div>
+          <div data-scores="4100 1100">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1</dt>
+            <dd><span class="measure" style="--position:82%" aria-hidden="true"></span><span>4.1 s</span></dd>
+          </div>
+        </dl>
+        <div class="axis" aria-hidden="true"><span>0</span><span>2 s</span><span>4 s</span></div>
+        <p class="method">One local decision, median of 20 runs. API figures are averages for one-token answers from the AI Latency report, 1 Dec 2026.</p>
+        <p class="method" hidden>Median time for five questions on a 1,000-token document. Apple M4 Pro with 10 CPU threads or Metal GPU.</p>
+      </figure>
+      <figure id="fig-acc">
+        <figcaption>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Accuracy</span>
+          <label class="filter" hidden>
+            <select aria-label="Accuracy benchmark">
+              <option>Six-benchmark mean</option>
+              <option>JevBench</option>
+              <option>Kev</option>
+              <option>OpenJev</option>
+              <option>Nimble</option>
+              <option>VitaminC</option>
+              <option>MASSIVE</option>
+            </select>
+          </label>
+        </figcaption>
+        <div class="headline-metric" aria-live="polite" aria-atomic="true">
+          <span class="metric-value">89.2</span><span class="unit">%</span>
+          <span class="context">Decido-1-Max on GPU</span>
+        </div>
+        <dl class="plot-area">
+          <div class="primary" data-scores="89.2 96.1 86.1 84.4 94.0 85.6 89.1">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1-Max</dt>
+            <dd><span class="measure" style="--position:64.0%" aria-hidden="true"></span><span>89.2%</span></dd>
+          </div>
+          <div data-scores="88.7 94.3 85.6 83.6 92.6 87.0 89.1">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1-Think</dt>
+            <dd><span class="measure" style="--position:62.333%" aria-hidden="true"></span><span>88.7%</span></dd>
+          </div>
+          <div data-scores="85.4 87.6 84.4 78.4 87.2 86.1 88.6">
+            <dt><svg aria-hidden="true"><use href="#i-logo"/></svg>Decido-1</dt>
+            <dd><span class="measure" style="--position:51.333%" aria-hidden="true"></span><span>85.4%</span></dd>
+          </div>
+          <div data-scores="83.9 87.2 85.5 73.0 91.8 78.5 87.1">
+            <dt><img src="/media/logos/jev.png" alt="" width="18" height="18">Jev 1.13</dt>
+            <dd><span class="measure" style="--position:46.333%" aria-hidden="true"></span><span>83.9%</span></dd>
+          </div>
+        </dl>
+        <div class="axis" aria-hidden="true"><span>70%</span><span>80%</span><span>90%</span><span>100%</span></div>
+        <p class="method">Max and Think ran on GPUs. Decido-1 used 8-bit weights. Jev 1.13 scores are published results. <a href="/research/decido-1#limitations">See limitations →</a></p>
+      </figure>
+    </div>
+    <details id="compare"><summary>Compare local inference with a cloud API</summary>
   <table class="vs">
-    <thead><tr><th scope="col"></th><th scope="col">Decido</th><th scope="col">Frontier model API</th></tr></thead>
+    <thead><tr><th scope="col"></th><th scope="col">Decido locally</th><th scope="col">Frontier model API</th></tr></thead>
     <tbody>
     <tr><th scope="row">Runs on</th><td class="us">your laptop or server</td><td>the provider's cloud</td></tr>
     <tr><th scope="row">Your data</th><td class="us">never leaves your machine</td><td>sent to the provider</td></tr>
     <tr><th scope="row">Cost</th><td class="us">no per-request fees</td><td>pay per token, every call</td></tr>
-    <tr><th scope="row">Speed</th><td class="us">69 ms per decision on a Mac</td><td>0.9–3.6 s per answer (Claude, GPT, Gemini)</td></tr>
-    <tr><th scope="row">Same input, same output</th><td class="us">yes, every time</td><td>not guaranteed</td></tr>
+    <tr><th scope="row">Speed</th><td class="us">69 ms for a short decision on a Mac with Decido-1-Fast</td><td>0.9–3.6 s per answer (Claude, GPT, Gemini)</td></tr>
+    <tr><th scope="row">Same input, same output</th><td class="us">yes on CPU for Decido-1 and Fast</td><td>not guaranteed</td></tr>
     <tr><th scope="row">Probability on every answer</th><td class="us">yes</td><td>no</td></tr>
     <tr><th scope="row">Accuracy</th><td class="us">ahead of Jev 1.13 on decisions; within a few points of frontier models on extraction</td><td>strongest overall today</td></tr>
     </tbody>
   </table>
-</section>
+    </details>
+  </section>
 
-<section id="models" class="reveal">
-  <div class="kicker">Models</div>
-  <h2>Pick a model.</h2>
-  <table class="chooser">
-    <thead><tr><th scope="col">you want to</th><th scope="col">use</th><th scope="col">runs on</th></tr></thead>
-    <tbody>
-    <tr class="star"><td>decide <span class="tag">start here</span></td><td><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast</a></td><td>any laptop (8 GB RAM)</td></tr>
-    <tr><td>extract</td><td><a href="https://huggingface.co/decido-ai/decido-text-4b">Decido-Text-4B</a></td><td>any laptop (8 GB RAM)</td></tr>
-    <tr><td>summarize</td><td><a href="/quickstart#extract">Decido-Notes</a></td><td>laptop or GPU</td></tr>
-    <tr><td>decide, best accuracy</td><td><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Decido-1</a></td><td>32 GB laptop, or a GPU</td></tr>
-    <tr><td>decide during a live call <span class="tag">73% vs Jev's 51%</span></td><td><a href="https://huggingface.co/decido-ai/decido-conversation-1">Decido-Conversation-1</a></td><td>any CPU, ~6 ms (Jev: 94 ms)</td></tr>
-    </tbody>
-  </table>
-  <p class="also">Also: <a href="https://huggingface.co/decido-ai/decido-vision-v2">images</a> · <a href="https://huggingface.co/decido-ai/decido-web-3">browser agents</a> · <a href="/research">research and benchmarks</a></p>
-  <details class="allmodels"><summary>All decision models, with benchmark scores and speed</summary>
-  <p class="research-note">Scores: mean of the six benchmarks Jev 1.13 is evaluated on.</p>
-  <div class="models">
-    <div class="model zip">
-      <svg class="bolt" viewBox="0 0 40 52" aria-hidden="true"><path d="M23 2 L6 29 L19 29 L14 50 L34 20 L21 20 L27 2 Z"/></svg><span class="scribble zip-note">lightning fast!</span><div class="k">Fastest</div><h3>Decido-1-Ultra</h3><div class="d">Lightning fast and featherweight: 0.6B parameters, about 4 GB of RAM. Five questions in 0.13 s.</div>
-      <dl><dt>Benchmark mean</dt><dd>62.2</dd><dt>5 questions, 1k tokens</dt><dd><span class="nw">0.41 s CPU</span> · <span class="nw">0.13 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~4 GB RAM</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-ultra-0.6b">Hugging Face ↗</a></div>
+  <section id="models" aria-labelledby="models-title">
+    <div class="kicker">Models</div>
+    <div class="section-title">
+      <h2 id="models-title">Choose your model</h2>
+      <a href="/quickstart#models">Model guide →</a>
     </div>
-    <div class="model zip">
-      <svg class="bolt" viewBox="0 0 40 52" aria-hidden="true"><path d="M23 2 L6 29 L19 29 L14 50 L34 20 L21 20 L27 2 Z"/></svg><div class="k">Fast</div><h3>Decido-1-Fast</h3><div class="d">Lightning fast and light: 1.7B parameters, about 8 GB of RAM. Built for checks inside agent loops.</div>
-      <dl><dt>Benchmark mean</dt><dd>73.0</dd><dt>5 questions, 1k tokens</dt><dd><span class="nw">0.64 s CPU</span> · <span class="nw">0.30 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~8 GB RAM</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Hugging Face ↗</a></div>
+    <div class="model-shelf">
+      <article>
+        <div class="model-art"><img src="/media/decide.svg" width="360" height="160" loading="lazy" alt=""></div>
+        <div class="model-body">
+          <h3>Decide</h3>
+          <a class="model-name" href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast ↗</a>
+          <p>Route a ticket or flag a refund. Get a probability for each answer.</p>
+          <div class="model-actions">
+            <span>Laptop · 8 GB RAM</span>
+            <a href="/quickstart#first" data-code="decide" aria-label="View decide code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="model-art"><img src="/media/extract.svg" width="360" height="160" loading="lazy" alt=""></div>
+        <div class="model-body">
+          <h3>Extract</h3>
+          <a class="model-name" href="https://huggingface.co/decido-ai/decido-text-4b">Decido-Text-4B ↗</a>
+          <p>Turn invoices, forms and emails into JSON that fits your schema.</p>
+          <div class="model-actions">
+            <span>Laptop · 8 GB RAM</span>
+            <a href="/quickstart#extract" data-code="extract" aria-label="View extract code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="model-art"><img src="/media/summarize.svg" width="360" height="160" loading="lazy" alt=""></div>
+        <div class="model-body">
+          <h3>Summarize</h3>
+          <a class="model-name" href="/quickstart#extract">Decido-Notes →</a>
+          <p>Turn long calls into concise notes, decisions and next steps.</p>
+          <div class="model-actions">
+            <span>Laptop or GPU</span>
+            <a href="/quickstart#extract" data-code="summarize" aria-label="View summarize code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+          </div>
+        </div>
+      </article>
     </div>
-    <div class="model">
-      <div class="k">Accurate on CPU</div><h3>Decido-1</h3><div class="d">Mixture of experts, 4B active parameters. More accurate than the leading decision API, on a laptop.</div>
-      <dl><dt>Benchmark mean</dt><dd>85.4</dd><dt>5 questions, 1k tokens</dt><dd><span class="nw">4.1 s CPU</span> · <span class="nw">1.1 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span> · <span class="nw">GPU</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Hugging Face ↗</a></div>
-    </div>
-    <div class="model">
-      <div class="k">Reasons first</div><h3>Decido-1-Think</h3><div class="d">Decido-1 that reasons before answering. Ahead of Jev 1.13 on all six benchmarks.</div>
-      <dl><dt>Benchmark mean</dt><dd>88.7</dd><dt>Per question</dt><dd><span class="nw">~19 s CPU</span> · <span class="nw">~10 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span> · <span class="nw">GPU</span></dd><dt>Same answer every run</dt><dd>yes (CPU, Mac GPU)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-think-26b-a4b">Hugging Face ↗</a></div>
-    </div>
-    <div class="model">
-      <div class="k">Our most accurate</div><h3>Decido-1-Max</h3><div class="d">Reasons before answering, for the hardest calls. Ahead of Jev 1.13 on all six benchmarks.</div>
-      <dl><dt>Benchmark mean</dt><dd>89.2</dd><dt>Per question</dt><dd><span class="nw">~28 s CPU</span> · <span class="nw">~11 s Mac GPU</span></dd><dt>Hardware</dt><dd><span class="nw">laptop</span> · <span class="nw">~30 GB RAM</span></dd><dt>Probabilities</dt><dd>as reliable as Jev on 5/5 benchmarks (Brier)</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-max-26b-a4b">Hugging Face ↗</a></div>
-    </div>
-    <div class="model">
-      <div class="k">Largest</div><h3>Decido-1-XL</h3><div class="d">Our largest model, for GPU servers.</div>
-      <dl><dt>Benchmark mean</dt><dd>87.3</dd><dt>Hardware</dt><dd>4× A100 80 GB</dd><dt>Install</dt><dd>decido-ai[xl]</dd></dl>
-      <div class="foot"><a href="https://huggingface.co/decido-ai/decido-1-xl">Hugging Face ↗</a></div>
-    </div>
-  </div>
-  <p class="research-note">How each model was evaluated: see the <a href="/research">technical report</a>.</p>
-  </details>
-</section>
+    <nav class="specialists" aria-label="More models">
+      <a href="https://huggingface.co/decido-ai/decido-1-26b-a4b"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Higher accuracy ↗</a>
+      <a href="https://huggingface.co/decido-ai/decido-conversation-1"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Live calls ↗</a>
+      <a href="https://huggingface.co/decido-ai/decido-vision-v2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 5-5 3 3 4-6 5 6"/></svg>Images ↗</a>
+      <a href="https://huggingface.co/decido-ai/decido-web-3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h1m2 0h1"/></svg>Browser agents ↗</a>
+    </nav>
+    <details class="allmodels">
+      <summary>Compare all six decision models</summary>
+      <div class="spec-scroll" tabindex="0" role="region" aria-label="Decision model comparison">
+        <table>
+          <thead><tr><th>Model</th><th>Accuracy</th><th>Hardware</th><th>CPU</th><th>Mac GPU</th><th>Workload</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://huggingface.co/decido-ai/decido-1-ultra-0.6b">Decido-1-Ultra ↗</a></th><td>62.2%</td><td>~4 GB RAM</td><td>0.41 s</td><td>0.13 s</td><td>5 questions</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast ↗</a></th><td>73.0%</td><td>~8 GB RAM</td><td>0.64 s</td><td>0.30 s</td><td>5 questions</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/decido-ai/decido-1-26b-a4b">Decido-1 ↗</a></th><td>85.4%</td><td>~30 GB RAM</td><td>4.1 s</td><td>1.1 s</td><td>5 questions</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/decido-ai/decido-1-think-26b-a4b">Decido-1-Think ↗</a></th><td>88.7%</td><td>~30 GB RAM</td><td>~19 s</td><td>~10 s</td><td>1 question</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/decido-ai/decido-1-max-26b-a4b">Decido-1-Max ↗</a></th><td>89.2%</td><td>~30 GB RAM</td><td>~28 s</td><td>~11 s</td><td>1 question</td></tr>
+            <tr><th scope="row"><a href="https://huggingface.co/decido-ai/decido-1-xl">Decido-1-XL ↗</a></th><td>87.3%</td><td>4× A100 80 GB</td><td>—</td><td>—</td><td>GPU server</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="research-note">Accuracy is the six-benchmark mean. Times are medians on an M4 Pro. Think and Max reason through one question at a time. The five-question runs use a 1,000-token document. <a href="/research/decido-1#results">Evaluation details →</a></p>
+    </details>
+  </section>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<div class="contact" id="contact">
-  <span class="doodle" aria-hidden="true">say hi! ✉</span>
-  <h2>Try it on your own text.</h2>
-  <p>Install in a minute. No account, no API key.</p>
-  <div class="ctas"><a class="btn" href="/quickstart">Get started →</a> <a class="tlink" href="https://getdecido.ai/playground">Playground</a> <a class="tlink" href="mailto:founders@getdecido.ai?subject=Decido">founders@getdecido.ai</a></div>
-</div>
-
+  <section id="contact">
+    <h2>Bring your own text.</h2>
+    <p>Run locally. No account or API key needed.</p>
+    <div class="actions"><a class="primary-link" href="/quickstart">Get started <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    <a class="secondary-link" href="mailto:founders@getdecido.ai?subject=Decido">Contact us</a></div>
+  </section>
 </main>
-
 <footer><div class="wrap">
-  <span>© 2026 Decido</span>
-  <span class="fl"><a href="/research">Research</a><a href="/about">About</a><a href="https://getdecido.ai/playground">Playground</a><a href="https://getdecido.ai/api">API</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/fine-tune">Your models</a><a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a><a href="https://pypi.org/project/decido-ai/">PyPI</a><a href="https://getdecido.ai/status">Status</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="mailto:founders@getdecido.ai">Contact</a></span>
+  <div class="signature"><a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="#e8590c" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a><span>© 2026 Decido</span></div>
+  <div class="footlinks"><b>Product</b>
+    <a href="https://getdecido.ai/playground">Playground</a>
+    <a href="https://getdecido.ai/fine-tune">Your models</a>
+    <a href="/research">Research</a>
+    <a href="https://getdecido.ai/status">Status</a>
+  </div>
+  <div class="footlinks"><b>Developers</b>
+    <a href="/quickstart">Docs</a>
+    <a href="https://getdecido.ai/api">API</a>
+    <a href="https://huggingface.co/collections/decido-ai/decido-1-6aed66fd09af05c057795ca8">Hugging Face</a>
+    <a href="https://pypi.org/project/decido-ai/">PyPI</a>
+  </div>
+  <div class="footlinks"><b>Company</b>
+    <a href="/about">About</a>
+    <a href="mailto:founders@getdecido.ai">Contact</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/terms">Terms</a>
+  </div>
 </div></footer>
 <script src="/home.js"></script>
 <script src="/t.js" defer></script>
