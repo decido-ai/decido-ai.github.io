@@ -1,4 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 570" width="1440" height="570" fill="none">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      /* Stagger the inputs. Between pulses each group keeps its original opacity. */
+      .bits > use { animation: read 5.6s ease-in-out infinite; }
+      .bits > use:nth-child(3n+1) { animation-delay: -1.7s; }
+      .bits > use:nth-child(3n+2) { animation-delay: -3.6s; }
+      .bits > use:nth-child(5n) { animation-delay: -4.7s; }
+      .bits > use:nth-child(7n) { animation-delay: -2.7s; }
+      .bits > use:nth-child(4n) { animation-name: none; }
+      @keyframes read {
+        9% { opacity: .09; }
+        21% { opacity: .96; }
+        37%, 100% { opacity: var(--rest); }
+      }
+      .pulse { animation: send 4.8s linear infinite; }
+      .output { animation: swell 4.8s ease-in-out infinite; }
+      .second, .second .pulse { animation-delay: .65s; }
+      @keyframes send {
+        0%, 12% { stroke-dashoffset: var(--dash); opacity: 0; }
+        18%, 43% { opacity: 1; }
+        50%, 100% { stroke-dashoffset: var(--end); opacity: 0; }
+      }
+      @keyframes swell {
+        0%, 33%, 68%, 100% { transform: rotate(0deg); }
+        45% { transform: rotate(-.95deg); }
+        56% { transform: rotate(.45deg); }
+      }
+    }
+  </style>
   <defs>
     <path id="zero" d="M-3-3Q-3-5 0-5T3-3V3Q3 5 0 5T-3 3Z"/>
     <path id="one" d="M-2.5-3L0-5V5M-3 5H3"/>
@@ -19,56 +48,60 @@
     <g id="bf"><use xlink:href="#one" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#one" x="51"/></g>
   </defs>
   <!-- A dense stream of input bits narrows into the left side of the demo. -->
-  <g stroke="#ef6016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-    <use xlink:href="#b4" x="14" y="64" opacity="0.24"/>
-    <use xlink:href="#b4" x="82" y="64" opacity="0.28"/>
-    <use xlink:href="#b6" x="82" y="86" opacity="0.31"/>
-    <use xlink:href="#b5" x="150" y="86" opacity="0.36"/>
-    <use xlink:href="#b6" x="14" y="108" opacity="0.56"/>
-    <use xlink:href="#b3" x="82" y="108" opacity="0.45"/>
-    <use xlink:href="#b6" x="150" y="108" opacity="0.51"/>
-    <use xlink:href="#b9" x="14" y="130" opacity="0.63"/>
-    <use xlink:href="#b6" x="82" y="130" opacity="0.67"/>
-    <use xlink:href="#b4" x="14" y="152" opacity="0.46"/>
-    <use xlink:href="#b6" x="82" y="152" opacity="0.51"/>
-    <use xlink:href="#bf" x="150" y="152" opacity="0.85"/>
-    <use xlink:href="#b4" x="14" y="174" opacity="0.61"/>
-    <use xlink:href="#b1" x="82" y="174" opacity="0.57"/>
-    <use xlink:href="#bb" x="150" y="174" opacity="0.6"/>
-    <use xlink:href="#b6" x="218" y="174" opacity="0.6"/>
-    <use xlink:href="#b4" x="14" y="196" opacity="0.62"/>
-    <use xlink:href="#ba" x="82" y="196" opacity="0.69"/>
-    <use xlink:href="#bc" x="14" y="218" opacity="0.94"/>
-    <use xlink:href="#b1" x="82" y="218" opacity="0.65"/>
-    <use xlink:href="#b4" x="150" y="218" opacity="0.54"/>
-    <use xlink:href="#bd" x="14" y="240" opacity="0.64"/>
-    <use xlink:href="#b7" x="82" y="240" opacity="0.75"/>
-    <use xlink:href="#b4" x="150" y="240" opacity="0.8"/>
-    <use xlink:href="#be" x="218" y="240" opacity="0.75"/>
-    <use xlink:href="#bf" x="14" y="262" opacity="0.54"/>
-    <use xlink:href="#bb" x="82" y="262" opacity="0.68"/>
-    <use xlink:href="#b7" x="14" y="284" opacity="0.74"/>
-    <use xlink:href="#b2" x="82" y="284" opacity="0.42"/>
-    <use xlink:href="#b3" x="150" y="284" opacity="0.71"/>
-    <use xlink:href="#b1" x="14" y="306" opacity="0.64"/>
-    <use xlink:href="#bc" x="82" y="306" opacity="0.56"/>
-    <use xlink:href="#b8" x="14" y="328" opacity="0.38"/>
-    <use xlink:href="#bc" x="82" y="328" opacity="0.43"/>
-    <use xlink:href="#b5" x="14" y="350" opacity="0.36"/>
-    <use xlink:href="#ba" x="82" y="350" opacity="0.49"/>
-    <use xlink:href="#b6" x="14" y="372" opacity="0.33"/>
-    <use xlink:href="#bf" x="82" y="372" opacity="0.43"/>
-    <use xlink:href="#b5" x="82" y="394" opacity="0.23"/>
+  <g class="bits" stroke="#ef6016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#b4" x="14" y="64" opacity="0.24" style="--rest:0.24"/>
+    <use xlink:href="#b4" x="82" y="64" opacity="0.28" style="--rest:0.28"/>
+    <use xlink:href="#b6" x="82" y="86" opacity="0.31" style="--rest:0.31"/>
+    <use xlink:href="#b5" x="150" y="86" opacity="0.36" style="--rest:0.36"/>
+    <use xlink:href="#b6" x="14" y="108" opacity="0.56" style="--rest:0.56"/>
+    <use xlink:href="#b3" x="82" y="108" opacity="0.45" style="--rest:0.45"/>
+    <use xlink:href="#b6" x="150" y="108" opacity="0.51" style="--rest:0.51"/>
+    <use xlink:href="#b9" x="14" y="130" opacity="0.63" style="--rest:0.63"/>
+    <use xlink:href="#b6" x="82" y="130" opacity="0.67" style="--rest:0.67"/>
+    <use xlink:href="#b4" x="14" y="152" opacity="0.46" style="--rest:0.46"/>
+    <use xlink:href="#b6" x="82" y="152" opacity="0.51" style="--rest:0.51"/>
+    <use xlink:href="#bf" x="150" y="152" opacity="0.85" style="--rest:0.85"/>
+    <use xlink:href="#b4" x="14" y="174" opacity="0.61" style="--rest:0.61"/>
+    <use xlink:href="#b1" x="82" y="174" opacity="0.57" style="--rest:0.57"/>
+    <use xlink:href="#bb" x="150" y="174" opacity="0.6" style="--rest:0.6"/>
+    <use xlink:href="#b6" x="218" y="174" opacity="0.6" style="--rest:0.6"/>
+    <use xlink:href="#b4" x="14" y="196" opacity="0.62" style="--rest:0.62"/>
+    <use xlink:href="#ba" x="82" y="196" opacity="0.69" style="--rest:0.69"/>
+    <use xlink:href="#bc" x="14" y="218" opacity="0.94" style="--rest:0.94"/>
+    <use xlink:href="#b1" x="82" y="218" opacity="0.65" style="--rest:0.65"/>
+    <use xlink:href="#b4" x="150" y="218" opacity="0.54" style="--rest:0.54"/>
+    <use xlink:href="#bd" x="14" y="240" opacity="0.64" style="--rest:0.64"/>
+    <use xlink:href="#b7" x="82" y="240" opacity="0.75" style="--rest:0.75"/>
+    <use xlink:href="#b4" x="150" y="240" opacity="0.8" style="--rest:0.8"/>
+    <use xlink:href="#be" x="218" y="240" opacity="0.75" style="--rest:0.75"/>
+    <use xlink:href="#bf" x="14" y="262" opacity="0.54" style="--rest:0.54"/>
+    <use xlink:href="#bb" x="82" y="262" opacity="0.68" style="--rest:0.68"/>
+    <use xlink:href="#b7" x="14" y="284" opacity="0.74" style="--rest:0.74"/>
+    <use xlink:href="#b2" x="82" y="284" opacity="0.42" style="--rest:0.42"/>
+    <use xlink:href="#b3" x="150" y="284" opacity="0.71" style="--rest:0.71"/>
+    <use xlink:href="#b1" x="14" y="306" opacity="0.64" style="--rest:0.64"/>
+    <use xlink:href="#bc" x="82" y="306" opacity="0.56" style="--rest:0.56"/>
+    <use xlink:href="#b8" x="14" y="328" opacity="0.38" style="--rest:0.38"/>
+    <use xlink:href="#bc" x="82" y="328" opacity="0.43" style="--rest:0.43"/>
+    <use xlink:href="#b5" x="14" y="350" opacity="0.36" style="--rest:0.36"/>
+    <use xlink:href="#ba" x="82" y="350" opacity="0.49" style="--rest:0.49"/>
+    <use xlink:href="#b6" x="14" y="372" opacity="0.33" style="--rest:0.33"/>
+    <use xlink:href="#bf" x="82" y="372" opacity="0.43" style="--rest:0.43"/>
+    <use xlink:href="#b5" x="82" y="394" opacity="0.23" style="--rest:0.23"/>
   </g>
-  <g stroke="#f5681c" stroke-width="1.6" stroke-linejoin="round">
-    <path opacity=".46" d="M153 130H286L474 318"/>
-    <path opacity=".72" d="M288 174H300L444 318"/>
-    <path d="M160 196H274L330 252H357L423 318"/>
-    <path opacity=".62" d="M220 218H271L320 267H349L398 316"/>
-    <path opacity=".84" d="M160 262H264L320 318"/>
-    <path opacity=".52" d="M220 284H246L280 318"/>
-    <path opacity=".5" d="M152 306H184L256 378"/>
-  </g>
+  <defs>
+    <g id="routes" stroke-linejoin="round" stroke-linecap="round">
+      <path opacity=".46" d="M153 130H286L474 318"/>
+      <path opacity=".72" d="M288 174H300L444 318"/>
+      <path d="M160 196H274L330 252H357L423 318"/>
+      <path opacity=".62" d="M220 218H271L320 267H349L398 316"/>
+      <path opacity=".84" d="M160 262H264L320 318"/>
+      <path opacity=".52" d="M220 284H246L280 318"/>
+      <path opacity=".5" d="M152 306H184L256 378"/>
+    </g>
+  </defs>
+  <use xlink:href="#routes" stroke="#f5681c" stroke-width="1.5" opacity=".24"/>
+  <use xlink:href="#routes" stroke="#f5681c" stroke-width="1.5" stroke-dasharray="2.6 4.4" opacity=".86"/>
   <g fill="#f5681c">
     <circle cx="153" cy="130" r="3"/><circle cx="288" cy="174" r="3"/>
     <circle cx="220" cy="218" r="3"/>
@@ -80,20 +113,38 @@
     <use xlink:href="#one" x="150" y="196" stroke="white"/>
     <use xlink:href="#zero" x="150" y="262" stroke="#c83e08"/>
   </g>
-  <!-- The two output bits reflect the Yes and No answers in the text demo. -->
-  <g stroke="#f26a22" stroke-width="2" stroke-linejoin="round">
-    <path d="M994 330L1080 244H1160L1208 196H1296"/>
-    <path d="M1072 330L1122 280H1198L1222 256H1348"/>
+  <!-- Only a few bits leave the circuit. -->
+  <g class="output" style="transform-origin:994px 330px">
+    <defs>
+      <path id="wire-one" d="M994 330L1080 244H1160L1208 196H1270" stroke-linejoin="round"/>
+    </defs>
+    <use xlink:href="#wire-one" stroke="#f26a22" stroke-width="1.5" opacity=".32"/>
+    <use xlink:href="#wire-one" stroke="#f26a22" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.6 4.4"/>
+    <use class="pulse" xlink:href="#wire-one" stroke="#ff8a31" stroke-width="3.5" stroke-dasharray="38 333" stroke-linecap="round" opacity="0" style="--dash:38;--end:-333"/>
+    <circle cx="994" cy="330" r="3" fill="#f26a22"/>
+    <g transform="translate(1270 196) scale(1.48)">
+      <circle r="3" fill="#f26a22"/>
+      <g stroke="#e85b12" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <use xlink:href="#one" x="17"/>
+        <use xlink:href="#zero" x="34"/>
+        <use xlink:href="#one" x="51"/>
+      </g>
+    </g>
   </g>
-  <g fill="#f26a22">
-    <circle cx="994" cy="330" r="3"/><circle cx="1072" cy="330" r="3"/>
-    <circle cx="1160" cy="244" r="4"/>
-    <circle cx="1268" cy="256" r="4"/>
-  </g>
-  <rect x="1294" y="172" width="48" height="48" rx="12" fill="#dd4a0b"/>
-  <rect x="1348" y="233" width="46" height="46" rx="11" stroke="#ed641b" stroke-width="2" fill="#fff5ec"/>
-  <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-    <use xlink:href="#one" transform="translate(1318 196) scale(2.1)" stroke="white"/>
-    <use xlink:href="#zero" transform="translate(1371 256) scale(2.1)" stroke="#c83e08"/>
+  <g class="output second" style="transform-origin:1072px 330px">
+    <defs>
+      <path id="wire-zero" d="M1072 330L1122 280H1198L1222 256H1316" stroke-linejoin="round"/>
+    </defs>
+    <use xlink:href="#wire-zero" stroke="#f26a22" stroke-width="1.5" opacity=".32"/>
+    <use xlink:href="#wire-zero" stroke="#f26a22" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2.6 4.4"/>
+    <use class="pulse" xlink:href="#wire-zero" stroke="#ff8a31" stroke-width="3.5" stroke-dasharray="32 276" stroke-linecap="round" opacity="0" style="--dash:32;--end:-276"/>
+    <circle cx="1072" cy="330" r="3" fill="#f26a22"/>
+    <g transform="translate(1316 256) scale(1.48)">
+      <circle r="3" fill="#f26a22"/>
+      <g stroke="#e85b12" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+        <use xlink:href="#zero" x="17"/>
+        <use xlink:href="#one" x="34"/>
+      </g>
+    </g>
   </g>
 </svg>
