@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 570" width="1440" height="570" fill="none">
+  <defs>
+    <path id="zero" d="M-3-3Q-3-5 0-5T3-3V3Q3 5 0 5T-3 3Z"/>
+    <path id="one" d="M-2.5-3L0-5V5M-3 5H3"/>
+    <g id="b1"><use xlink:href="#zero" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="b2"><use xlink:href="#zero" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="b3"><use xlink:href="#zero" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="b4"><use xlink:href="#zero" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="b5"><use xlink:href="#zero" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="b6"><use xlink:href="#zero" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="b7"><use xlink:href="#zero" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="b8"><use xlink:href="#one" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="b9"><use xlink:href="#one" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="ba"><use xlink:href="#one" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="bb"><use xlink:href="#one" x="0"/><use xlink:href="#zero" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="bc"><use xlink:href="#one" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="bd"><use xlink:href="#one" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#zero" x="34"/><use xlink:href="#one" x="51"/></g>
+    <g id="be"><use xlink:href="#one" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#zero" x="51"/></g>
+    <g id="bf"><use xlink:href="#one" x="0"/><use xlink:href="#one" x="17"/><use xlink:href="#one" x="34"/><use xlink:href="#one" x="51"/></g>
+  </defs>
+  <!-- A dense stream of input bits narrows into the left side of the demo. -->
+  <g stroke="#ef6016" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#b4" x="14" y="64" opacity="0.24"/>
+    <use xlink:href="#b4" x="82" y="64" opacity="0.28"/>
+    <use xlink:href="#b6" x="82" y="86" opacity="0.31"/>
+    <use xlink:href="#b5" x="150" y="86" opacity="0.36"/>
+    <use xlink:href="#b6" x="14" y="108" opacity="0.56"/>
+    <use xlink:href="#b3" x="82" y="108" opacity="0.45"/>
+    <use xlink:href="#b6" x="150" y="108" opacity="0.51"/>
+    <use xlink:href="#b9" x="14" y="130" opacity="0.63"/>
+    <use xlink:href="#b6" x="82" y="130" opacity="0.67"/>
+    <use xlink:href="#b4" x="14" y="152" opacity="0.46"/>
+    <use xlink:href="#b6" x="82" y="152" opacity="0.51"/>
+    <use xlink:href="#bf" x="150" y="152" opacity="0.85"/>
+    <use xlink:href="#b4" x="14" y="174" opacity="0.61"/>
+    <use xlink:href="#b1" x="82" y="174" opacity="0.57"/>
+    <use xlink:href="#bb" x="150" y="174" opacity="0.6"/>
+    <use xlink:href="#b6" x="218" y="174" opacity="0.6"/>
+    <use xlink:href="#b4" x="14" y="196" opacity="0.62"/>
+    <use xlink:href="#ba" x="82" y="196" opacity="0.69"/>
+    <use xlink:href="#bc" x="14" y="218" opacity="0.94"/>
+    <use xlink:href="#b1" x="82" y="218" opacity="0.65"/>
+    <use xlink:href="#b4" x="150" y="218" opacity="0.54"/>
+    <use xlink:href="#bd" x="14" y="240" opacity="0.64"/>
+    <use xlink:href="#b7" x="82" y="240" opacity="0.75"/>
+    <use xlink:href="#b4" x="150" y="240" opacity="0.8"/>
+    <use xlink:href="#be" x="218" y="240" opacity="0.75"/>
+    <use xlink:href="#bf" x="14" y="262" opacity="0.54"/>
+    <use xlink:href="#bb" x="82" y="262" opacity="0.68"/>
+    <use xlink:href="#b7" x="14" y="284" opacity="0.74"/>
+    <use xlink:href="#b2" x="82" y="284" opacity="0.42"/>
+    <use xlink:href="#b3" x="150" y="284" opacity="0.71"/>
+    <use xlink:href="#b1" x="14" y="306" opacity="0.64"/>
+    <use xlink:href="#bc" x="82" y="306" opacity="0.56"/>
+    <use xlink:href="#b8" x="14" y="328" opacity="0.38"/>
+    <use xlink:href="#bc" x="82" y="328" opacity="0.43"/>
+    <use xlink:href="#b5" x="14" y="350" opacity="0.36"/>
+    <use xlink:href="#ba" x="82" y="350" opacity="0.49"/>
+    <use xlink:href="#b6" x="14" y="372" opacity="0.33"/>
+    <use xlink:href="#bf" x="82" y="372" opacity="0.43"/>
+    <use xlink:href="#b5" x="82" y="394" opacity="0.23"/>
+  </g>
+  <g stroke="#f5681c" stroke-width="1.6" stroke-linejoin="round">
+    <path opacity=".46" d="M153 130H286L474 318"/>
+    <path opacity=".72" d="M288 174H300L444 318"/>
+    <path d="M160 196H274L330 252H357L423 318"/>
+    <path opacity=".62" d="M220 218H271L320 267H349L398 316"/>
+    <path opacity=".84" d="M160 262H264L320 318"/>
+    <path opacity=".52" d="M220 284H246L280 318"/>
+    <path opacity=".5" d="M152 306H184L256 378"/>
+  </g>
+  <g fill="#f5681c">
+    <circle cx="153" cy="130" r="3"/><circle cx="288" cy="174" r="3"/>
+    <circle cx="220" cy="218" r="3"/>
+    <circle cx="220" cy="284" r="3"/><circle cx="152" cy="306" r="3"/>
+  </g>
+  <rect x="141" y="187" width="18" height="18" rx="4" fill="#dd4a0b"/>
+  <rect x="142" y="254" width="16" height="16" rx="4" stroke="#ed641b" stroke-width="1.5" fill="#fff5ec"/>
+  <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#one" x="150" y="196" stroke="white"/>
+    <use xlink:href="#zero" x="150" y="262" stroke="#c83e08"/>
+  </g>
+  <!-- The two output bits reflect the Yes and No answers in the text demo. -->
+  <g stroke="#f26a22" stroke-width="2" stroke-linejoin="round">
+    <path d="M994 330L1080 244H1160L1208 196H1296"/>
+    <path d="M1072 330L1122 280H1198L1222 256H1348"/>
+  </g>
+  <g fill="#f26a22">
+    <circle cx="994" cy="330" r="3"/><circle cx="1072" cy="330" r="3"/>
+    <circle cx="1160" cy="244" r="4"/>
+    <circle cx="1268" cy="256" r="4"/>
+  </g>
+  <rect x="1294" y="172" width="48" height="48" rx="12" fill="#dd4a0b"/>
+  <rect x="1348" y="233" width="46" height="46" rx="11" stroke="#ed641b" stroke-width="2" fill="#fff5ec"/>
+  <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <use xlink:href="#one" transform="translate(1318 196) scale(2.1)" stroke="white"/>
+    <use xlink:href="#zero" transform="translate(1371 256) scale(2.1)" stroke="#c83e08"/>
+  </g>
+</svg>

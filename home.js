@@ -1,4 +1,108 @@
 (() => {
+  const audio = document.getElementById("booking-call");
+  const play = document.getElementById("play-call");
+  const seek = document.getElementById("seek-call");
+  const error = document.getElementById("call-error");
+  const flag = document.getElementById("play-flag");
+  // Times relative to the 29–39 s excerpt of T1-test-101-00035, open-max.
+  const start = Number(flag.dataset.start);
+  const end = Number(flag.dataset.end);
+  const duration = Number(seek.max);
+  const wave = seek.parentElement;
+  wave.style.setProperty("--start", 100 * start / duration + "%");
+  wave.style.setProperty("--end", 100 * end / duration + "%");
+  let segmentOnly = false;
+  let pendingTime = null;
+  let frame;
+
+  function seekTo(seconds) {
+    if (audio.readyState) audio.currentTime = seconds;
+    else pendingTime = seconds;
+  }
+  audio.addEventListener("loadedmetadata", () => {
+    if (pendingTime !== null) audio.currentTime = pendingTime;
+    pendingTime = null;
+    showPosition();
+  });
+  function showPosition() {
+    let position = pendingTime ?? audio.currentTime;
+    if (segmentOnly && position >= end && !audio.paused) {
+      audio.pause();
+      position = end;
+      seekTo(end);
+    }
+    seek.value = position;
+    seek.setAttribute("aria-valuetext", position.toFixed(1) + " seconds");
+    wave.style.setProperty("--played", 100 * position / duration + "%");
+  }
+  function tick() {
+    showPosition();
+    if (!audio.paused) frame = requestAnimationFrame(tick);
+  }
+  function updatePlayer() {
+    const playing = !audio.paused && !audio.ended;
+    play.classList.toggle("playing", playing);
+    const action = playing ? "Pause" : audio.ended ? "Replay" : "Play";
+    play.setAttribute("aria-label", action + " booking call");
+    flag.querySelector("span").textContent = playing && segmentOnly ? "Pause segment" : "Play flagged 1.5 s";
+    cancelAnimationFrame(frame);
+    tick();
+  }
+  function playbackError() {
+    error.hidden = false;
+    updatePlayer();
+  }
+  async function listen(onlyFlag) {
+    if (!audio.paused && (!onlyFlag || segmentOnly)) return audio.pause();
+    error.hidden = true;
+    if (audio.error) audio.load();
+    if (onlyFlag) seekTo(start);
+    else if (segmentOnly || audio.ended) seekTo(0);
+    segmentOnly = onlyFlag;
+    try {
+      await audio.play();
+      updatePlayer();
+    } catch (err) {
+      if (err.name !== "AbortError") playbackError();
+    }
+  }
+  play.addEventListener("click", () => listen(false));
+  flag.addEventListener("click", () => listen(true));
+  seek.addEventListener("input", () => {
+    segmentOnly = false;
+    seekTo(Number(seek.value));
+    updatePlayer();
+  });
+  for (const event of ["play", "pause", "ended"]) audio.addEventListener(event, updatePlayer);
+  audio.addEventListener("timeupdate", showPosition);
+  audio.addEventListener("error", playbackError);
+  audio.controls = false;
+  play.hidden = false;
+  if (audio.error) playbackError();
+  showPosition();
+
+  const picker = document.querySelector(".input-picker");
+  const inputs = picker.querySelectorAll("button");
+  function showInput(id) {
+    inputs.forEach(button => {
+      const active = button.id === id;
+      button.setAttribute("aria-pressed", String(active));
+      for (const name of button.getAttribute("aria-controls").split(" ")) {
+        document.getElementById(name).hidden = !active;
+      }
+    });
+    if (id === "demo-audio") audio.preload = "metadata";
+    else if (!audio.paused) audio.pause();
+  }
+  inputs.forEach(button => button.addEventListener("click", () => {
+    showInput(button.id);
+    history.replaceState(null, "", "#" + button.id);
+  }));
+  picker.hidden = false;
+  const audioLink = document.querySelector('a[href="#demo-audio"]');
+  audioLink.hidden = false;
+  audioLink.addEventListener("click", () => showInput("demo-audio"));
+
   const tablist = document.querySelector("#demo [role=tablist]");
   const tabs = Array.from(tablist.querySelectorAll("[role=tab]"));
   const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
@@ -26,7 +130,10 @@
   });
 
   function select(index) {
-    showCode(panels[index].id.slice(4));
+    showInput("demo-text");
+    const task = panels[index].id.slice(4);
+    document.getElementById("demo").dataset.task = task;
+    showCode(task);
     tabs.forEach((tab, i) => {
       const active = i === index;
       tab.setAttribute("aria-selected", String(active));
@@ -46,6 +153,8 @@
   });
 
   function followHash() {
+    if (location.hash === "#demo-audio") return showInput("demo-audio");
+    if (location.hash === "#demo-text" || location.hash === "#demo") return showInput("demo-text");
     const index = panels.findIndex(panel => "#" + panel.id === location.hash);
     if (index >= 0) select(index);
   }
