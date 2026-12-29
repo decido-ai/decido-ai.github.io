@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <style>
-    svg { --paper:#fffdf8; --wire:#6d6c64; --soft:#c5c1b5; --hot:#e65316; --tint:#ffede1; }
+    svg { --paper:#fdfffe; --wire:#52686c; --soft:#c6d7d4; --hot:#148378; --tint:#ddf1ec; }
     @media (prefers-color-scheme:dark) {
-      svg { --paper:#232320; --wire:#c0bcb2; --soft:#67635b; --hot:#ff8848; --tint:#492b1f; }
+      svg { --paper:#1a2d31; --wire:#aec4c5; --soft:#486066; --hot:#64c5b7; --tint:#20433f; }
     }
     .wire { stroke:var(--wire) }
     .soft { stroke:var(--soft) }
