@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Decido | Ask questions about your data. Get answers you can trust.</title>
-<meta name="description" content="Decido reads text, audio, and images and answers your yes/no, multiple-choice, or rating questions, with a confidence score for every answer. Run it on your own hardware or through our API.">
+<title>Decido | Change data to decisions.</title>
+<meta name="description" content="Decido’s AI models score your options, check claims against documents and extract data. Run locally or use our text API.">
 <link rel="canonical" href="https://getdecido.ai/">
-<meta property="og:title" content="Decido | Ask questions about your data. Get answers you can trust.">
-<meta property="og:description" content="Decido reads text, audio, and images and answers your yes/no, multiple-choice, or rating questions, with a confidence score for every answer. Run it on your own hardware or through our API.">
+<meta property="og:title" content="Decido | Change data to decisions.">
+<meta property="og:description" content="Decido’s AI models score your options, check claims against documents and extract data. Run locally or use our text API.">
 <meta property="og:url" content="https://getdecido.ai/">
 <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
@@ -23,6 +23,8 @@
 </head>
 <body>
 <svg width="0" height="0" class="symbols" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 40 40"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="var(--logo-dot)" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
   <symbol id="i-decide" viewBox="0 0 24 24"><path d="M6 4h12v5H6zM12 9v4M5 16v-3h14v3M2 16h6v5H2zM16 16h6v5h-6z"/></symbol>
   <symbol id="i-extract" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M8 10h8m-8 4h5"/></symbol>
   <symbol id="i-summarize" viewBox="0 0 24 24"><path d="M5 5h14M5 10h14M5 15h10M5 20h6"/></symbol>
@@ -34,34 +36,115 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 
-  <symbol id="i-logo" viewBox="0 0 40 40"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="var(--logo-dot)" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1Z M14 6l4 4"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v9q0 2-2 2h-8l-6 4v-4q-2 0-2-2V6q0-2 2-2Z"/><path d="M8 9h8m-8 4h5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21v-1a8 6 0 0 1 16 0v1Z"/></symbol>
+  <symbol id="i-computer" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.4"/><path d="M1 20h22"/></symbol>
 </svg>
 <header class="site-head"><div class="site-bar">
   <a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="var(--logo-dot)" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a>
   <button type="button" class="menu-toggle" hidden aria-label="Navigation menu" aria-expanded="false" aria-controls="main-links"></button>
-  <nav class="site-links" id="main-links" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="/research">Research</a><a href="/about">About</a></nav>
+  <nav class="site-links" id="main-links" aria-label="Main"><a href="/#models">Models</a><a href="/quickstart">Docs</a><a href="https://getdecido.ai/api">API &amp; pricing</a><a href="/research">Research</a><a href="/about">About</a></nav>
   <a class="start-link" href="https://getdecido.ai/playground">Playground</a>
 </div></header>
 
 <main class="wrap">
   <section class="hero" aria-labelledby="headline">
     <div class="pitch">
-      <h1 id="headline">Ask questions about your data.<br> Get answers you can <em>trust.</em></h1>
-      <p>Decido reads <strong>text, audio, and images</strong> and answers your yes/no, multiple-choice, or rating questions, with a confidence score for every answer. <span>Run it on your own hardware or through our API.</span></p>
+      <h1 id="headline"><span>Change data to</span> <em>decisions.</em></h1>
+      <p>Decido’s AI models check claims, classify requests and read images. Run locally or use the text API.</p>
       <div class="actions">
-        <a class="primary-link" href="https://getdecido.ai/playground">Try the playground <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+        <a class="primary-link" href="https://getdecido.ai/playground?example=support&amp;threshold=90#doc"><span>Try your own text</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="secondary-link" href="/quickstart"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Run locally</a>
       </div>
+      <div class="records" aria-label="Model results">
+        <button type="button" id="compare-jev" title="See how Decido-1-Max scored above Jev 1.13 in all six groups" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26M5 23v-6h4v6M14 23V12h4v11M23 23V6h4v17"/></svg>
+          <span><strong>89.2% <small>vs</small> 83.9%</strong><span>Decido-1-Max vs Jev 1.13</span></span>
+        </button>
+        <button type="button" id="rank" title="See the November 2026 leaderboard results" aria-haspopup="dialog">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 5h14v5c0 7-4 10-7 10s-7-3-7-10ZM9 8H4c0 6 3 8 6.5 8M23 8h5c0 6-3 8-6.5 8M16 20v7m-6 0h12"/></svg>
+          <span><strong>#2 <small>on</small> LLM-AggreFact</strong><span>Decido-1 Grounding · Nov 2026</span></span>
+        </button>
+      </div>
+      <dialog id="jev-note" aria-labelledby="jev-title">
+        <button type="button" aria-label="Close" class="close-note">×</button>
+        <div class="kicker">Decision models</div>
+        <h2 id="jev-title">Ahead of Jev 1.13 in all six groups</h2>
+        <p>Decido-1-Max averaged <strong>89.2%</strong> on GPU, beating Jev 1.13’s published <strong>83.9%</strong> by 5.3 percentage points.</p>
+        <table><thead><tr><th>Benchmark</th><th>Jev 1.13</th><th>Decido-1-Max</th></tr></thead>
+        <tbody><tr><td>JevBench</td><td>87.2%</td><td>96.1%</td></tr>
+        <tr><td>Kev</td><td>85.5%</td><td>86.1%</td></tr>
+        <tr><td>OpenJev</td><td>73.0%</td><td>84.4%</td></tr>
+        <tr><td>Nimble</td><td>91.8%</td><td>94.0%</td></tr>
+        <tr><td>VitaminC</td><td>78.5%</td><td>85.6%</td></tr>
+        <tr><td>MASSIVE</td><td>87.1%</td><td>89.1%</td></tr></tbody></table>
+        <p>The base Decido-1 averaged <strong>85.4%</strong>. Decido-1-Fast, used in the interactive demo, averaged <strong>73.0%</strong>.</p>
+        <p class="method-note">Jev’s scores come from a separate evaluation. Decido used training splits from some of the datasets. Our OpenJev run covered 18 of 19 tasks.</p>
+        <a href="/research/decido-1#results">Results and limitations →</a>
+      </dialog>
+      <dialog id="rank-note" aria-labelledby="rank-title">
+        <button type="button" aria-label="Close" class="close-note">×</button>
+        <div class="kicker">Fact-checking · November 30, 2026</div>
+        <h2 id="rank-title">Second on LLM-AggreFact</h2>
+        <p>Decido-1 Grounding checked whether a source document supported each of <strong>29,320 claims</strong>. The leaderboard ranks models by mean balanced accuracy across 11 datasets.</p>
+        <table><thead><tr><th>Selected models</th><th>Score</th></tr></thead>
+        <tbody><tr><td>nimble-v4-max</td><td>79.5%</td></tr><tr><td><strong>Decido-1 Grounding</strong></td><td><strong>79.2%</strong></td></tr><tr><td>Clef</td><td>79.0%</td></tr><tr><td>Jev 1.13</td><td>78.7%</td></tr><tr><td>Decido-1</td><td>78.5%</td></tr></tbody></table>
+        <p>Grounding is a research model. The 95% interval for its score was 78.2–80.2%. These rankings reflect the November 2026 leaderboard and may have changed.</p>
+        <a href="https://llm-aggrefact.github.io/" target="_blank" rel="noopener noreferrer">See the live leaderboard ↗</a>
+      </dialog>
+      <dialog id="timing-note" aria-labelledby="timing-title">
+        <button type="button" aria-label="Close" class="close-note">×</button>
+        <div class="kicker">Decido-1-Fast</div>
+        <h2 id="timing-title">How we measured speed</h2>
+        <p>The saved examples show the median time to answer all questions in one request. We ran each example 20 times on an Apple M4 Pro CPU after one warm-up run.</p>
+        <table><thead><tr><th>Example</th><th>Questions</th><th>Median</th></tr></thead><tbody>
+        <tr><td>Support ticket</td><td>3</td><td>167 ms</td></tr>
+        <tr><td>Sales email</td><td>2</td><td>116 ms</td></tr>
+        <tr><td>Double charge</td><td>2</td><td>113 ms</td></tr></tbody></table>
+        <p>Saved times exclude model loading and network travel. Your own result shows one run. Hosted times include the round trip from our server to the model.</p>
+        <a href="#why">See the five-question benchmark →</a>
+      </dialog>
     </div>
-    <div id="demo" role="region" aria-label="Text and audio examples" data-task="decide">
+    <div id="demo" role="region" aria-label="Decido examples" data-task="decide">
+      <div class="sample-tabs" role="group" aria-label="Choose an example" hidden>
+        <button type="button" data-sample="support" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg><span>Support</span></button>
+        <button type="button" data-sample="sales" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Sales</span></button>
+        <button type="button" data-sample="audio" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg><span>Audio</span></button>
+        <button type="button" data-sample="image" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Image</span></button>
+        <details class="more-samples">
+          <summary>More</summary>
+          <div>
+            <button type="button" data-sample="extract" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-extract"/></svg>Extract data</button>
+            <button type="button" data-sample="summarize" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg>Agent notes</button>
+            <button type="button" data-sample="double-charge" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>Double charge</button>
+          </div>
+        </details>
+      </div>
       <div class="demo-source">
-        <div class="input-picker" role="group" aria-label="Example input" hidden>
-          <button type="button" id="demo-text" aria-pressed="true" aria-controls="text-input text-output"><svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg>Text</button>
-          <button type="button" id="demo-audio" aria-pressed="false" aria-controls="audio-input audio-output"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Audio</button>
+        <div class="source-head">
+          <strong id="example-title">Example ticket</strong>
+          <button type="button" id="edit-example" aria-label="Edit example text" hidden><svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>Edit</button>
+          <button type="button" id="demo-reset" hidden>Reset</button>
         </div>
-        <div id="text-input">
-          <div class="source-label">Double charge</div>
-          <blockquote>“I was <mark class="issue">charged twice</mark> for <mark class="order">order 4821</mark>. Can you <mark class="request">refund the extra charge</mark> <mark class="deadline">today</mark>?”</blockquote>
+        <div id="demo-editor" hidden>
+          <textarea id="demo-text-input" rows="5" aria-labelledby="example-title" aria-describedby="demo-privacy" placeholder="Paste a message here…" autocomplete="off"></textarea>
+          <p id="demo-privacy">Decide sends this text to Decido. <a href="/quickstart">Run sensitive data locally</a>.</p>
+          <div class="demo-submit">
+            <button type="button" id="demo-decide">Decide</button>
+            <span role="status" id="demo-status"></span>
+          </div>
+          <div id="ts"></div>
+          <div id="demo-error" role="alert"></div>
+        </div>
+        <blockquote data-for="support">“I was <mark>charged twice</mark> for order 4821. Please <mark>refund</mark> one of the charges <mark>today</mark>.”</blockquote>
+        <blockquote data-for="sales" hidden>“We can commit to 2,000 seats once <mark>legal approves</mark> the contract. Can you send the <mark>revised terms</mark> by Friday?”</blockquote>
+        <blockquote data-for="double-charge extract summarize" hidden>“I was <mark>charged twice</mark> for order 4821. Can you <mark>refund</mark> the extra charge <mark>today</mark>?”</blockquote>
+        <div id="image-input" data-for="image" hidden>
+          <img id="listing-photo" src="/media/listing-earrings.webp" alt="Two gold-colored gemstone stud earrings" width="520" height="253" loading="lazy">
+          <button type="button" id="next-photo">Next example <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
         <div id="audio-input" hidden>
           <div class="call-head">
@@ -79,40 +162,134 @@
           </div>
           <div class="timeline" aria-hidden="true"><span>0:00</span><span>0:05</span><span>0:10</span></div>
         </div>
-      </div>
-      <span class="relay" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-logo"/></svg></span>
-      <div id="text-output" class="output">
-        <div class="switch" role="tablist" aria-label="Example task" hidden>
-          <button id="task-decide" role="tab" aria-selected="true" aria-controls="cap-decide"><svg class="icon" aria-hidden="true"><use href="#i-decide"/></svg>Decide</button>
-          <button id="task-extract" role="tab" aria-selected="false" aria-controls="cap-extract" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-extract"/></svg>Extract</button>
-          <button id="task-summarize" role="tab" aria-selected="false" aria-controls="cap-summarize" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg>Summarize</button>
+        <div class="demo-meta">
+          <button type="button" id="measurement" aria-haspopup="dialog">
+            <strong>Decido-1-Fast</strong><span class="run-time"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><span id="proof-label">167 ms</span></span>
+          </button>
+          <span data-for="extract" hidden>Saved example</span>
+          <span data-for="summarize" hidden>Saved example</span>
+          <span data-for="audio" hidden>Synthetic · 10 seconds</span>
         </div>
-        <div class="examples">
-          <div id="cap-decide" role="tabpanel" aria-labelledby="task-decide" tabindex="0">
-            <div class="answer">
-              <span>Who should handle this?</span><strong>Billing</strong><span class="percent">83%</span>
-              <div class="meter" aria-hidden="true"><i style="width:83%"></i></div>
+      </div>
+      <div id="cap-decide" class="output">
+        <div id="demo-guide" hidden>
+          <h3>Decido will check</h3>
+          <ul></ul>
+          <a class="view-code" href="https://getdecido.ai/playground">Customize questions →</a>
+        </div>
+        <div class="result-head"><span>Suggested action</span><span>Confidence</span><span class="visually-hidden">Handling</span></div>
+        <div aria-live="polite" aria-atomic="true" id="results">
+          <div data-for="support">
+            <div class="decision" data-question="team">
+              <span class="suggestion">Route to Billing</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:93%"></i></span>
+                <data value="0.9284855938434117">93%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Auto</span></span>
             </div>
-            <div class="answer">
-              <span>Is a refund requested?</span><strong>Yes</strong><span class="percent">87%</span>
-              <div class="meter" aria-hidden="true"><i style="width:87%"></i></div>
+            <div class="decision" data-question="refund">
+              <span class="suggestion">Tag refund request</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:99%"></i></span>
+                <data value="0.9870154365426106">99%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Auto</span></span>
             </div>
-            <div class="demo-foot"><span>Decido-1-Fast · CPU result</span><a href="#what" class="view-code" aria-label="View decide code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a></div>
+            <div class="decision review" data-question="urgency">
+              <span class="suggestion">Set normal priority</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:44%"></i></span>
+                <data value="0.4420024100436851">44%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>Review</span></span>
+            </div>
           </div>
-          <div id="cap-extract" role="tabpanel" aria-labelledby="task-extract" tabindex="0" hidden>
-            <pre class="fields">{
+          <div data-for="sales" hidden>
+            <div class="decision" data-question="approval">
+              <span class="suggestion">Flag for legal review</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:93%"></i></span>
+                <data value="0.9318891017540295">93%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Auto</span></span>
+            </div>
+            <div class="decision" data-question="signed">
+              <span class="suggestion">Mark as unsigned</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:99%"></i></span>
+                <data value="0.9888145393904599">99%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Auto</span></span>
+            </div>
+          </div>
+          <div data-for="double-charge" hidden>
+            <div class="decision review" data-question="team">
+              <span class="suggestion">Route to Billing</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:83%"></i></span>
+                <data value="0.8285284593254872">83%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>Review</span></span>
+            </div>
+            <div class="decision review" data-question="refund">
+              <span class="suggestion">Tag refund request</span>
+              <div class="certainty">
+                <span class="meter" aria-hidden="true"><i style="width:87%"></i></span>
+                <data value="0.8736336822634081">87%</data>
+              </div>
+              <span class="next"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>Review</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-controls">Auto-apply at
+          <span id="fixed-level">90%</span>
+          <label class="cutoff" hidden>
+            <select id="level" aria-label="Minimum probability to automate">
+              <option value="80">80%</option>
+              <option value="85">85%</option>
+              <option value="90" selected>90%</option>
+              <option value="95">95%</option>
+              <option value="98">98%</option>
+            </select>
+          </label>
+          or higher
+          </span>
+          <span id="demo-summary" class="sr-only" role="status"><span>2 automated</span> <span>1 needs review</span></span>
+        </div>
+      </div>
+      <div id="cap-image" class="output extra-output" hidden>
+        <h3>Does the photo match the listing?</h3>
+        <div id="vision-result" aria-live="polite" aria-atomic="true">
+          <p id="listing-title">Flavia Women’s Handbag (Pink)</p>
+          <div class="answer">
+            <strong id="listing-answer">No match</strong>
+            <span class="percent" id="vision-confidence">98.2%</span>
+            <div class="meter" aria-hidden="true"><i style="width:98.2%"></i></div>
+          </div>
+        </div>
+        <div class="demo-foot"><span>Decido-Vision v2 · Saved result</span>
+          <details class="photo-credit">
+            <summary>Photo credits</summary>
+            <p>Photos © Amazon.com, Inc. or its affiliates. <a href="https://amazon-berkeley-objects.s3.amazonaws.com/index.html">Amazon Berkeley Objects</a> (71q1KzN1r9L and A1t-BZ6BpWL), resized and converted to WebP under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+          </details>
+        </div>
+      </div>
+      <div id="cap-extract" class="output extra-output" hidden>
+        <h3>Decido-Text-4B</h3>
+        <pre class="fields">{
   "order_id": <b>"4821"</b>,
   "request": <b>"refund"</b>,
   "deadline": <b>"today"</b>
 }</pre>
-            <div class="demo-foot"><span>Decido-Text-4B · Example</span><a href="#what" class="view-code" aria-label="View extract code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a></div>
-          </div>
-          <div id="cap-summarize" role="tabpanel" aria-labelledby="task-summarize" tabindex="0" hidden>
-            <p class="note">The customer reports two charges for order 4821 and wants a refund today.</p>
-            <p class="next-step"><b>Next step</b> Check the payment history for a duplicate charge.</p>
-            <div class="demo-foot"><span>Decido-Notes · Example</span><a href="#what" class="view-code" aria-label="View summarize code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a></div>
-          </div>
-        </div>
+        <div class="demo-foot"><span>Python · Local model</span><a href="#what" class="view-code" aria-label="View extract code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a></div>
+      </div>
+      <div id="cap-summarize" class="output extra-output" hidden>
+        <h3>Decido-Notes</h3>
+        <p class="note">The customer reports two charges for order 4821 and wants a refund today.</p>
+        <p class="next-step"><b>Next step</b> Check the payment history for a duplicate charge.</p>
+        <div class="demo-foot"><span>Python · Local model</span><a href="#what" class="view-code" aria-label="View summarize code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a></div>
       </div>
       <div id="audio-output" class="output" hidden>
         <h3>Speech quality</h3>
@@ -127,127 +304,143 @@
     </div>
   </section>
 
-  <div class="metrics" aria-label="Local performance">
-    <a href="#fig-speed"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg><b>69 ms</b><span>Per short decision<br>Decido-1-Fast on Mac</span></a>
-    <a href="#fig-acc"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><b>85.4%</b><span>Mean accuracy<br>Decido-1 · 6 benchmarks</span></a>
-    <a href="/privacy"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><b>0 bytes</b><span>Sent to the cloud<br>during local inference</span></a>
-  </div>
-  <div class="team" id="team">
-    <span>Built by engineers from</span>
-    <div class="wordmarks">
-      <img src="/media/logos/meta.svg" alt="Meta" width="119" height="24">
-      <img src="/media/logos/uber.svg" alt="Uber" width="69" height="24">
-      <img src="/media/logos/amazon.svg" alt="Amazon" width="106" height="32">
+  <section id="models" aria-labelledby="models-title">
+    <div class="kicker">On your hardware</div>
+    <div class="section-title">
+      <h2 id="models-title">Meet the models</h2>
+      <a href="/quickstart#models">Model guide →</a>
     </div>
-  </div>
-
-  <section id="what">
-    <div class="guide">
-      <div class="kicker">Python SDK</div>
-      <h2>Who handles a double&nbsp;charge?</h2>
-      <div class="install"><code>pip install decido-ai</code></div>
-      <div class="choices" role="group" aria-label="Choose a code example" hidden>
-        <button type="button" aria-controls="sample-code" data-example="decide" aria-pressed="true">
-          <svg class="icon" aria-hidden="true"><use href="#i-decide"/></svg><span><b>Find the right team</b><small>Billing is the top match at 83%.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </button>
-        <button type="button" aria-controls="sample-code" data-example="extract" aria-pressed="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-extract"/></svg><span><b>Extract the order details</b><small>Order 4821 · Refund requested today</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </button>
-        <button type="button" aria-controls="sample-code" data-example="summarize" aria-pressed="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg><span><b>Summarize for the agent</b><small>Check for a duplicate payment.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="snippet">
-      <div class="code" id="sample-code" role="group" aria-label="Deployment examples">
-        <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3">
-        <div class="tabs"><label for="t1">Python</label><label for="t2">Hosted API</label><label for="t3">Self-hosted</label></div>
-        <div class="panes">
-<pre tabindex="0" class="p1" data-python="decide"><span class="kw">from</span> decido <span class="kw">import</span> Decido
-
-model = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>, device=<span class="s">"cpu"</span>)
-ticket = (
-    <span class="s">"I was charged twice for order 4821. "</span>
-    <span class="s">"Can you refund the extra charge today?"</span>
-)
-
-answers = model.decide(ticket, {
-    <span class="s">"team"</span>: {
-        <span class="s">"q"</span>: <span class="s">"Who should handle this?"</span>,
-        <span class="s">"options"</span>: [<span class="s">"billing"</span>, <span class="s">"shipping"</span>, <span class="s">"technical"</span>, <span class="s">"sales"</span>],
-    },
-    <span class="s">"refund"</span>: <span class="s">"Is a refund requested?"</span>,
-})
-print(answers)</pre>
-<pre tabindex="0" class="p1" data-python="extract" hidden><span class="kw">from</span> decido <span class="kw">import</span> Decido
-
-model = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
-ticket = (
-    <span class="s">"I was charged twice for order 4821. "</span>
-    <span class="s">"Can you refund the extra charge today?"</span>
-)
-
-data = model.extract(ticket, {
-    <span class="s">"order_id"</span>: <span class="s">"string"</span>,
-    <span class="s">"request"</span>: <span class="s">"string"</span>,
-    <span class="s">"deadline"</span>: <span class="s">"string"</span>,
-})
-print(data[<span class="s">"result"</span>])</pre>
-<pre tabindex="0" class="p1" data-python="summarize" hidden><span class="kw">from</span> decido <span class="kw">import</span> Decido
-
-model = Decido(<span class="s">"decido-ai/decido-notes"</span>)
-ticket = (
-    <span class="s">"I was charged twice for order 4821. "</span>
-    <span class="s">"Can you refund the extra charge today?"</span>
-)
-
-notes = model.extract(ticket, {
-    <span class="s">"summary"</span>: <span class="s">"Summarize the complaint in one sentence"</span>,
-    <span class="s">"next_step"</span>: <span class="s">"What should the support agent check first?"</span>,
-})
-print(notes[<span class="s">"result"</span>])</pre>
-<pre tabindex="0" class="p2"><span class="c"># Set DECIDO_API_KEY from getdecido.ai/api</span>
-curl -s https://getdecido.ai/v1/systemone \
-  -H <span class="s">"Authorization: Bearer $DECIDO_API_KEY"</span> \
-  -H <span class="s">"Content-Type: application/json"</span> \
-  -d <span class="s">'{
-    "state": "I was charged twice for order 4821. Can you refund the extra charge today?",
-    "questions": {
-      "team": {
-        "type": "choice",
-        "instructions": "Who should handle this?",
-        "criteria": {
-          "billing": "billing",
-          "shipping": "shipping",
-          "technical": "technical",
-          "sales": "sales"
-        }
-      },
-      "refund": {
-        "type": "noul",
-        "instructions": "Is a refund requested?"
-      }
-    }
-  }'</span></pre>
-<pre tabindex="0" class="p3"><span class="c"># Start a local decision server</span>
-pip install decido-ai
-decido serve decido-ai/decido-1-fast-1.7b --port 8080
-
-<span class="c"># The first run downloads the model (about 1.8 GB).
-# Send the same JSON as the hosted API to
-# http://127.0.0.1:8080/v1/systemone</span></pre>
+    <div class="model-shelf">
+      <article>
+        <div class="model-art"><img src="/media/decide.svg" width="360" height="160" loading="lazy" alt=""></div>
+        <div class="model-body">
+          <h3><a href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast ↗</a></h3>
+          <strong class="model-task">Route tickets</strong>
+          <p>Score your options in one pass. Route clear cases and send the rest to a person.</p>
+          <div class="model-actions">
+            <span>Laptop · 8 GB RAM</span>
+            <a href="/quickstart#first" data-code="decide" aria-label="View decide code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+          </div>
         </div>
-      </div>
-      <p class="setup"><a href="/quickstart">Read the quickstart →</a><a href="https://getdecido.ai/api#key">Get a free API key →</a></p>
+      </article>
+      <article>
+        <div class="model-art"><img src="/media/extract.svg" width="360" height="160" loading="lazy" alt=""></div>
+        <div class="model-body">
+          <h3><a href="https://huggingface.co/decido-ai/decido-text-4b">Decido-Text-4B ↗</a></h3>
+          <strong class="model-task">Extract fields</strong>
+          <p>Turn invoices, forms and emails into JSON with the fields you choose.</p>
+          <div class="model-actions">
+            <span>Laptop · 8 GB RAM</span>
+            <a href="/quickstart#extract" data-code="extract" aria-label="View extract code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="model-art"><img src="/media/summarize.svg" width="360" height="160" loading="lazy" alt=""></div>
+        <div class="model-body">
+          <h3><a href="/quickstart#extract">Decido-Notes →</a></h3>
+          <strong class="model-task">Summarize calls</strong>
+          <p>Give the next agent a concise recap of what happened and what to do next.</p>
+          <div class="model-actions">
+            <span>Laptop or GPU</span>
+            <a href="/quickstart#extract" data-code="summarize" aria-label="View summarize code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
+          </div>
+        </div>
+      </article>
     </div>
+    <div class="input-models">
+      <article id="audio">
+        <h3><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Check call quality</h3>
+        <p>Find garbled speech in recordings. Available by request.</p>
+        <a href="#demo-audio" hidden>Listen to the flagged clip →</a>
+        <noscript><a href="/research/media/booking-call.wav">Listen to the booking call →</a></noscript>
+      </article>
+      <article id="images">
+        <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 5-5 3 3 4-6 5 6"/></svg>Read images</h3>
+        <p>Ask questions about photos, screenshots, and scanned documents on Linux with an NVIDIA GPU.</p>
+        <a href="#demo-image" id="show-photo" hidden>Try the image example →</a>
+        <noscript><a href="/quickstart#images">Run a vision model →</a></noscript>
+      </article>
+    </div>
+    <nav class="specialists" aria-label="More models">
+      <a href="https://getdecido.ai/playground?example=agent"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Agent safety check →</a>
+      <a href="#why"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Compare models →</a>
+      <a href="https://huggingface.co/decido-ai/decido-conversation-1"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Live transcripts ↗</a>
+      <a href="https://huggingface.co/decido-ai/decido-vision-v2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 5-5 3 3 4-6 5 6"/></svg>Vision models ↗</a>
+      <a href="https://huggingface.co/decido-ai/decido-web-3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h1m2 0h1"/></svg>Browser agents ↗</a>
+    </nav>
+  </section>
+
+  <section id="benefits" aria-labelledby="benefits-title">
+    <div>
+      <h2 id="benefits-title">Why Decido?</h2>
+      <dl>
+        <dt><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</dt>
+        <dd>Run the model locally so sensitive text stays on your device.</dd>
+        <dt><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>Speed</dt>
+        <dd>Ask several questions in one request. Decido reads the ticket once.</dd>
+        <dt><svg class="icon" aria-hidden="true"><use href="#i-decide"/></svg>Control</dt>
+        <dd>Choose how confident Decido must be before your app acts.</dd>
+      </dl>
+    </div>
+    <nav class="paths" aria-label="Ways to run Decido">
+      <a href="/quickstart">
+        <svg class="icon" aria-hidden="true"><use href="#i-computer"/></svg>
+        <div><h3>Run on your laptop</h3><p>Download Decido-1-Fast once (1.8 GB). Run offline without an API key.</p></div>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+      <a href="https://getdecido.ai/api">
+        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        <div><h3>Use the hosted text API</h3><p>25 free requests a day for evaluation, then $1 per 1,000 answered requests.</p></div>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </nav>
   </section>
 
   <section id="why" aria-labelledby="bench-title">
     <div class="kicker">Benchmarks</div>
     <div class="section-title">
-      <h2 id="bench-title">Speed and accuracy</h2>
+      <h2 id="bench-title">Speed and accuracy by model</h2>
       <a href="/research/decido-1#results">Read the report →</a>
     </div>
+    <div class="bench-grid">
+      <div class="bench-compare">
+        <table aria-label="Decision models" aria-describedby="bench-method">
+          <thead>
+            <tr>
+              <th scope="col">Model <span>and RAM</span></th>
+              <th scope="col">5 questions<span> · 1,000 tokens</span></th>
+              <th scope="col">Accuracy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Decido-1-Ultra <small>~4 GB RAM</small></th>
+              <td>0.41 s</td>
+              <td><span class="bench-score" style="--score:62.2%">62.2%</span></td>
+            </tr>
+            <tr class="bench-fast">
+              <th scope="row">Decido-1-Fast <small>~8 GB RAM</small></th>
+              <td>0.64 s</td>
+              <td><span class="bench-score" style="--score:73%">73.0%</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Decido-1 <small>~30 GB RAM</small></th>
+              <td>4.1 s</td>
+              <td><span class="bench-score" style="--score:85.4%">85.4%</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="bench-method">Times are medians for five questions about one 1,000-token document on an Apple M4 Pro with 10 CPU threads. Accuracy is the average across six benchmarks. <a href="/research/decido-1#limitations">See limitations →</a></p>
+      </div>
+      <aside class="bench-short" aria-labelledby="bench-short-title">
+        <h3 id="bench-short-title"><svg class="icon" aria-hidden="true"><use href="#i-bolt"/></svg>1 question · short message</h3>
+        <p><strong>69 <span>ms</span></strong>Decido-1-Fast on a Mac</p>
+        <small>Median of 20 local runs</small>
+      </aside>
+    </div>
+    <details class="breakdown">
+      <summary>Explore benchmark charts and workloads</summary>
     <div class="figs">
       <figure id="fig-speed">
         <figcaption>
@@ -341,85 +534,7 @@ decido serve decido-ai/decido-1-fast-1.7b --port 8080
         <p class="method">Max and Think ran on GPUs. Decido-1 used 8-bit weights. Jev 1.13 scores are published results. <a href="/research/decido-1#limitations">See limitations →</a></p>
       </figure>
     </div>
-    <details id="compare"><summary>Compare local inference with a cloud API</summary>
-  <table class="vs">
-    <thead><tr><th scope="col"></th><th scope="col">Decido locally</th><th scope="col">Frontier model API</th></tr></thead>
-    <tbody>
-    <tr><th scope="row">Runs on</th><td class="us">your laptop or server</td><td>the provider's cloud</td></tr>
-    <tr><th scope="row">Your data</th><td class="us">never leaves your machine</td><td>sent to the provider</td></tr>
-    <tr><th scope="row">Cost</th><td class="us">no per-request fees</td><td>pay per token, every call</td></tr>
-    <tr><th scope="row">Speed</th><td class="us">69 ms for a short decision on a Mac with Decido-1-Fast</td><td>0.9–3.6 s per answer (Claude, GPT, Gemini)</td></tr>
-    <tr><th scope="row">Same input, same output</th><td class="us">yes on CPU for Decido-1 and Fast</td><td>not guaranteed</td></tr>
-    <tr><th scope="row">Probability on every answer</th><td class="us">yes</td><td>no</td></tr>
-    <tr><th scope="row">Accuracy</th><td class="us">ahead of Jev 1.13 on decisions; within a few points of frontier models on extraction</td><td>strongest overall today</td></tr>
-    </tbody>
-  </table>
     </details>
-  </section>
-
-  <section id="models" aria-labelledby="models-title">
-    <div class="kicker">Models</div>
-    <div class="section-title">
-      <h2 id="models-title">Choose your model</h2>
-      <a href="/quickstart#models">Model guide →</a>
-    </div>
-    <div class="model-shelf">
-      <article>
-        <div class="model-art"><img src="/media/decide.svg" width="360" height="160" loading="lazy" alt=""></div>
-        <div class="model-body">
-          <h3>Decide</h3>
-          <a class="model-name" href="https://huggingface.co/decido-ai/decido-1-fast-1.7b">Decido-1-Fast ↗</a>
-          <p>Choose which team should handle a support ticket. See the probability for each team.</p>
-          <div class="model-actions">
-            <span>Laptop · 8 GB RAM</span>
-            <a href="/quickstart#first" data-code="decide" aria-label="View decide code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <div class="model-art"><img src="/media/extract.svg" width="360" height="160" loading="lazy" alt=""></div>
-        <div class="model-body">
-          <h3>Extract</h3>
-          <a class="model-name" href="https://huggingface.co/decido-ai/decido-text-4b">Decido-Text-4B ↗</a>
-          <p>Turn invoices, forms and emails into JSON that fits your schema.</p>
-          <div class="model-actions">
-            <span>Laptop · 8 GB RAM</span>
-            <a href="/quickstart#extract" data-code="extract" aria-label="View extract code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
-          </div>
-        </div>
-      </article>
-      <article>
-        <div class="model-art"><img src="/media/summarize.svg" width="360" height="160" loading="lazy" alt=""></div>
-        <div class="model-body">
-          <h3>Summarize</h3>
-          <a class="model-name" href="/quickstart#extract">Decido-Notes →</a>
-          <p>Turn call transcripts into concise notes, decisions, and next steps.</p>
-          <div class="model-actions">
-            <span>Laptop or GPU</span>
-            <a href="/quickstart#extract" data-code="summarize" aria-label="View summarize code"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>View code</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    <div class="input-models">
-      <article id="audio">
-        <h3><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Audio</h3>
-        <p>Flag moments when speech becomes unintelligible in a call recording.</p>
-        <a href="#demo-audio" hidden>Listen to the example →</a>
-        <noscript><a href="/research/media/booking-call.wav">Listen to the booking call →</a></noscript>
-      </article>
-      <article id="images">
-        <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 5-5 3 3 4-6 5 6"/></svg>Images</h3>
-        <p>Ask questions about photos, screenshots, and scanned documents on an NVIDIA GPU.</p>
-        <a href="/quickstart#images">Run a vision model →</a>
-      </article>
-    </div>
-    <nav class="specialists" aria-label="More models">
-      <a href="https://huggingface.co/decido-ai/decido-1-26b-a4b"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Higher accuracy ↗</a>
-      <a href="https://huggingface.co/decido-ai/decido-conversation-1"><svg class="icon" aria-hidden="true"><use href="#i-call"/></svg>Live transcripts ↗</a>
-      <a href="https://huggingface.co/decido-ai/decido-vision-v2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 19 5-5 3 3 4-6 5 6"/></svg>Vision models ↗</a>
-      <a href="https://huggingface.co/decido-ai/decido-web-3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h1m2 0h1"/></svg>Browser agents ↗</a>
-    </nav>
     <details class="allmodels">
       <summary>Compare all five decision models</summary>
       <div class="spec-scroll" tabindex="0" role="region" aria-label="Decision model comparison">
@@ -438,15 +553,139 @@ decido serve decido-ai/decido-1-fast-1.7b --port 8080
     </details>
   </section>
 
+  <section id="what" aria-labelledby="code-title">
+    <div class="guide">
+      <div class="kicker">Code examples</div>
+      <h2 id="code-title">Try it in your app</h2>
+      <div class="install"><code>pip install decido-ai</code></div>
+      <div class="choices" role="group" aria-label="Choose a code example" hidden>
+        <button type="button" aria-controls="sample-code" data-example="decide" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-decide"/></svg><span><b>Route a support ticket</b><small>Billing 93% · Review priority at 44%</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <button type="button" aria-controls="sample-code" data-example="extract" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-extract"/></svg><span><b>Extract order details</b><small>Order 4821 · Refund requested today</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <button type="button" aria-controls="sample-code" data-example="summarize" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-summarize"/></svg><span><b>Summarize for an agent</b><small>Check for a duplicate payment.</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="code" id="sample-code" role="group" aria-label="Deployment examples">
+        <input type="radio" name="tab" id="t1" checked><input type="radio" name="tab" id="t2"><input type="radio" name="tab" id="t3">
+        <div class="tabs"><label for="t1">Python</label><label for="t2">Hosted API</label><label for="t3">Self-hosted</label></div>
+        <div class="panes">
+<pre tabindex="0" class="p1" data-python="decide"><span class="kw">from</span> decido <span class="kw">import</span> Decido
+
+model = Decido(<span class="s">"decido-ai/decido-1-fast-1.7b"</span>, device=<span class="s">"cpu"</span>)
+ticket = (
+    <span class="s">"Customer: I was charged twice for order 4821. "</span>
+    <span class="s">"Please refund one of the charges today."</span>
+)
+answers = model.decide(ticket, {
+    <span class="s">"refund"</span>: <span class="s">"Is the customer asking for a refund?"</span>,
+    <span class="s">"team"</span>: {
+        <span class="s">"q"</span>: <span class="s">"Which team should handle this?"</span>,
+        <span class="s">"options"</span>: [<span class="s">"billing"</span>, <span class="s">"shipping"</span>, <span class="s">"technical"</span>, <span class="s">"sales"</span>],
+    },
+    <span class="s">"urgency"</span>: {
+        <span class="s">"q"</span>: <span class="s">"How urgent is it?"</span>,
+        <span class="s">"scale"</span>: [<span class="s">"low"</span>, <span class="s">"normal"</span>, <span class="s">"urgent"</span>],
+    },
+})
+
+<span class="c"># Example rule for your app</span>
+<span class="kw">for</span> name, scores <span class="kw">in</span> answers.items():
+    best = max(scores, key=scores.get)
+    p = scores[best]
+    print(name, best <span class="kw">if</span> p &gt;= <span id="code-level">0.90</span> <span class="kw">else</span> <span class="s">"ask a person"</span>, f<span class="s">"{p:.0%}"</span>)</pre>
+<pre tabindex="0" class="p1" data-python="extract" hidden><span class="kw">from</span> decido <span class="kw">import</span> Decido
+
+model = Decido(<span class="s">"decido-ai/decido-text-4b"</span>)
+ticket = (
+    <span class="s">"I was charged twice for order 4821. "</span>
+    <span class="s">"Can you refund the extra charge today?"</span>
+)
+
+data = model.extract(ticket, {
+    <span class="s">"order_id"</span>: <span class="s">"string"</span>,
+    <span class="s">"request"</span>: <span class="s">"string"</span>,
+    <span class="s">"deadline"</span>: <span class="s">"string"</span>,
+})
+print(data[<span class="s">"result"</span>])</pre>
+<pre tabindex="0" class="p1" data-python="summarize" hidden><span class="kw">from</span> decido <span class="kw">import</span> Decido
+
+model = Decido(<span class="s">"decido-ai/decido-notes"</span>)
+ticket = (
+    <span class="s">"I was charged twice for order 4821. "</span>
+    <span class="s">"Can you refund the extra charge today?"</span>
+)
+
+notes = model.extract(ticket, {
+    <span class="s">"summary"</span>: <span class="s">"Summarize the complaint in one sentence"</span>,
+    <span class="s">"next_step"</span>: <span class="s">"What should the support agent check first?"</span>,
+})
+print(notes[<span class="s">"result"</span>])</pre>
+<pre tabindex="0" class="p2"><span class="c"># Set DECIDO_API_KEY from getdecido.ai/api</span>
+curl -sS https://getdecido.ai/v1/systemone \
+  -H <span class="s">"Authorization: Bearer $DECIDO_API_KEY"</span> \
+  -H <span class="s">"Content-Type: application/json"</span> \
+  -d <span class="s">'{
+  "state": "Customer: I was charged twice for order 4821. Please refund one of the charges today.",
+  "questions": {
+    "refund": {
+      "type": "noul",
+      "instructions": "Is the customer asking for a refund?"
+    },
+    "team": {
+      "type": "choice",
+      "instructions": "Which team should handle this?",
+      "criteria": {
+        "billing": "billing",
+        "shipping": "shipping",
+        "technical": "technical",
+        "sales": "sales"
+      }
+    },
+    "urgency": {
+      "type": "score",
+      "instructions": "How urgent is it?",
+      "criteria": ["low", "normal", "urgent"]
+    }
+  }
+}'</span></pre>
+<pre tabindex="0" class="p3"><span class="c"># Start a local decision server</span>
+pip install "decido-ai[server]"
+decido serve decido-ai/decido-1-fast-1.7b --device cpu --port 8080
+
+<span class="c"># The first run downloads the model (about 1.8 GB).
+# In a second terminal, send the Hosted API example to
+# http://127.0.0.1:8080/v1/systemone
+# Omit the Authorization header for this local server.</span></pre>
+        </div>
+      </div>
+      <p class="setup"><a href="/quickstart">Read the quickstart →</a><a class="api-key" href="https://getdecido.ai/api#key">Get a free API key →</a></p>
+    </div>
+  </section>
+
+  <div class="team" id="team">
+    <a href="/about">Built by engineers from</a>
+    <div class="wordmarks">
+      <img src="/media/logos/meta.svg" alt="Meta" width="119" height="24">
+      <img src="/media/logos/uber.svg" alt="Uber" width="69" height="24">
+      <img src="/media/logos/amazon.svg" alt="Amazon" width="106" height="32">
+    </div>
+  </div>
+
   <section id="contact">
-    <h2>Bring your own data.</h2>
-    <p>Run locally. No account or API key needed.</p>
-    <div class="actions"><a class="primary-link" href="/quickstart">Get started <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
+    <h2>Try your first decision.</h2>
+    <p>Run locally with Python. No account or API key needed.</p>
+    <div class="actions"><a class="primary-link" href="/quickstart">Run locally <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg></a>
     <a class="secondary-link" href="mailto:founders@getdecido.ai?subject=Decido">Contact us</a></div>
   </section>
 </main>
 <footer><div class="wrap">
-  <div class="signature"><a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="var(--logo-dot)" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a><span>© 2026 Decido</span></div>
+  <div class="signature"><a class="brand" href="/" aria-label="Decido home"><svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8L10 29M20 8L30 29" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="8" r="4.2" fill="currentColor"/><circle cx="10" cy="29" r="4.2" fill="currentColor"/><circle cx="30" cy="29" r="5" fill="var(--logo-dot)" stroke="currentColor" stroke-width="1.8"/></svg><span class="wordmark">decido</span></a><span>© 2027 Decido</span></div>
   <div class="footlinks"><b>Product</b>
     <a href="https://getdecido.ai/playground">Playground</a>
     <a href="https://getdecido.ai/fine-tune">Your models</a>
@@ -468,5 +707,6 @@ decido serve decido-ai/decido-1-fast-1.7b --port 8080
 </div></footer>
 <script src="/home.js"></script>
 <script src="/t.js" defer></script>
+
 </body>
 </html>
